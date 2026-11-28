@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated 3D prop can be baked into a 2D inventory sprite and also simplified for physics. The visible version may need two texture coordinates at the same XYZ position. A hull-oriented cleanup can merge those vertices and sample the wrong paint when the sprite is baked.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/prop-render-uv-seam-derived-mesh.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a Generated Prop’s Render Seam When Preparing a Simpler Collision Mesh | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Keep a Generated Prop’s Render Seam When Preparing a Simpler Collision Mesh</h1><p>A generated 3D prop can be baked into a 2D inventory sprite and also simplified for physics. The visible version may need two texture coordinates at the same XYZ position. A hull-oriented cleanup can merge those vertices and sample the wrong paint when the sprite is baked.</p>
+<h2>Review render and collision outputs separately</h2>
+<p>Keep an approved source mesh and derive two outputs. The render mesh must keep the seam if two faces sample different parts of the texture. A collision mesh can simplify positions if it is never used to sample the paint. Use two visibly different strips across the seam in your test source.</p>
+<h2>Carry the right source into the bake</h2>
+<p>Bake the icon from the render output and check both sides of the seam at delivery size. A passing bounds or collision test does not prove the paint is correct. If a later build chooses the simplified mesh by mistake, the published sprite should fail this texture witness even when the prop silhouette still matches.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/trimesh-game-art-keep-split-uv-vertices-on-a-textured-prop?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=prop-render-uv-seam-derived-mesh" rel="nofollow">technical guide and test fixture</a> measures different vertex counts with and without UV-sensitive merging in Trimesh. Keep that distinction with the bake output specification.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

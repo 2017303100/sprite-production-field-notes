@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An exported APNG can be completely valid while a receiving tool displays it as a single still. A sprite sheet pipeline that relies on usable exposures needs to test the decoder it actually ships with rather than assuming PNG support includes motion.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/apng-review-receiver-capability.html">
+<link rel="stylesheet" href="publication.css">
+<title>Verify That the Sprite Receiver Can Open an Animated PNG as an Animation | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Verify That the Sprite Receiver Can Open an Animated PNG as an Animation</h1><p>An exported APNG can be completely valid while a receiving tool displays it as a single still. A sprite sheet pipeline that relies on usable exposures needs to test the decoder it actually ships with rather than assuming PNG support includes motion.</p>
+<h2>Send a deliberately unequal exposure sequence</h2>
+<p>Use a six-exposure test in which red holds for three exposures, blue for two, and gold appears only at the end. Open the same file through the artist’s viewer and the receiving build path. Check that the latter can read the expected sequence and that the final gold marker appears. A still-only accessor may return the opening red frame without reporting an error.</p>
+<h2>Carry the right fallback artifact</h2>
+<p>When the packer expects separately numbered PNGs, export them from the same approved range. Include a manifest that maps source exposure numbers to filenames. A production importer should reject a multi-frame file if its configured contract is one file per exposure, while the review player can keep the portable animation.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/pencil2d-review-apng-not-a-numbered-png?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=apng-review-receiver-capability" rel="nofollow">technical guide and test fixture</a> uses native Pencil2D exports to compare one APNG with its corresponding numbered exposures. That pair makes receiver capability testable.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

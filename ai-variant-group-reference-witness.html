@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When an AI sprite review generates many close variants, it is tempting to merge every pair that passes a visual hash threshold. A chain of accepted comparisons can join endpoints that look different enough to need their own review.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/ai-variant-group-reference-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Prevent Near-Match Chains from Collapsing Distinct AI Sprite Variants | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Prevent Near-Match Chains from Collapsing Distinct AI Sprite Variants</h1><p>When an AI sprite review generates many close variants, it is tempting to merge every pair that passes a visual hash threshold. A chain of accepted comparisons can join endpoints that look different enough to need their own review.</p>
+<h2>Choose a group rule before sorting the review queue</h2>
+<p>Suppose A differs from B by four bits, B differs from C by four, and A differs from C by eight. At a four-bit threshold, a graph of neighbors would put all three in one connected component. If the rule is similarity to a frozen approved A, C should remain in the queue. If the rule is all-pairs interchangeability, reject the three-way merge.</p>
+<h2>Keep rejected variants discoverable</h2>
+<p>Show the reviewer the representative and the most distant member when proposing a group. Retain the source IDs and the scores used for the decision. If a team changes its threshold, queue affected groups for review, because a previously collapsed group may need to split.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/imagehash-game-art-pairwise-hash-matches-are-not-transitive?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=ai-variant-group-reference-witness" rel="nofollow">technical guide and test fixture</a> provides the bit-pattern counterexample. It is a useful unit test for an exporter whose group names are later used to pick a sprite for release.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

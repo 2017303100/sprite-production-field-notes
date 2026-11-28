@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite sheet maker can deduplicate identical decoded pixel bytes and still return the wrong crop. An eight-pixel row sequence might describe a wide 4 × 2 cel or a tall 2 × 4 cel. The paint values match; the row breaks do not.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/atlas-dedup-dimensions-as-identity.html">
+<link rel="stylesheet" href="publication.css">
+<title>Use a Geometry Key Before Deduplicating Sprite Atlas Entries | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Use a Geometry Key Before Deduplicating Sprite Atlas Entries</h1><p>A sprite sheet maker can deduplicate identical decoded pixel bytes and still return the wrong crop. An eight-pixel row sequence might describe a wide 4 × 2 cel or a tall 2 × 4 cel. The paint values match; the row breaks do not.</p>
+<h2>Add the geometry to the key used at packing time</h2>
+<p>Use a structured key containing width, height, channel layout and the pixel digest. If your serialization uses strings, choose explicit delimiters or a structured object so that adjacent numbers cannot become ambiguous. Decode an approved wide and tall version of the same labeled swatches and ensure they get two distinct atlas entries.</p>
+<h2>Observe the crop a consuming frame receives</h2>
+<p>Load each packed rectangle and measure the source geometry. Check one pixel that appears on a different row in the two images. Then pack two copies of the same shape and bytes as the positive deduplication case. A collision guard that disables all deduplication can pass the first test while wasting space in every other frame.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/arcade-image-byte-hash-aliases-different-shaped-atlas-regions?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=atlas-dedup-dimensions-as-identity" rel="nofollow">technical guide and test fixture</a> reproduces this case inside a native Arcade atlas. The key and the positive control above help retain deliberate deduplication while preventing a geometry alias.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

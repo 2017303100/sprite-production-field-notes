@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An optimized GIF may store only the rectangle that changes between poses. If a packer treats that rectangle as a complete sprite, parts that did not change can disappear from the atlas. The decoded frame width can still look right when the decoder expands the patch onto an empty canvas.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/patch-gif-outside-rect-validation.html">
+<link rel="stylesheet" href="publication.css">
+<title>Verify an Optimized GIF Pose Before It Becomes a Packed Sprite Cell | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Verify an Optimized GIF Pose Before It Becomes a Packed Sprite Cell</h1><p>An optimized GIF may store only the rectangle that changes between poses. If a packer treats that rectangle as a complete sprite, parts that did not change can disappear from the atlas. The decoded frame width can still look right when the decoder expands the patch onto an empty canvas.</p>
+<h2>Choose two points on different sides of the patch</h2>
+<p>Build a test with a red mark on the left in frame zero. Add a blue mark on the right in frame one without clearing the left. After extraction, frame one should show both points in the intended composited result. Also make a control animation where the left mark is intentionally cleared. That control catches a decoder that blindly keeps earlier pixels for every disposal mode.</p>
+<h2>Pack the decoded pose and keep its duration</h2>
+<p>Materialize each full composited frame before handing it to the atlas writer. Check the packed rectangle after the round trip, not merely the decoder’s return value. The expected timestamp or delay for the pose should survive the conversion independently of its color checks.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/tkinter-sprite-preview-load-gif-patch-versus-composited-pose?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=patch-gif-outside-rect-validation" rel="nofollow">technical guide and test fixture</a> compares a Tk indexed patch read with the actual composited frame. The outside-patch point is what exposes an incomplete extraction.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

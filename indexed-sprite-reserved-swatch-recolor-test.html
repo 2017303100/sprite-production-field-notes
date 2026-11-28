@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A lossless PNG optimizer can preserve your current sprite’s visible colors while removing palette entries the team needs for a future recolor. This matters when a build describes an ink slot by index rather than looking up its current RGB value.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/indexed-sprite-reserved-swatch-recolor-test.html">
+<link rel="stylesheet" href="publication.css">
+<title>Reserve Unused Palette Slots for Future AI Sprite Recolors | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Reserve Unused Palette Slots for Future AI Sprite Recolors</h1><p>A lossless PNG optimizer can preserve your current sprite’s visible colors while removing palette entries the team needs for a future recolor. This matters when a build describes an ink slot by index rather than looking up its current RGB value.</p>
+<h2>Put a reserved ink in a separate test swatch</h2>
+<p>Choose an unused slot that stands for an alternate faction color. Deliver a miniature control sprite that references that index even if the shipping pose does not. Before and after optimization, compare the palette table and its role ordering. Then load the control under the recolor system to ensure the index still means what you expect.</p>
+<h2>Review the optimization against the consumer</h2>
+<p>If every downstream tool only consumes RGBA pixels, unused palette entries can often be dropped. Where another tool treats the palette as shared data, preserve it and test the slot table separately from a pixel comparison. Keep the role name with the source sprite rather than assuming a lower index with the same color is interchangeable.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/optipng-game-art-retain-unused-palette-slots-in-a-voxel-ui-swatch?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=indexed-sprite-reserved-swatch-recolor-test" rel="nofollow">technical guide and test fixture</a> measures an OptiPNG fixture retaining three palette entries by default versus 256 when palette reduction is disabled.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A fresh preview can show a sprite correctly while the function that created it is still running. If the only reference to the image goes out of scope after that function returns, the visible sprite may vanish even though the canvas element has not been deleted.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/desktop-preview-image-ownership.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a Preview Sprite Alive After the Loading Function Returns | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep a Preview Sprite Alive After the Loading Function Returns</h1><p>A fresh preview can show a sprite correctly while the function that created it is still running. If the only reference to the image goes out of scope after that function returns, the visible sprite may vanish even though the canvas element has not been deleted.</p>
+<h2>Test ownership over the whole preview lifecycle</h2>
+<p>Create the image inside a loader function and return control to the editor. After a garbage-collection pass, verify that the canvas element’s configured image still exists and renders one recognizable color. Repeat with a preview controller that holds the active image. The second version should keep the art after the loader’s local variables disappear.</p>
+<h2>Release ownership when the preview closes</h2>
+<p>Switch between clips with distinctive first poses and make sure the old clip cannot reappear. On close, release unneeded images and confirm the preview does not grow its retained image collection after repeated sessions. Keeping everything forever can mask the original disappearing-image bug while creating another problem.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/tkinter-sprite-preview-photo-object-garbage-collected?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=desktop-preview-image-ownership" rel="nofollow">technical guide and test fixture</a> uses CPython and native Tk to distinguish a living Canvas item from an image removed from Tk’s registry. Turn that distinction into checks for both visibility and cleanup.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>
