@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An effects preview may add a short camera kick to a character’s walk. If both tracks animate the same position directly, their result can look like an interrupted gait instead of an overlaid effect. The motion system needs independent control signals and a defined place to combine them.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-separate-walk-and-shake-ownership.html">
+<link rel="stylesheet" href="publication.css">
+<title>Layer a Camera Shake Without Cancelling the Sprite’s Walk | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Layer a Camera Shake Without Cancelling the Sprite’s Walk</h1><p>An effects preview may add a short camera kick to a character’s walk. If both tracks animate the same position directly, their result can look like an interrupted gait instead of an overlaid effect. The motion system needs independent control signals and a defined place to combine them.</p>
+<h2>Verify composition at three times</h2>
+<p>Give the walk a simple linear advance and the shake a brief signed offset. Sample before the shake, during its peak, and after it returns to zero. The base position should keep advancing at the planned rate, while the displayed coordinate should equal the base plus the current offset. Then cancel only the shake and confirm that the walk progresses.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/qt68-motion-timeline-animations-compete-over-same-sprite-property?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-separate-walk-and-shake-ownership" rel="nofollow">technical guide and test fixture</a> records one Qt property motion stopping when another takes over the same target property. Use separate base and effect properties or separate scene nodes when both are meant to coexist. Keep a different test for intentional interruption. That case should stop the original motion and apply the documented transition policy, rather than producing a blended result by accident.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

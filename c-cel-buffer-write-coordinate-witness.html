@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI-assisted recolor can keep a cropped cel’s total byte count unchanged and still overwrite the wrong pixel. The row pitch describes the distance between successive rows in the native image. A caller that guesses a convenient pixel layout from the finished PNG can walk the wrong distance between those rows.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-cel-buffer-write-coordinate-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test a second-row sprite edit before writing a native cel buffer | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Test a second-row sprite edit before writing a native cel buffer</h1><p>An AI-assisted recolor can keep a cropped cel’s total byte count unchanged and still overwrite the wrong pixel. The row pitch describes the distance between successive rows in the native image. A caller that guesses a convenient pixel layout from the finished PNG can walk the wrong distance between those rows.</p>
+<h2>Put different sentinels on both rows</h2>
+<p>Use an illustrative 3 × 2 cropped RGBA cel. Give the last pixel of the first row and the first two pixels of the second row distinct colors. Read the native image and use its reported stride and height to check the buffer length before writing. Recolor the second row’s first pixel and confirm the two adjacent sentinels are intact after a fresh export. Include a negative control that treats the row as if it were the full sprite’s width. The validator should prevent that write from reaching the cel.</p>
+<p>The <a href="https://www.framesprite.com/guides/libresprite13-handoff-putimagedata-must-match-cel-stride-not-full-sprite?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-cel-buffer-write-coordinate-witness" rel="nofollow">technical guide and test fixture</a> measures the native stride and 16-byte buffer of a separate 2 × 2 RGBA cel in LibreSprite 1.3. If your job supports indexed or grayscale cels, validate their mode and byte layout independently with new sentinels before reusing the RGBA editing procedure.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

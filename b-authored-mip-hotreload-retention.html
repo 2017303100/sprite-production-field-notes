@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Generated icons may need a simpler shape at the smallest display size. An artist might approve a tiny one-color silhouette rather than relying on a filtered shrink. Approve this small level after the same hot-reload path a working artist uses, rather than only after a clean launch.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-authored-mip-hotreload-retention.html">
+<link rel="stylesheet" href="publication.css">
+<title>Protect a Simplified Icon when Its Base Sprite Hot-Reloads | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Protect a Simplified Icon when Its Base Sprite Hot-Reloads</h1><p>Generated icons may need a simpler shape at the smallest display size. An artist might approve a tiny one-color silhouette rather than relying on a filtered shrink. Approve this small level after the same hot-reload path a working artist uses, rather than only after a clean launch.</p>
+<h2>Identify each level with a different control color</h2>
+<p>Make the base icon mostly red and the authored lower level green. Capture level zero and the lower level using explicit level selection. Reload the base source, regenerate its texture chain where required, and inspect both levels again. The base should show the new revision and the smaller view should retain its independent approved design. Finally, test the same icon on the intended camera at normal scale changes.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/moderngl-game-art-mip-regeneration-overwrites-hand-painted-level?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-authored-mip-hotreload-retention" rel="nofollow">technical guide and test fixture</a> shows a generated mip chain overwriting a hand-painted level. Store authored levels as build inputs and reapply them after any operation that rebuilds the chain. Test explicit level contents separately from camera selection so a renderer that chooses the wrong level cannot masquerade as lost artwork.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

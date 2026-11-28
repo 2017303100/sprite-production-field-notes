@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A named action marker is convenient for slicing an animation, but its duration field cannot be used as the last frame number. The exporter and game also need to agree about whether the end position marks the final included sample or the first excluded one.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-marker-to-runtime-range-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Convert Named Sprite Action Markers into Verified Playback Ranges | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Convert Named Sprite Action Markers into Verified Playback Ranges</h1><p>A named action marker is convenient for slicing an animation, but its duration field cannot be used as the last frame number. The exporter and game also need to agree about whether the end position marks the final included sample or the first excluded one.</p>
+<h2>Record both the source and delivered ranges</h2>
+<p>Create a test clip with a short landing action and a different recovery action. Give the pose on each boundary a visible marker. Read the native marker list and retain the reported start and end fields. Then record the exact indices included in the packed clip and sample the first and last cells to verify the conversion.</p>
+<p>Include a zero-duration marker in a separate control. If the product treats it as an event, ensure it does not generate an extra sheet frame or become an invalid empty animation. Reject overlapping ranges only when your runtime contract forbids them.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/rlottie-sprite-map-rlottie-sprite-marker-duration-to-the-actual-engine-range?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-marker-to-runtime-range-witness" rel="nofollow">technical guide and test fixture</a> demonstrates an rlottie marker list that returns start and end positions from authored time and duration. The actual pixel check protects against mismatched endpoint conventions at the handoff.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

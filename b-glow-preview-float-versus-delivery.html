@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A bright generated effect can need intensity higher than the final sprite file can store. Clipping the effect as soon as it reaches an ordinary byte texture removes information that later composition might use. Define separate acceptance conditions for working data and delivery art.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-glow-preview-float-versus-delivery.html">
+<link rel="stylesheet" href="publication.css">
+<title>Check an AI Glow Before and After It Is Baked to PNG | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Check an AI Glow Before and After It Is Baked to PNG</h1><p>A bright generated effect can need intensity higher than the final sprite file can store. Clipping the effect as soon as it reaches an ordinary byte texture removes information that later composition might use. Define separate acceptance conditions for working data and delivery art.</p>
+<h2>Use a pixel that reveals accidental clamping</h2>
+<p>In your effect fixture, assign a known channel above 1.0 and choose a second channel in the ordinary range. Check the working render target and readback before applying your approved output mapping. The first value should remain above one at this stage. After conversion, decode the delivered PNG and check the expected result of the mapping. Include a separate alpha sample so bright-channel clamping is not confused with opacity changes.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/moderngl-game-art-keep-hdr-glow-before-baking-to-png-range?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-glow-preview-float-versus-delivery" rel="nofollow">technical guide and test fixture</a> compares native float and normalized byte targets in ModernGL. When reviewing a glow across multiple stages, save the authoring and exported views under distinct names. An exact PNG match is evidence about delivery pixels, while a float sample checks whether early-stage intensity data survived.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

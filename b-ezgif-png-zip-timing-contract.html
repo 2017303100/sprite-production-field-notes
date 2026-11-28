@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sequence of exported PNG frames describes the artwork, but it may not describe how long any particular pose should hold. For a sprite sheet handoff, make the timeline a separate deliverable and verify that both inputs refer to the same ordered poses.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-ezgif-png-zip-timing-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Rebuild Sprite Sheet Timing from a PNG ZIP and a Delay Sidecar | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Rebuild Sprite Sheet Timing from a PNG ZIP and a Delay Sidecar</h1><p>A sequence of exported PNG frames describes the artwork, but it may not describe how long any particular pose should hold. For a sprite sheet handoff, make the timeline a separate deliverable and verify that both inputs refer to the same ordered poses.</p>
+<h2>Use three poses with visibly unequal holds</h2>
+<p>Create an example with distinct markers and durations of 60, 140 and 270 milliseconds. Capture delays from the original animation, then pair them with the matching exported PNGs in an explicit ordered manifest. Rebuild the animation and check one time inside each hold, the total duration of 470 milliseconds, and the opening pose on the next cycle.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/ezgif-local-split-png-zip-omits-gif-frame-holds?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-ezgif-png-zip-timing-contract" rel="nofollow">technical guide and test fixture</a> describes a tested EZGIF local PNG ZIP without delay fields. Name the time unit in your manifest and validate the delay count against the file list. For a negative control, swap two filenames while leaving their delays in place; a total-duration check still passes, while the center marker at a known time should reveal the mistake.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

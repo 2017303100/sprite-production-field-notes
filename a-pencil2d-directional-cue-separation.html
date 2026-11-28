@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A two-channel movie can still put every sound in the center. That matters when reviewers need to approve a creature approaching from one side of a sprite sequence or compare the directions of two impacts. The tested Pencil2D 0.7.2 movie renderer assembled its sound in mono while the resulting MP4 still reported two channels.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-pencil2d-directional-cue-separation.html">
+<link rel="stylesheet" href="publication.css">
+<title>Confirm a sprite review preserves directional sound | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Confirm a sprite review preserves directional sound</h1><p>A two-channel movie can still put every sound in the center. That matters when reviewers need to approve a creature approaching from one side of a sprite sequence or compare the directions of two impacts. The tested Pencil2D 0.7.2 movie renderer assembled its sound in mono while the resulting MP4 still reported two channels.</p>
+<h2>Put an audible identifier on each side</h2>
+<p>Build a short test take with one tone on the left and a noticeably higher tone on the right. Schedule the tones to overlap and keep the source mix. Decode the exported movie into separate audio channels and measure their dominant frequencies during the overlap. Check that the left identifier is strong on the left and weak on the right, and run the reciprocal check for the other identifier. Allow for the codec and the delivery format when setting tolerances.</p>
+<p>If the native movie export loses the separation, compose the visual sequence with the original stereo mix in a dedicated editor and run the same test on the resulting file. Keep the cue&#x27;s intended exposure in the review manifest so audio replacement cannot silently shift it. FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/pencil2d-review-stereo-wav-exports-mono?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-pencil2d-directional-cue-separation" rel="nofollow">technical guide and test fixture</a> documents a two-channel output that carries both test tones on both sides.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A charged pose can need to appear a fixed time after the first input edge. A pause indicator may need to appear only when input stops. Both behaviors can use delayed playback, but scheduling from every held-input update silently changes which moment starts the delay. Document the desired cue policy next to the clip.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-held-input-sprite-cue-schedule-policy.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test a Sprite Cue Under a Held Button as Well as a Tap | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Test a Sprite Cue Under a Held Button as Well as a Tap</h1><p>A charged pose can need to appear a fixed time after the first input edge. A pause indicator may need to appear only when input stops. Both behaviors can use delayed playback, but scheduling from every held-input update silently changes which moment starts the delay. Document the desired cue policy next to the clip.</p>
+<h2>Put the start and end of input on the same timeline as the cue</h2>
+<p>Send one short tap and record the pose change time. Then hold the same button while reissuing input events more often than the cue delay. With a first-edge policy, the cue should occur at the same delay from the initial press in both tests. With a last-activity policy, it should wait until the quiet interval after the final event. Verify that releasing and pressing again starts a new eligible action, rather than reviving the original cue.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-schedule-unique-postpones-pose-while-input-repeats?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-held-input-sprite-cue-schedule-policy" rel="nofollow">technical guide and test fixture</a> records a native Pygame Zero test where repeatedly scheduling the same callback replaces its pending deadline with a later one. That can be useful for a deliberate quiet-period cue. It is a poor default for a reaction pose meant to fire while the button remains held, so keep both input paths in the acceptance fixture.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

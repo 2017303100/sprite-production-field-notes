@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A landscape label on an AI generation preset describes its intent. The returned PNG can still have a slightly different ratio from the game camera. A direct resize can hide the mismatch by distorting generated props that will later align with foreground sprite layers.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-backdrop-crop-compare-landmark.html">
+<link rel="stylesheet" href="publication.css">
+<title>Review a Generated Backdrop in the Exact Game Camera Before Cutting Sprite Layers | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Review a Generated Backdrop in the Exact Game Camera Before Cutting Sprite Layers</h1><p>A landscape label on an AI generation preset describes its intent. The returned PNG can still have a slightly different ratio from the game camera. A direct resize can hide the mismatch by distorting generated props that will later align with foreground sprite layers.</p>
+<h2>Compare the framing choices on the delivered pixels</h2>
+<p>Decode the returned file first. For an illustrative 1344 by 768 source and an exact 16:9 destination, a full-width crop is 756 pixels high. A centered version removes six rows from each edge before resizing to 1280 by 720. Create a temporary overlay that marks a position-sensitive landmark and a safe boundary for the camera. Compare the cropped result to a letterboxed version that preserves more of the source.</p>
+<p>If the crop removes a prop needed for foreground registration, move it within the allowable range or revise the art. Save the actual crop rectangle with the delivery, since it is what another artist needs to reproduce the alignment. FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/recraft-game-art-raster-preset-ratio-before-game-camera-crop?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-backdrop-crop-compare-landmark" rel="nofollow">technical guide and test fixture</a> measures the crop calculation against the published Recraft raster preset and explains why the nominal selection can differ from the real image.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

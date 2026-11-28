@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated prop used as a flat sprite card can render as a complete rectangle in a two-sided viewer and as a triangle in a one-sided bake. Use the actual downstream renderer&#x27;s culling mode in the fixture. An open card remains a valid surface, so a generic watertightness check is the wrong acceptance rule.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-culling-front-card-two-triangle-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Catch a Half-Missing AI Sprite Card Under the Target Culling Mode | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Catch a Half-Missing AI Sprite Card Under the Target Culling Mode</h1><p>A generated prop used as a flat sprite card can render as a complete rectangle in a two-sided viewer and as a triangle in a one-sided bake. Use the actual downstream renderer&#x27;s culling mode in the fixture. An open card remains a valid surface, so a generic watertightness check is the wrong acceptance rule.</p>
+<p>Create a quad from two triangles and put a different color marker on each half. Make one version with opposite winding on the neighboring faces. At the intended camera angle, require the test to detect the missing half or inconsistent lighting. After correcting the winding, render again and check both markers. Also inspect the common normal against the intended front direction. Consistency can align both triangles yet still orient the whole card away from the camera.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-repair-opposed-surface-faces-before-a-sprite-bake?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-culling-front-card-two-triangle-witness" rel="nofollow">technical guide and test fixture</a> reports a Trimesh repair on an open quad with initially opposed normals. The repaired fixture keeps an open surface with consistent winding. An acceptance test for exported sprites should carry the camera and material settings along with the geometry, particularly if reviewers frequently use a viewer that displays both faces.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

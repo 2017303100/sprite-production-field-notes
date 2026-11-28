@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The reduced-motion path in a sprite editor should lead to the same usable final state as the animated path. A zero-time transition might legitimately skip all intermediate positions; it should not leave the Clip button disabled or an old focus ring in place.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-reduced-motion-completion-states.html">
+<link rel="stylesheet" href="publication.css">
+<title>Verify Reduced Motion Reaches the Same Sprite Preview Result | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Verify Reduced Motion Reaches the Same Sprite Preview Result</h1><p>The reduced-motion path in a sprite editor should lead to the same usable final state as the animated path. A zero-time transition might legitimately skip all intermediate positions; it should not leave the Clip button disabled or an old focus ring in place.</p>
+<h2>Compare the outcomes, not the elapsed time</h2>
+<p>Run the transition once with ordinary motion and once with duration zero. Record the endpoint, the number of completion calls, the state of the controls, and whether temporary graphics were removed. Require one completed action for either path. Add an interrupted normal-motion control if the UI offers Cancel, so its outcome is distinct from completion.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/qt68-motion-timeline-zero-duration-preview-completes-before-start-returns?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-reduced-motion-completion-states" rel="nofollow">technical guide and test fixture</a> captures a Qt completion signal emitted inside the zero-duration start call. Install handlers before starting, and set up any UI resources before that call if cleanup might run immediately. If your accessible mode applies the endpoint directly, route it through the same completion routine. This fixture tests the practical reduced-motion experience independently of any framework’s signal order.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

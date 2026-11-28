@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When a scene changes its movement plan mid-action, the replacement should become active only after every requested property and value has been checked. A constructor that mutates properties sequentially can cancel a working movement before it finds a mistake in the new configuration. Treat validation as a precondition rather than part of the update itself.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-tween-replacement-preflight-transaction.html">
+<link rel="stylesheet" href="publication.css">
+<title>Prove a Failed Replacement Tween Cannot Cancel a Valid Sprite Move | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Prove a Failed Replacement Tween Cannot Cancel a Valid Sprite Move</h1><p>When a scene changes its movement plan mid-action, the replacement should become active only after every requested property and value has been checked. A constructor that mutates properties sequentially can cancel a working movement before it finds a mistake in the new configuration. Treat validation as a precondition rather than part of the update itself.</p>
+<p>Build a test actor whose existing horizontal tween is halfway through. Request a replacement containing a valid horizontal property and a misspelled angle property. Verify the preflight rejects it and the next update advances the old movement. Follow with a fully valid request and verify that it supersedes the old tween as intended. Include a malformed value for a real property too, since existence alone does not establish that a value is usable for interpolation.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-bad-target-construction-can-interrupt-old-motion?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-tween-replacement-preflight-transaction" rel="nofollow">technical guide and test fixture</a> describes a tested Pygame Zero constructor that can stop an existing tween even though a later invalid field prevents the replacement from starting. When replacing a sprite action in production, capture the rejected request&#x27;s field and the actor&#x27;s previous state. That gives the developer evidence to distinguish a typo from a genuine interruption or recovery rule.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Generated game art might include both smooth backgrounds and crisp pixel icons. A pixel icon can look blurry only when another item was drawn first. A one-object shader preview will not reproduce a sampler left attached to a texture unit.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-sampler-overrides-sprite-filter-test.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make a Sprite Filter Regression Depend on Draw Order | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Make a Sprite Filter Regression Depend on Draw Order</h1><p>Generated game art might include both smooth backgrounds and crisp pixel icons. A pixel icon can look blurry only when another item was drawn first. A one-object shader preview will not reproduce a sampler left attached to a texture unit.</p>
+<h2>Swap two neighboring passes</h2>
+<p>Draw a smoothly sampled background, then a small black-and-white pixel badge enlarged enough to show exact boundaries. Run the same two passes in reverse order. The badge should retain its planned filtering either way. Read a boundary sample that can distinguish interpolated gray from the intended two colors. Use an interior point as a control so a missing draw cannot be mistaken for a correctly sharp edge.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/moderngl-game-art-stale-sampler-overrides-next-sprite-filter?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-sampler-overrides-sprite-filter-test" rel="nofollow">technical guide and test fixture</a> describes a ModernGL sampler overriding the next sprite’s texture filter after a texture switch. Bind each pass’s declared sampler or explicitly reset it as part of the state handoff. Capture the effective unit and sampler in the debug output, so a rejected sprite preview is correctly attributed to rendering state rather than the generated source.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

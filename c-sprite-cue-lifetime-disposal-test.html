@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A delayed burst or footstep may be scheduled inside a short helper. If the scheduler only holds a weak reference and the helper owns the last strong reference, the cue can disappear while the sprite animation continues. Tie the callback&#x27;s lifetime to the action or controller that should own it.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-sprite-cue-lifetime-disposal-test.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a Delayed Sprite Cue Alive After Its Scheduling Function Exits | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep a Delayed Sprite Cue Alive After Its Scheduling Function Exits</h1><p>A delayed burst or footstep may be scheduled inside a short helper. If the scheduler only holds a weak reference and the helper owns the last strong reference, the cue can disappear while the sprite animation continues. Tie the callback&#x27;s lifetime to the action or controller that should own it.</p>
+<h2>Check both delivery and cancellation</h2>
+<p>Make a test action that schedules a cue and exits its setup function. Force a collection pass, advance beyond the deadline, and require the cue to appear once in the event log. Then cancel another action before its deadline. Advance time again and verify no cancelled cue appears. Release the retained callback when it is no longer eligible, so the remedy does not accumulate a callback for every shot or footsteps sequence. Use a separate event identity to distinguish the cancelled action from a later replacement.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-ephemeral-closure-for-sprite-cue-is-garbage-collected?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-sprite-cue-lifetime-disposal-test" rel="nofollow">technical guide and test fixture</a> records a native Pygame Zero clock fixture where a retained callback outlives an inline lambda even though both share a delay. Running the callback directly is a poor regression for this issue. The test should cross the actual scheduling boundary and the end of the setup function&#x27;s scope.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

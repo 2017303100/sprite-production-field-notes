@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated grayscale badge can look unexpectedly green or opaque after entering a GPU preview. A fully opaque white example is too forgiving to detect a channel mix-up. Test with a pixel that makes both the gray value and coverage easy to identify.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-gray-alpha-upload-swizzle-test.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test Grayscale Sprite Previews with a Half-Transparent Pixel | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Test Grayscale Sprite Previews with a Half-Transparent Pixel</h1><p>A generated grayscale badge can look unexpectedly green or opaque after entering a GPU preview. A fully opaque white example is too forgiving to detect a channel mix-up. Test with a pixel that makes both the gray value and coverage easy to identify.</p>
+<h2>Keep a known value in each source channel</h2>
+<p>Use a tiny sample with gray 124 and alpha 72. Read the resulting shader output before compositing and require color channels of 124, 124 and 124 with alpha 72. Then draw it onto a dark and a light checkerboard and verify that the coverage has a visible effect. Repeat with a separate two-channel data texture that is meant to keep its red and green values independent.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/moderngl-game-art-grayscale-alpha-png-two-channel-upload?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-gray-alpha-upload-swizzle-test" rel="nofollow">technical guide and test fixture</a> shows what ModernGL initially samples from gray-and-alpha bytes and how texture swizzling corrects that presentation. Choose the swizzle only when the decoded format is actually grayscale plus alpha, or convert to explicit RGBA on upload. Logging the decoded pixel mode makes a future asset-format change far easier to diagnose.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

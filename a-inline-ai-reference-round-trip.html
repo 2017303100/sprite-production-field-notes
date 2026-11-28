@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A local file path identifies an image on an artist&#x27;s machine. It does not give an external image-generation service the file contents. If the selected API supports a JSON image data URL, validate the encoded input at the request boundary without uploading a real reference during testing.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-inline-ai-reference-round-trip.html">
+<link rel="stylesheet" href="publication.css">
+<title>Verify the Bytes in a Local AI Sprite Reference Before Upload | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Verify the Bytes in a Local AI Sprite Reference Before Upload</h1><p>A local file path identifies an image on an artist&#x27;s machine. It does not give an external image-generation service the file contents. If the selected API supports a JSON image data URL, validate the encoded input at the request boundary without uploading a real reference during testing.</p>
+<p>Create a small, synthetic PNG with a distinctive semitransparent pixel. Build the request using the same adapter as production and pass it to an offline capture. Parse the media type, decode the base64 component and compare its digest to the input. Decoding the result as an image should reproduce the dimensions and the witness pixel. Submit a filesystem path and mismatched media type as negative cases. Neither should reach the capture as an approved image input.</p>
+<h2>Keep the payload out of routine logs</h2>
+<p>Record a job identifier, byte length and verification result rather than the serialized data URL. Use the vendor&#x27;s documented limits when validating actual reference sizes. FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/recraft-game-art-local-art-reference-data-url-round-trips-png?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-inline-ai-reference-round-trip" rel="nofollow">technical guide and test fixture</a> uses a dummy transport to demonstrate the bytes round trip, which validates client behavior independently of a live service&#x27;s output.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

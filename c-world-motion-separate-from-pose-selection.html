@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An asset, its registered image key, and the display name on the animation timeline can diverge when a pose is renamed. Catch that mismatch before sending an actor into an action whose first landing draw may call for a missing image.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-world-motion-separate-from-pose-selection.html">
+<link rel="stylesheet" href="publication.css">
+<title>Reject an unknown Pygame Zero pose key before motion begins | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Reject an unknown Pygame Zero pose key before motion begins</h1><p>An asset, its registered image key, and the display name on the animation timeline can diverge when a pose is renamed. Catch that mismatch before sending an actor into an action whose first landing draw may call for a missing image.</p>
+<p>Give a disposable move two image keys with easily recognized silhouettes. Ask the same image loader used by the game to resolve them before starting a movement tween. Run a negative case with a misspelled landing name. Expect the validator to report the exact name and action and keep the actor’s current movement and image intact. Fix the name, then rerun and check that the numeric travel changes position while every drawn image key is one of the preflighted names.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-animate-image-name-needs-discrete-frame-selection?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-world-motion-separate-from-pose-selection" rel="nofollow">technical guide and test fixture</a> records Pygame Zero 1.2.1 raising a type error when tween arithmetic reaches an image-name string. Assigning a valid key directly draws the intended landing image in that fixture. Use direct image assignment for pose changes in this workflow. A planned crossfade can draw validated surfaces and interpolate their numeric opacity with a compositor that supports the effect.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

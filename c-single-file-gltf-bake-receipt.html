@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated prop can be passed to a sprite baker as one JSON file or as a scene with detached resources. Choose the delivery form based on what the receiver actually imports. Seeing a valid scene manifest is insufficient if its material depends on a binary file outside the package or if the receiver declines embedded buffers.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-single-file-gltf-bake-receipt.html">
+<link rel="stylesheet" href="publication.css">
+<title>Match a Sprite Bake Package to the Recipient’s glTF Resource Rules | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Match a Sprite Bake Package to the Recipient’s glTF Resource Rules</h1><p>A generated prop can be passed to a sprite baker as one JSON file or as a scene with detached resources. Choose the delivery form based on what the receiver actually imports. Seeing a valid scene manifest is insufficient if its material depends on a binary file outside the package or if the receiver declines embedded buffers.</p>
+<h2>Rehearse both delivery shapes in empty directories</h2>
+<p>Use a tiny textured prop with a clearly marked material corner. Export a detached bundle and an embedded version. Copy each into a separate staging directory that lacks the source textures. Enumerate all referenced buffers, open the scene in the actual baking tool, and sample the marked corner in the resulting sprite. For a missing-dependency control, remove one detached buffer from a test copy and require the check to reject the bundle.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-package-textured-gltf-as-one-json-with-embedded-buffers?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-single-file-gltf-bake-receipt" rel="nofollow">technical guide and test fixture</a> reports a Trimesh glTF fixture with multiple detached binary resources or one manifest carrying data URI buffers. It measures the export structure. It does not qualify every importer. If your publishing system restricts per-file size, record that budget with the selected format and keep the complete resource list for the release.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

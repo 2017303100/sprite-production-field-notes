@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A code example can load a nested pose via a Python object while the packaged animation fails to load the same pose by string. Keep a clear distinction between an asset&#x27;s logical clip name and its resource key relative to the image root. Store the latter in the delivered manifest instead of copying a dotted expression from an editor script.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-sprite-nested-key-packaging-test.html">
+<link rel="stylesheet" href="publication.css">
+<title>Verify Nested Sprite Resource Keys at the Packaging Boundary | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Verify Nested Sprite Resource Keys at the Packaging Boundary</h1><p>A code example can load a nested pose via a Python object while the packaged animation fails to load the same pose by string. Keep a clear distinction between an asset&#x27;s logical clip name and its resource key relative to the image root. Store the latter in the delivered manifest instead of copying a dotted expression from an editor script.</p>
+<p>Create two equal-sized images under different nested folders with distinct marker colors. Include one correct slash-delimited path in a test manifest and deliberately include a dotted spelling in a bad manifest. Load the packaged files through the same runtime entry point that uses the manifest. For valid records, verify the decoded marker belongs to the intended directory. For the invalid record, report the exact bad key before starting playback. Run the same check in production&#x27;s packaging layout, since a test that loads source files can hide a copied or missing subdirectory.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-actor-nested-file-key-uses-slash?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-sprite-nested-key-packaging-test" rel="nofollow">technical guide and test fixture</a> shows a Pygame Zero 1.2.1 test where Python attribute traversal and the Actor&#x27;s resource string need different syntax. Keep file case consistent too. A manifest that survives one filesystem&#x27;s rules can still fail on a receiving system with different case sensitivity.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A character can reach the correct contact pose and still have the wrong impact timing. A hold that stretches the approach instead of preserving its endpoint changes the action’s readability, even if the clip starts and ends in the expected place.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-contact-hold-release-boundary.html">
+<link rel="stylesheet" href="publication.css">
+<title>Approve the Contact Hold by Checking When Motion Resumes | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Approve the Contact Hold by Checking When Motion Resumes</h1><p>A character can reach the correct contact pose and still have the wrong impact timing. A hold that stretches the approach instead of preserving its endpoint changes the action’s readability, even if the clip starts and ends in the expected place.</p>
+<h2>Inspect both boundaries of the freeze</h2>
+<p>Use a test action with a 200 ms approach, a 300 ms stationary hold, and a 200 ms recovery. Capture the first contact, a midpoint of the hold, and a point after the recovery starts. The first two should share the same target position. The third should show that movement has resumed. Add one sample before contact to make sure the approach was not accidentally stretched across the whole hold.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/qt68-motion-timeline-sequential-pause-protects-contact-pose?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-contact-hold-release-boundary" rel="nofollow">technical guide and test fixture</a> gives the corresponding Qt sequential animation fixture. Keep duration and arrival position visible in the metadata used for sprite reviews. If another system writes to the same position during the hold, add a test with that writer enabled; the pause itself does not prevent an unrelated track from moving the actor.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

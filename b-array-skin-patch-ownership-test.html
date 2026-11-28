@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Artists often compare alternate skins with identical canvas coordinates. A hot-reload patch must update a particular skin as well as a particular rectangle. If the patch loses the layer identifier, another variant can inherit an edit while the target looks unchanged.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-array-skin-patch-ownership-test.html">
+<link rel="stylesheet" href="publication.css">
+<title>Reload One AI Skin Layer Without Touching the Other Skins | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Reload One AI Skin Layer Without Touching the Other Skins</h1><p>Artists often compare alternate skins with identical canvas coordinates. A hot-reload patch must update a particular skin as well as a particular rectangle. If the patch loses the layer identifier, another variant can inherit an edit while the target looks unchanged.</p>
+<h2>Place witnesses in neighboring layers</h2>
+<p>Build two small skin layers with different colors at the same coordinates. Patch one texel in the second layer, then sample the target, its spatial neighbor, and the same point in the first layer. Only the target should change. Repeat with a reload that reverses the assigned layer order in a generated manifest, so the test catches hardcoded indices.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/moderngl-game-art-patch-one-rectangle-in-one-texture-array-layer?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-array-skin-patch-ownership-test" rel="nofollow">technical guide and test fixture</a> shows a ModernGL patch constrained to one rectangle and one layer. Map the source asset and approved revision to a resolved layer ID before issuing the upload. If the texture has mipmaps, separately test the edited layer at its displayed lower resolutions; write-scope correctness at the base level does not establish that the derived levels were updated.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

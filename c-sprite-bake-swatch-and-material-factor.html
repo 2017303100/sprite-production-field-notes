@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A prop-to-sprite conversion may replace texture sampling with vertex colors for a lightweight bake. In that workflow, a sampled texel and a rendered swatch need not have the same target value. Material parameters can apply color and alpha after the sample has been taken. Decide whether the recipient receives both parts or receives a deliberately baked result.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-sprite-bake-swatch-and-material-factor.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep Material Tint and Sampled Vertex Colors in the Same Sprite Bake Contract | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Keep Material Tint and Sampled Vertex Colors in the Same Sprite Bake Contract</h1><p>A prop-to-sprite conversion may replace texture sampling with vertex colors for a lightweight bake. In that workflow, a sampled texel and a rendered swatch need not have the same target value. Material parameters can apply color and alpha after the sample has been taken. Decide whether the recipient receives both parts or receives a deliberately baked result.</p>
+<h2>Compare a color witness with a rendered crop</h2>
+<p>Give a small textured triangle three easily recognized corner colors, then apply a material tint that affects one color channel and alpha. After conversion, record the samples the exporter emits and any material factor it still carries. Render a controlled crop on a contrasting background. Compare with the texture-backed reference under the same lighting and display pipeline. Include an untinted control so the test detects double tinting as well as a missing tint.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-inspect-texture-to-vertex-color-channel-sampling-before-bake?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-sprite-bake-swatch-and-material-factor" rel="nofollow">technical guide and test fixture</a> reports a Trimesh fixture where the sampled RGBA values remain unchanged while the GLB records a separate base-color factor. Preserve the distinction in your bake reviews. Avoid multiplying display byte values blindly when the material pipeline expects a different color or coverage convention.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

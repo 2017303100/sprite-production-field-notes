@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated SVG badge might look solid in an editor where its painted stroke is visible, but a mesh process needs actual enclosed regions to extrude. First decide whether the target is a solid plaque or an outlined badge with a hollow center. Those cases call for different authored geometry even if their outer dimensions are identical.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-badge-extrusion-open-stroke-policy.html">
+<link rel="stylesheet" href="publication.css">
+<title>Decide Whether a Generated SVG Badge Is a Filled Solid or a Border Before Extrusion | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Decide Whether a Generated SVG Badge Is a Filled Solid or a Border Before Extrusion</h1><p>A generated SVG badge might look solid in an editor where its painted stroke is visible, but a mesh process needs actual enclosed regions to extrude. First decide whether the target is a solid plaque or an outlined badge with a hollow center. Those cases call for different authored geometry even if their outer dimensions are identical.</p>
+<h2>Validate the geometry before baking a silhouette</h2>
+<p>Draw a rectangular centerline with one missing side as a failing case. For the solid case, supply a closed outer contour. For the border case, build the intended stroke&#x27;s filled outline with its inner contour. Import the paths into the extrusion tool, inspect valid regions and area, then bake each result at a fixed scale. Test a point in the center and a point on the border. The solid and outlined bakes should differ at the center by design.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-close-svg-outline-before-making-a-solid-game-prop?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-badge-extrusion-open-stroke-policy" rel="nofollow">technical guide and test fixture</a> shows a Trimesh fixture where adding closure changes a visible path from zero full polygons to one region with measurable area. Closing an arbitrary centerline is insufficient for a hollow badge. Record the intended topology with the source so the automated repair cannot silently change a design decision.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

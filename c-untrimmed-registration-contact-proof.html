@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A frame extracted from a trimmed atlas can be sharper and smaller than the original authored canvas. That is useful for texture storage. If those same PNGs go back into an editor as standalone cels, placing each cropped image at the origin makes the feet jump as their silhouettes shift. State whether the delivery promises packed pixels or original registration.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-untrimmed-registration-contact-proof.html">
+<link rel="stylesheet" href="publication.css">
+<title>Preserve Foot Registration When Returning Atlas Cels to an Animator | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Preserve Foot Registration When Returning Atlas Cels to an Animator</h1><p>A frame extracted from a trimmed atlas can be sharper and smaller than the original authored canvas. That is useful for texture storage. If those same PNGs go back into an editor as standalone cels, placing each cropped image at the origin makes the feet jump as their silhouettes shift. State whether the delivery promises packed pixels or original registration.</p>
+<h2>Build a round-trip proof with two unlike crops</h2>
+<p>Design two poses on a common 12 × 10 canvas. Mark the same foot position in both and give one pose a wider silhouette. After packing it, use the logical canvas size and placement offsets to reconstruct each standalone PNG. Decode the saved PNGs and verify the common dimensions and the identical foot position. Then place a frame from the cropped-only output at the same origin as a negative control. Its marker should shift, proving that the test can distinguish the two delivery types.</p>
+<p>The <a href="https://www.framesprite.com/guides/flame-texturepacker-rasterize-trimmed-source-size-mismatch?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-untrimmed-registration-contact-proof" rel="nofollow">technical guide and test fixture</a> compares packed extraction, logical-canvas rendering, and inherited rasterization in a specific Flame bridge setup. A reported original size is useful metadata, but the acceptance test needs to inspect the dimensions and transparent margins of the file an animator will open.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

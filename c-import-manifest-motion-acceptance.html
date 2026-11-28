@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A valid animation-loader result can contain one static frame. That is enough for a badge or idle fallback but insufficient for an attack or run cycle. Give the importer an explicit motion requirement in the asset manifest so a still image cannot silently qualify as a required clip.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-import-manifest-motion-acceptance.html">
+<link rel="stylesheet" href="publication.css">
+<title>Require Real Motion for a Sprite Clip That Must Animate | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Require Real Motion for a Sprite Clip That Must Animate</h1><p>A valid animation-loader result can contain one static frame. That is enough for a badge or idle fallback but insufficient for an attack or run cycle. Give the importer an explicit motion requirement in the asset manifest so a still image cannot silently qualify as a required clip.</p>
+<p>Build two matching-dimension fixtures: a PNG of one painted pose and an animated asset with three distinct poses and known holds. Import both through the same receiver. For the static record, require a valid image and apply your project&#x27;s single-pose policy. For the required clip, check at least the count, two visually distinct pose markers, and the accepted timing. A short test with three copies of one frame is useful too, since the count alone does not establish meaningful motion if the artwork is supposed to change.</p>
+<p>The <a href="https://www.framesprite.com/guides/sdl-image-static-png-loadanimation-succeeds-but-is-one-pose?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-import-manifest-motion-acceptance" rel="nofollow">technical guide and test fixture</a> reports that SDL_image 3.4.8 can wrap a still PNG in a valid one-frame animation object with zero delay. Keep static input as an intentionally supported route rather than a catch-all fallback. If a required animation arrives with one image, report the relevant manifest field and reject it before the game starts its animation timer.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

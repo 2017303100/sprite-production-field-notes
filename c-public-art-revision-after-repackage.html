@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite atlas can combine bakes from several prop revisions. If a reviewer sees the correct painted pixels but cannot trace the source version, a later rebuild can accidentally replace them. Keep a small non-sensitive revision identifier with the source export and maintain a separate manifest linking it to the delivered images.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-public-art-revision-after-repackage.html">
+<link rel="stylesheet" href="publication.css">
+<title>Trace a Generated Sprite to Its Approved Model Revision After Repacking | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Trace a Generated Sprite to Its Approved Model Revision After Repacking</h1><p>A sprite atlas can combine bakes from several prop revisions. If a reviewer sees the correct painted pixels but cannot trace the source version, a later rebuild can accidentally replace them. Keep a small non-sensitive revision identifier with the source export and maintain a separate manifest linking it to the delivered images.</p>
+<h2>Read the final artifact instead of the intermediate file</h2>
+<p>Tag an illustrative GLB with a short identifier such as <code>lantern-review-02</code>. Pass it through the same optimization and packaging steps used for delivery. Read the final file&#x27;s revision entry and compare it against the bake manifest. Try an untagged control and a second file with a different identifier; your gate should detect absence and mismatch independently. A renderer opening the GLB successfully does not validate the revision label.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-store-provenance-label-in-glb-asset-extras?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-public-art-revision-after-repackage" rel="nofollow">technical guide and test fixture</a> demonstrates writing an art revision to GLB <code>asset.extras</code> through Trimesh and examining it in the exported container. Later tools may discard arbitrary extras. Make the separate manifest authoritative when preservation is uncertain, and keep private prompts, account details and user information out of distributable metadata. A compact build identifier is enough for a reproducible review.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

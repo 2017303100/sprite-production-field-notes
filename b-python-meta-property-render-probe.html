@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite viewport can remain frozen while a debugging panel shows a property changing. Before editing easing curves or replacing frames, establish whether the animation updates the exact variable that the draw code reads.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-python-meta-property-render-probe.html">
+<link rel="stylesheet" href="publication.css">
+<title>Trace a Sprite’s Animation Value All the Way to the Preview | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Trace a Sprite’s Animation Value All the Way to the Preview</h1><p>A sprite viewport can remain frozen while a debugging panel shows a property changing. Before editing easing curves or replacing frames, establish whether the animation updates the exact variable that the draw code reads.</p>
+<h2>Inspect the record and the visible result</h2>
+<p>Drive a simple numeric property from zero to ten and sample its midpoint. Check that the property appears in the QObject meta-object, then read the Python-facing value and the position of a test marker in the viewport. They should agree on the driven state. Add a second control that uses an unregistered Python attribute, and verify that your diagnostic distinguishes registration failure from a broken render connection.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/qt68-motion-timeline-animate-qt-meta-property-instead-of-python-attribute?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-python-meta-property-render-probe" rel="nofollow">technical guide and test fixture</a> documents a value observable via Qt while a same-named Python attribute stays unchanged. Declare the intended writable property and update the render binding through its setter or signal. Keep the animation logic independent of pixel cropping so a render mismatch produces a precise test result rather than being mistaken for a defective sprite sheet.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A dash and a teleport can move an actor the same distance on an open row. They need different sprite cues when the path crosses a solid tile or a floor switch. Define which intermediate cells the action visits before deciding where to display its arrival pose.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-sprig-dash-path-versus-teleport.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test what happens along a Sprig dash before picking its animation | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Test what happens along a Sprig dash before picking its animation</h1><p>A dash and a teleport can move an actor the same distance on an open row. They need different sprite cues when the path crosses a solid tile or a floor switch. Define which intermediate cells the action visits before deciding where to display its arrival pose.</p>
+<h2>Check position and arrival cues independently</h2>
+<p>Create a horizontal three-step movement fixture with an unblocked destination. In one copy, put a solid wall in the second cell of the path. In another, replace it with a passable floor switch. Log each accepted step and start the final animation at the actor’s actual endpoint. The wall case should stop before the obstacle and select the blocked pose. The switch case should trigger its action exactly once if the dash visits that cell. Test teleport separately using the same destination and expect only its destination event if that is the intended design.</p>
+<p>The <a href="https://www.framesprite.com/guides/sprig-multi-cell-position-change-can-skip-solid-tile?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-sprig-dash-path-versus-teleport" rel="nofollow">technical guide and test fixture</a> documents a standalone Sprig 1.1.3 witness in which a direct two-cell assignment succeeds across a solid intervening tile. A one-cell move into the wall fails. Record whether your movement routine checks each accepted step so the sprite sheet’s blocked and arrival poses reflect gameplay.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

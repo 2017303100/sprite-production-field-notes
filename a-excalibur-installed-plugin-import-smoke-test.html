@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An install can succeed while the runtime fails before it reaches any sprite assets. In the tested 1.0.0 release of the Excalibur Sprite Fusion plugin, the package&#x27;s ESM export referred to an unminified file missing from the shipped archive. The release&#x27;s main entry named an existing minified file.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-excalibur-installed-plugin-import-smoke-test.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test the Sprite Fusion plugin before diagnosing a blank map | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Test the Sprite Fusion plugin before diagnosing a blank map</h1><p>An install can succeed while the runtime fails before it reaches any sprite assets. In the tested 1.0.0 release of the Excalibur Sprite Fusion plugin, the package&#x27;s ESM export referred to an unminified file missing from the shipped archive. The release&#x27;s main entry named an existing minified file.</p>
+<h2>Give module import and map load separate results</h2>
+<p>Use a clean install from the release lockfile in a test job. First import the plugin with the same runtime or bundler you ship. Then open a one-cell map and match its source rectangle against a tiny PNG with an unmistakable color. Keep a third control where the import still works but the PNG is deliberately missing. These checks identify which failure occurs before asset loading and which involves the asset bundle.</p>
+<p>Prefer the public entry when it works. If your pinned release needs a temporary alias, document the exact package version and add an upgrade test for the public entry. The smoke job can then tell you when the alias can be removed without treating a source-tree import as proof the published package works. FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/sprite-fusion-excalibur-published-package-import-path?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-excalibur-installed-plugin-import-smoke-test" rel="nofollow">technical guide and test fixture</a> covers the tested package and its working entry.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

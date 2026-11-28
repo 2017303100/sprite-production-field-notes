@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI sprite review application may let artists switch between several game projects that reuse filenames like `idle.png`. A preview can show artwork from the first project after switching roots if the image cache has a longer lifetime than the project. Use a project-scoped loader or a fresh preview process for an independent session.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-preview-project-switch-image-isolation.html">
+<link rel="stylesheet" href="publication.css">
+<title>Switch Between Sprite Projects Without Borrowing Their Cached Art | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Switch Between Sprite Projects Without Borrowing Their Cached Art</h1><p>An AI sprite review application may let artists switch between several game projects that reuse filenames like <code>idle.png</code>. A preview can show artwork from the first project after switching roots if the image cache has a longer lifetime than the project. Use a project-scoped loader or a fresh preview process for an independent session.</p>
+<p>Create projects A and B with visually distinct images under the same key and with equal sizes. Switch from A to B and back to A in the same application. Sample the preview after each switch and verify the expected source marker. Include one shared key requested under identical loading arguments in both projects. A test that uses separate filenames cannot reveal stale reuse. Keep a second check that changes a project revision without changing its root if your application supports live reload.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-resource-root-switch-keeps-reused-image-cache?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-preview-project-switch-image-isolation" rel="nofollow">technical guide and test fixture</a> records a Pygame Zero 1.2.1 case where changing the root alone did not evict a previously loaded image and a fresh loader read the other project correctly. Put the project identity next to the asset identity in diagnostics, so a confusing screenshot can be traced back to the loader session that supplied it.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

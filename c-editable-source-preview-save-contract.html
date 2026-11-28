@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A review asset may need a different name from the editable sprite the team will keep revising. An export command that creates a derivative and changes the active document identity can reroute the artist&#x27;s next save. Verify the derivative on disk and the editor&#x27;s target for later saves as separate outcomes.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-editable-source-preview-save-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a Sprite’s Preview Delivery Separate From Its Editable Source | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep a Sprite’s Preview Delivery Separate From Its Editable Source</h1><p>A review asset may need a different name from the editable sprite the team will keep revising. An export command that creates a derivative and changes the active document identity can reroute the artist&#x27;s next save. Verify the derivative on disk and the editor&#x27;s target for later saves as separate outcomes.</p>
+<p>Start with an editable test document that has one visible revision marker. Write a copy called <code>movement-review.ase</code> into a review folder. Immediately record the active source path. Then add a second marker and run the ordinary save action you expect the artist to use. Reopen both files. In the intended copy behavior, the review file has the original marker while the editable file also contains the second mark. That exercise detects accidental renaming even if both files exist after export.</p>
+<p>The <a href="https://www.framesprite.com/guides/libresprite13-handoff-saveas-copy-keeps-active-source-name?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-editable-source-preview-save-contract" rel="nofollow">technical guide and test fixture</a> compares normal save-as and Save Copy As behavior through the LibreSprite 1.3 script API. Keep temporary review folders and canonical art paths distinct in manifest records. If a team truly promotes the review version to an editable source, treat that as a separate workflow that updates the source record and tests the next save explicitly.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

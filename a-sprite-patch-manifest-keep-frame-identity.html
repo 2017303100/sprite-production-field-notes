@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When an artist corrects three poses in a long clip, the release patch should identify their original slots. If the new files get renumbered from one, a downstream packer can overwrite the opening of the animation instead of the corrected section.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-sprite-patch-manifest-keep-frame-identity.html">
+<link rel="stylesheet" href="publication.css">
+<title>Patch a Short Animation Range Without Renumbering Its Neighbors | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Patch a Short Animation Range Without Renumbering Its Neighbors</h1><p>When an artist corrects three poses in a long clip, the release patch should identify their original slots. If the new files get renumbered from one, a downstream packer can overwrite the opening of the animation instead of the corrected section.</p>
+<p>Make a maintenance fixture with at least one frame on either side of the intended replacement. Request original positions 3 through 5 and store a tuple for each output with the clip identifier, source exposure and expected pixel marker. Join the replacements to the master manifest on clip plus exposure. Avoid interpreting the numeric suffix as the patch&#x27;s ordinal position in the delivery.</p>
+<h2>Guard the unchanged cells</h2>
+<p>Read digests for frames 2 and 6 before applying the patch, then compare them after repacking. Also require each replacement&#x27;s visual marker to appear in its intended slot. Use a deliberately renumbered patch as a negative test. The importer should reject its unexpected frame set before modifying the atlas.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/pencil2d-sprite-export-an-absolute-pencil2d-frame-range-with-stable-file-ids?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-sprite-patch-manifest-keep-frame-identity" rel="nofollow">technical guide and test fixture</a> measures an inclusive Pencil2D export that retains the absolute suffixes. Use that behavior as the producer contract and test your replacement logic independently.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

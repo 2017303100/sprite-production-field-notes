@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite sheet packer may add transparent room to align short poses with a shared anchor. If the added bytes are opaque black, a black-background preview looks fine while the game displays a box around the actor.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-raster-padding-alpha-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Verify Padded Sprite Cels Over Two Background Colors | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Verify Padded Sprite Cels Over Two Background Colors</h1><p>A sprite sheet packer may add transparent room to align short poses with a shared anchor. If the added bytes are opaque black, a black-background preview looks fine while the game displays a box around the actor.</p>
+<h2>Inspect padding and artwork independently</h2>
+<p>Crop a known red pose into a cell that extends one pixel beyond the source’s left edge. Check the dimensions and one center pixel, then read the alpha value of the added column after encoding. Render that delivered image over a pale and a dark background. The padding should reveal both backgrounds, while the red control remains painted at the authored location.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/qt68-sprite-delivery-padded-raster-crop-inherits-source-alpha-format?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-raster-padding-alpha-witness" rel="nofollow">technical guide and test fixture</a> compares identical Qt crops from sources with and without alpha support. Convert before padding if the artwork should retain transparent margins, or start with an explicit transparent destination. Add an opaque-fill control when your producer supports background plates. This ensures the validator recognizes deliberately opaque padding instead of enforcing a blanket rule against any black edge.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

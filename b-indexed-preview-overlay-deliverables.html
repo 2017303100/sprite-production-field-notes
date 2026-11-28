@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An artist may deliver indexed sprites because the game depends on their palette slots. An annotated review needs painted markers, but baking those markers into the original indexed asset can change the contract or silently fail to draw them.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-indexed-preview-overlay-deliverables.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep Editable Palette Art and Painted Sprite Proofs Separate | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep Editable Palette Art and Painted Sprite Proofs Separate</h1><p>An artist may deliver indexed sprites because the game depends on their palette slots. An annotated review needs painted markers, but baking those markers into the original indexed asset can change the contract or silently fail to draw them.</p>
+<h2>Compare clean and annotated outputs</h2>
+<p>Build a two-color indexed fixture with one transparent corner. Make a review copy in a format supported by the painter and overlay a small marker across a known visible location. Check that the marker is present in the proof and absent from the clean deliverable. Compare the clean image’s index array against the input, including its transparent index. Verify that the preview renderer actually initialized before saving either file.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/qt68-sprite-delivery-qpaint-overlay-does-not-draw-on-indexed-cel?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-indexed-preview-overlay-deliverables" rel="nofollow">technical guide and test fixture</a> describes a Qt trial where an Indexed8 image displays correctly but does not accept the painter. If a recipient needs indexed review output too, explicitly quantize a separate rendered proof and check the marker survives. A loaded image with a valid width tells you nothing about which output format should own the annotations.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

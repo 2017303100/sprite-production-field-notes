@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A square cell export can add whitespace around an unchanged animation. If a later step removes that whitespace independently for each pose, the character may appear to jump even when the source animation had a fixed registration point.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-render-surface-padding-registration.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep the Same Sprite Registration Across Padded Render Surfaces | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep the Same Sprite Registration Across Padded Render Surfaces</h1><p>A square cell export can add whitespace around an unchanged animation. If a later step removes that whitespace independently for each pose, the character may appear to jump even when the source animation had a fixed registration point.</p>
+<p>Choose two visibly different poses with the same planted foot on a documented location in the composition. Render them into the planned square surface and into one surface with the composition&#x27;s ratio. Measure the alpha bounds and calculate where the planted foot sits before trimming. Then trim, save each crop offset and rebuild the poses into their delivery boxes.</p>
+<h2>Check the anchored result after packing</h2>
+<p>Compare the foot position after the actual atlas is decoded. Its target position should agree across the two poses. If your tool reports bounds correctly but movement remains, inspect how the consumer applies the recorded trim offsets. A constant final texture size alone cannot verify visible placement.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/rlottie-sprite-verify-rlottie-sprite-filmstrip-sizing-in-a-different-render-surface?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-render-surface-padding-registration" rel="nofollow">technical guide and test fixture</a> measures different alpha bounds for the same composition rendered into several output shapes. Use those measurements as a reminder to verify artwork placement separately from the selected cell dimensions.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

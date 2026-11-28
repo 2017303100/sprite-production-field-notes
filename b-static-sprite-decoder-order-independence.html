@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An atlas importer may first make a thumbnail and later decode the same source at full size. If that workflow reuses a consumed device, success can depend on which view the user opened first. Test the shared byte source under both sequences.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-static-sprite-decoder-order-independence.html">
+<link rel="stylesheet" href="publication.css">
+<title>Decode a Sprite Thumbnail and Full Asset in Either Order | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Decode a Sprite Thumbnail and Full Asset in Either Order</h1><p>An atlas importer may first make a thumbnail and later decode the same source at full size. If that workflow reuses a consumed device, success can depend on which view the user opened first. Test the shared byte source under both sequences.</p>
+<h2>Swap consumer order in the test</h2>
+<p>Use an 8 × 4 fixture with a colored mark away from the origin. Run thumbnail first, then full decode. Repeat in reverse order and verify the emitted full-size content and the thumbnail’s expected marker. Add a direct second-decode control that intentionally leaves the buffer at its consumed position. The test should report a read-boundary error rather than classify the original PNG as corrupt.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/qt68-sprite-delivery-reader-reattach-buffer-before-second-decode?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-static-sprite-decoder-order-independence" rel="nofollow">technical guide and test fixture</a> documents an in-memory Qt decode that succeeds again after rewinding. Give each independent consumer a fresh readable device or an explicit rewind. If the underlying input is not seekable, retain the asset bytes once before offering repeat decode. Keep sequential animation reads separate from this static-image ownership rule.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Phone JPEGs can carry raw dimensions and an orientation tag that changes how a browser decodes the drawing. If your manifest uses only the stored header dimensions, a sprite sheet maker can reserve a landscape cell for artwork that arrives upright in a portrait rectangle.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-phone-image-display-geometry-preflight.html">
+<link rel="stylesheet" href="publication.css">
+<title>Normalize Phone Image Orientation Before Reserving Sprite Sheet Cells | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Normalize Phone Image Orientation Before Reserving Sprite Sheet Cells</h1><p>Phone JPEGs can carry raw dimensions and an orientation tag that changes how a browser decodes the drawing. If your manifest uses only the stored header dimensions, a sprite sheet maker can reserve a landscape cell for artwork that arrives upright in a portrait rectangle.</p>
+<h2>Compare the raw and decoded paths</h2>
+<p>Prepare two test JPEGs with the same stored canvas and an asymmetric colored corner. Give one the normal orientation and the other a tag that corresponds to a quarter turn. Decode with the actual browser or platform used by your packer. Capture the observed canvas dimensions and corner locations, then allocate atlas cells based on that result.</p>
+<p>Avoid rotating a file twice. If the orientation is already applied during decode, a second manual rotation would corrupt the pose. To prove the packed result, sample the marker at the expected corner and measure the final crop.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/framesprite-phone-jpeg-exif-changes-sheet-cell-size?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-phone-image-display-geometry-preflight" rel="nofollow">technical guide and test fixture</a> reports a browser test where the same stored 40 by 16 pixels export as either 40 by 16 or 16 by 40, depending on the orientation tag. Keep that preflight test near the real receiving path.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

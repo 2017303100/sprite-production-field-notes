@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated prop may store coverage on its vertices and rely on the baking material to turn that coverage into transparency in the sprite. Check the geometry handoff and the actual bake independently. A file can retain alpha while an opaque material ignores it, and a material cannot recover a value the interchange step already discarded.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-vertex-alpha-before-after-bake.html">
+<link rel="stylesheet" href="publication.css">
+<title>Carry a Fractional Alpha Witness Through a Prop-to-Sprite Bake | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Carry a Fractional Alpha Witness Through a Prop-to-Sprite Bake</h1><p>A generated prop may store coverage on its vertices and rely on the baking material to turn that coverage into transparency in the sprite. Check the geometry handoff and the actual bake independently. A file can retain alpha while an opaque material ignores it, and a material cannot recover a value the interchange step already discarded.</p>
+<p>Design a reference triangle with one blue vertex at alpha 95 and two fully opaque vertices. Reload the proposed interchange file and read the blue vertex&#x27;s full RGBA tuple. Then bake in a controlled scene with a transparency-aware material. Compare a small reference region near that vertex over two contrasting backgrounds to see that coverage affects the image. Add an opaque-material variant as a negative control so the test distinguishes format loss from shader configuration.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-preserve-vertex-alpha-when-changing-mesh-format?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-vertex-alpha-before-after-bake" rel="nofollow">technical guide and test fixture</a> reports a Trimesh 5.2.2 round trip where binary PLY retains the alpha and the tested OBJ color path reloads the same RGB with alpha 255. This is evidence about those specific paths, rather than a substitute for validating the recipient. Keep a qualified format and material pair in the approved bake recipe.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

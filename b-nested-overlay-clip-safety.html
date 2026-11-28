@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite sheet maker may render a glow wider than a pose while still promising to keep all effects inside that pose’s allocated cell. A local overlay clip can replace the parent restriction and paint over a neighboring icon without changing atlas metadata.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-nested-overlay-clip-safety.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a Painted Effect Out of the Neighboring Atlas Cell | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep a Painted Effect Out of the Neighboring Atlas Cell</h1><p>A sprite sheet maker may render a glow wider than a pose while still promising to keep all effects inside that pose’s allocated cell. A local overlay clip can replace the parent restriction and paint over a neighboring icon without changing atlas metadata.</p>
+<h2>Sample the overlap and both excluded regions</h2>
+<p>Set the cell boundary over the left part of the fixture and a glow’s local clip so only a narrow band overlaps it. Give the neighboring cell a different marker. Run the effect and require changed pixels only in the intersection. Check one excluded pixel in each clip and re-read the neighbor’s marker. Finish with a second draw elsewhere to catch a parent restriction left active by mistake.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/qt68-sprite-delivery-nested-atlas-clip-replaces-parent-unless-intersected?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-nested-overlay-clip-safety" rel="nofollow">technical guide and test fixture</a> compares replaced and intersected clip rectangles in QPainter. Choose clipping behavior deliberately and scope temporary painter changes around each effect. If the design genuinely needs an oversized effect, give it another allocated rectangle and update the handoff metadata rather than silently allowing bleed.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

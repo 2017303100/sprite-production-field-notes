@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI sprite preview tool may render an edited frame before the artist agrees to save it. Drawing the in-memory surface keeps a temporary variant out of the game asset directory. Store frame duration, current index, world position, and the pivot alongside the surface so the preview can behave like the eventual sprite.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-live-surface-preview-render-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Preview a Generated Sprite Surface Before Committing It to an Asset File | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Preview a Generated Sprite Surface Before Committing It to an Asset File</h1><p>An AI sprite preview tool may render an edited frame before the artist agrees to save it. Drawing the in-memory surface keeps a temporary variant out of the game asset directory. Store frame duration, current index, world position, and the pivot alongside the surface so the preview can behave like the eventual sprite.</p>
+<h2>Test a live draft with two distinguishing pixels</h2>
+<p>Build a four-pixel surface with one visible corner and one transparent corner. Position its pivot over a known world mark. Convert that position to a top-left draw coordinate, place it over a contrasting background, and sample both corners. The visible corner should land at the calculated screen point, while the transparent corner should retain the underlying background. Switch to a second surface of the same size and verify the same pivot before persisting either file.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-draw-runtime-sprite-surface-without-an-asset-name?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-live-surface-preview-render-contract" rel="nofollow">technical guide and test fixture</a> documents a tested Pygame Zero version where an Actor expects a resource name but the screen&#x27;s blit route accepts a Surface. Keep the ordinary file-backed path in the same test scene if the eventual approval step switches implementations. Matching the placement on both paths keeps the artist from approving a pose that shifts after saving.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

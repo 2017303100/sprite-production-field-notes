@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated sprite that looks dark after handoff may have the wrong transfer interpretation rather than the wrong underlying art. Avoid trying random tags until a thumbnail looks brighter. Confirm the input encoding and test the actual conversion numerically.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-ai-sprite-profile-conversion-control.html">
+<link rel="stylesheet" href="publication.css">
+<title>Approve a Midtone and Its Alpha When Converting Generated Sprite Colors | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Approve a Midtone and Its Alpha When Converting Generated Sprite Colors</h1><p>A generated sprite that looks dark after handoff may have the wrong transfer interpretation rather than the wrong underlying art. Avoid trying random tags until a thumbnail looks brighter. Confirm the input encoding and test the actual conversion numerically.</p>
+<h2>Keep one documented midtone in the witness</h2>
+<p>For a source known to contain linear sRGB values, prepare a gray midtone with nonzero, partial alpha. Compare the delivered pixels after labeling only and after converting into the renderer’s intended sRGB encoding. Require the approved color conversion to change RGB as expected while preserving coverage. Include opaque black and white as sanity controls, but retain the midtone because the endpoints alone are uninformative.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/qt68-sprite-delivery-convert-linear-rgb-instead-of-retagging?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-ai-sprite-profile-conversion-control" rel="nofollow">technical guide and test fixture</a> records a Qt native example where conversion changes gray 128 to 188 and keeps alpha 191. Save an unaltered source and the confirmed input profile with the test. If the profile is unknown, record the uncertainty and get an authoritative export instead of treating any apparent match as evidence that the conversion was correct.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An animator reviewing frames needs two distinct actions. Replay should reproduce the approved path; Continue should join the action from the actor’s current position. Labeling both buttons Restart makes an intentional transition indistinguishable from a bad preview.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-replay-continue-motion-commands.html">
+<link rel="stylesheet" href="publication.css">
+<title>Separate Replay from Continue in a Sprite Motion Workbench | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Separate Replay from Continue in a Sprite Motion Workbench</h1><p>An animator reviewing frames needs two distinct actions. Replay should reproduce the approved path; Continue should join the action from the actor’s current position. Labeling both buttons Restart makes an intentional transition indistinguishable from a bad preview.</p>
+<h2>Move the actor before repeating the test</h2>
+<p>Author a linear path from 10 to 100, run part of it, then stop and manually move the actor to 40. Before playing again, predict the halfway position for both commands: 55 for fixed-origin replay, 70 for a continuation from 40. Check those values and the initial pose, because both commands can still arrive at 100.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/qt68-motion-timeline-implicit-property-start-rebases-after-interruption?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-replay-continue-motion-commands" rel="nofollow">technical guide and test fixture</a> documents the difference between implicit and authored starts in PySide6. Save the requested command and the start policy as distinct fields in a saved review preset. If a user changes the scene transform at the same time, test the motion in actor-local coordinates first and then verify the rendered position. Otherwise, the actor’s relocation can hide a path failure.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

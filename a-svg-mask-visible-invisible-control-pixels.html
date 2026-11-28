@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A normalized vector file can contain the intended colored path while silently losing the mask that cropped it. A file structure check or thumbnail against a matching color background can miss the extra painted area.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-svg-mask-visible-invisible-control-pixels.html">
+<link rel="stylesheet" href="publication.css">
+<title>Validate the Hidden Region Before Approving a Normalized AI Icon | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Validate the Hidden Region Before Approving a Normalized AI Icon</h1><p>A normalized vector file can contain the intended colored path while silently losing the mask that cropped it. A file structure check or thumbnail against a matching color background can miss the extra painted area.</p>
+<h2>Choose one covered and one revealed sample</h2>
+<p>Create a synthetic amber panel with half its area hidden by a mask. Render the source through a trusted reference renderer. Record a pixel on the hidden side and another on the visible side. Normalize the file and render through the actual receiving path. The hidden sample should remain clear and the visible sample should remain amber. Compare the same points after any game-size raster conversion, since what matters is the delivered appearance.</p>
+<p>If the optimizer cannot preserve the mask, choose a supported geometric clip for a hard edge or retain a verified raster for soft coverage. Preserve the editable vector so the fallback does not erase the original design.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/picosvg-game-art-mask-drop-does-not-bake-original-visibility?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-svg-mask-visible-invisible-control-pixels" rel="nofollow">technical guide and test fixture</a> demonstrates an original SVG where PicoSVG conversion removes the mask and the hidden sample becomes opaque. Verify the supported features in your own normalized output before approving it.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

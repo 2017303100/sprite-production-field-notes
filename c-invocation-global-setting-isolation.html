@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A batch exporter that prepares several sprites in one process can pick up settings left by an earlier script. The first sheet may look right while the second uses a previous color, scale, or naming rule. Make each job&#x27;s settings explicit inputs and decide whether the jobs are allowed to share a scripting environment.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-invocation-global-setting-isolation.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make Sprite Batch Settings Independent of a Previous Job in the Same Process | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Make Sprite Batch Settings Independent of a Previous Job in the Same Process</h1><p>A batch exporter that prepares several sprites in one process can pick up settings left by an earlier script. The first sheet may look right while the second uses a previous color, scale, or naming rule. Make each job&#x27;s settings explicit inputs and decide whether the jobs are allowed to share a scripting environment.</p>
+<p>Build two test jobs with the same expected output dimensions and different marker colors. Run A alone, B alone, then A and B as consecutive scripts in a single invocation. Reverse that combined order in another run. Compare each job&#x27;s recorded settings, output name and decoded marker. The shared-process results should match the individual runs. A deliberately bad run can set one default globally before invoking the next script, so the fixture proves it can catch state left by a predecessor.</p>
+<p>The <a href="https://www.framesprite.com/guides/libresprite13-handoff-global-state-shared-across-script-options?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-invocation-global-setting-isolation" rel="nofollow">technical guide and test fixture</a> documents a LibreSprite 1.3 test where later script arguments can read a global written by an earlier script in the same invocation and a fresh process does not see it. If a tool cannot keep jobs isolated within one process, use separate invocations for those jobs. Scale up only after the two ordering tests agree.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

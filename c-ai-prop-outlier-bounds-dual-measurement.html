@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated mesh used for sprite baking can contain an unused point far from the visible surface. Depending on the exporter or importer, that point can influence the bounds that size a crop, frame a preview, or decide culling. A visually tight render does not guarantee a tight stored range.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-ai-prop-outlier-bounds-dual-measurement.html">
+<link rel="stylesheet" href="publication.css">
+<title>Compare Rendered Surface Bounds With the Bounds Advertised by a Model Export | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Compare Rendered Surface Bounds With the Bounds Advertised by a Model Export</h1><p>A generated mesh used for sprite baking can contain an unused point far from the visible surface. Depending on the exporter or importer, that point can influence the bounds that size a crop, frame a preview, or decide culling. A visually tight render does not guarantee a tight stored range.</p>
+<h2>Compare the source triangle footprint and the delivered accessor</h2>
+<p>Create a compact triangle and add one unreferenced point far beyond the intended object. Measure the visible or face-referenced bounds, then inspect the exported position accessor and its declared range. Require the delivery to meet an approved size envelope. Remove the unused point and verify that the export range tightens while the triangle and a controlled sprite bake stay unchanged. Add a second test in which a point is actually referenced so the cleanup cannot pass by indiscriminately deleting distant geometry.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-remove-unused-outlier-vertices-from-glb-accessor-bounds?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-ai-prop-outlier-bounds-dual-measurement" rel="nofollow">technical guide and test fixture</a> documents a Trimesh export where an unused point appears in the GLB accessor maximum while the visible box remains compact. Keep any authoring guides or debug points in a separate asset if they are intentional. The released file should describe the bounds the recipient is expected to use.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

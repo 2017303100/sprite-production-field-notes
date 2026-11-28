@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Artists need to inspect the contact frame repeatedly without replaying its hit sound or spawning a new effect every time. Treat a changed visible pose and a gameplay event as different outcomes of a timeline update.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-preview-cue-transport-matrix.html">
+<link rel="stylesheet" href="publication.css">
+<title>Review Sprite Cues Without Retriggering Them on Scrub | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Review Sprite Cues Without Retriggering Them on Scrub</h1><p>Artists need to inspect the contact frame repeatedly without replaying its hit sound or spawning a new effect every time. Treat a changed visible pose and a gameplay event as different outcomes of a timeline update.</p>
+<h2>Exercise four ways to cross the same marker</h2>
+<p>First, advance from before contact to after it during normal forward play and require one cue. Then pause and drag back across the marker. Drag forward again while still paused, then resume from a time before the marker. The paused actions should redraw the pose without dispatching the sound. The resumed forward crossing should follow your intended repeat rule, which might differ between preview sessions and a real game action.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/qt68-motion-timeline-scrub-notify-is-not-a-runtime-cue?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-preview-cue-transport-matrix" rel="nofollow">technical guide and test fixture</a> documents how Qt can announce child changes during a paused seek. Record transport mode, previous time, current time and the action identifier when dispatching cues. Use those fields to prevent duplicate effects during editing while preserving exactly the playback behavior your designer approved.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

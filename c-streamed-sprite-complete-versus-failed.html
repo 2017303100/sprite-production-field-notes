@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An incremental sprite reader can return no frame because it finished a good clip or because something failed. Separate the normal end transition from the error path. Otherwise a preview can show a warning after every successful animation, or silently accept a truncated download.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-streamed-sprite-complete-versus-failed.html">
+<link rel="stylesheet" href="publication.css">
+<title>Rehearse End-of-Stream When Importing Sprite Poses Incrementally | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Rehearse End-of-Stream When Importing Sprite Poses Incrementally</h1><p>An incremental sprite reader can return no frame because it finished a good clip or because something failed. Separate the normal end transition from the error path. Otherwise a preview can show a warning after every successful animation, or silently accept a truncated download.</p>
+<h2>Exercise an extra read after a known complete clip</h2>
+<p>Use three identified poses with different hold times. Read until the normal end, record the sequence and accumulated duration, then attempt one more read. The decoder should make its terminal status available separately from the lack of another frame. Your importer should accept the complete sequence. Keep a second failure fixture known to produce an error in the exact decoder version under test. Confirm its error path records the state and does not promote a partial frame list.</p>
+<p>The <a href="https://www.framesprite.com/guides/sdl-image-stream-decoder-false-complete-normal-end-of-sprite?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-streamed-sprite-complete-versus-failed" rel="nofollow">technical guide and test fixture</a> documents an SDL_image 3.4.8 example where a three-frame GIF reaches <code>COMPLETE</code> and a further read still returns no frame. Choose whether production should hold the last pose, advance to another clip, or restart. Make that a playback decision after the importer confirms the sequence completed, so a normal terminal status and a damaged file cannot share one generic result.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

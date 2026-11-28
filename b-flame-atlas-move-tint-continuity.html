@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A party of enemies can share the same neutral sprite while the renderer gives each team a different tint. If moving an enemy makes it turn white for a frame, an object inspector can still show the correct team color. In a Flame 1.38.2 atlas-path fixture, replacing a batch transform without resupplying color changed the rendered pixels while the public batch item still reported its previous tint.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-flame-atlas-move-tint-continuity.html">
+<link rel="stylesheet" href="publication.css">
+<title>Check a sprite’s rendered team color after changing its position | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Check a sprite’s rendered team color after changing its position</h1><p>A party of enemies can share the same neutral sprite while the renderer gives each team a different tint. If moving an enemy makes it turn white for a frame, an object inspector can still show the correct team color. In a Flame 1.38.2 atlas-path fixture, replacing a batch transform without resupplying color changed the rendered pixels while the public batch item still reported its previous tint.</p>
+<h2>Exercise movement independently from a team change</h2>
+<p>Give two batch handles the same white source sprite. Assign one red and the other blue with the blend mode used by the game. Move only the red handle to an empty position. Sample the new red position, its old location and the stationary blue sprite. Verify that color follows the moved handle, the old location shows the background, and the blue control keeps its original pixels. Read the moved item&#x27;s stored color too so the test catches a disagreement with the raster.</p>
+<p><a href="https://www.framesprite.com/guides/flame-spritebatch-transform-replace-clears-atlas-tint?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-flame-atlas-move-tint-continuity" rel="nofollow">technical guide and test fixture</a> records the affected replacement path and its successful explicit-color control. Keep team identity in the owning game object and pass the intended render color when updating the batch. Repeat the check after deliberately changing teams to catch a workaround that simply reuses every old tint.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

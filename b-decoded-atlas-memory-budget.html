@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A tiny upload does not necessarily become a small raster. A mostly transparent generated atlas can compress well while allocating millions of decoded bytes in a sprite preview or game importer. Set a meaningful memory budget based on the intended target.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-decoded-atlas-memory-budget.html">
+<link rel="stylesheet" href="publication.css">
+<title>Review Sprite Sheet Memory Before Raising a Decode Limit | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Review Sprite Sheet Memory Before Raising a Decode Limit</h1><p>A tiny upload does not necessarily become a small raster. A mostly transparent generated atlas can compress well while allocating millions of decoded bytes in a sprite preview or game importer. Set a meaningful memory budget based on the intended target.</p>
+<h2>Compare two files with similar transfer size</h2>
+<p>Create an innocuous small fixture and a larger, mostly solid rectangle of the same pixel format. Check header dimensions, estimate decoded storage from the format and stride, then attempt actual decode under the current policy. The larger atlas may be rejected even though both files appear small to an upload widget. Log the transfer size, dimensions, expected decoded storage and the decoder outcome separately.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/qt68-sprite-delivery-decoder-allocation-limit-ignores-compressed-file-size?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-decoded-atlas-memory-budget" rel="nofollow">technical guide and test fixture</a> gives a Qt control where a sub-10 KiB PNG decodes to a 600 × 600 RGBA raster only under an adequate allocation limit. When a project cannot afford that working size, split the atlas upstream and test the number of texture uploads the new package requires. That prevents fixing a preview limit by creating an unacceptable runtime memory cost.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A flash or trail should stop before a clip returns to its opening pose. A composition may still have valid character pixels on that final exposure, so a whole-frame emptiness check does not tell you whether the effect ended.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-layer-cut-alpha-window-fixture.html">
+<link rel="stylesheet" href="publication.css">
+<title>Mark the First Empty Layer Exposure When a Sprite Loop Needs a Quiet Seam | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Mark the First Empty Layer Exposure When a Sprite Loop Needs a Quiet Seam</h1><p>A flash or trail should stop before a clip returns to its opening pose. A composition may still have valid character pixels on that final exposure, so a whole-frame emptiness check does not tell you whether the effect ended.</p>
+<h2>Sample the effect in isolation</h2>
+<p>Place a strongly colored witness on the effect layer at a pixel outside the body. Render the frame before the planned boundary, at the boundary and immediately after it. Record that marker&#x27;s alpha each time along with the composition&#x27;s local index. If the effect is still visible on the boundary, use the measured first empty exposure to set the transition policy.</p>
+<p>Repeat the fixture through the release renderer and any web review renderer used by your team. An endpoint convention observed in one build should not be assumed everywhere. Keep the atlas test focused on the marker region, since the character art can legitimately occupy the same frame throughout.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/rlottie-sprite-check-the-last-visible-rlottie-layer-frame-before-cutting-a-sprite-clip?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-layer-cut-alpha-window-fixture" rel="nofollow">technical guide and test fixture</a> reports a native rlottie reproduction where a layer stays visible at the JSON out value and is blank on the next frame. Make the approved behavior explicit in the delivered clip.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

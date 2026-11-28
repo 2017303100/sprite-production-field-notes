@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One scene can place the same generated prop twice so that an artist can review different staging or camera setups. If the export combines the scene into one mesh, the baker may no longer isolate each placement by name. Preserve a shared mesh with distinct node identities where separate sprite jobs require that distinction.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-instance-scene-to-separate-sprite-jobs.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep Prop Instance Identity Available for Separate Sprite Bakes | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Keep Prop Instance Identity Available for Separate Sprite Bakes</h1><p>One scene can place the same generated prop twice so that an artist can review different staging or camera setups. If the export combines the scene into one mesh, the baker may no longer isolate each placement by name. Preserve a shared mesh with distinct node identities where separate sprite jobs require that distinction.</p>
+<p>Use two named placements for a test prop and put their centers a known distance apart. Reload the exported asset and select each node by name. Check that both nodes still exist, that they refer to the expected shared geometry, and that transformed bounds put them at the intended positions. Render an isolated sprite for each selection. Hiding one node should leave the other bake unchanged. Add a combined single-node file as a negative control; a simple mesh count can pass on both files while selection fails.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-preserve-instancing-in-glb-prop-collection?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-instance-scene-to-separate-sprite-jobs" rel="nofollow">technical guide and test fixture</a> documents a Trimesh GLB scene with two named nodes referencing one mesh and a merged alternative with one node. Record the source node identifiers with the resulting sprite filenames so a review tool can trace each bake to the specific placement, rather than just to its common geometry.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>
