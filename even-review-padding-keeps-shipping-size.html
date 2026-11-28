@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A one-pixel change can make a sprite review movie compatible with an encoder while unintentionally shifting the production art. Keep the video presentation size separate from the authored cel size in the delivery recipe.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/even-review-padding-keeps-shipping-size.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep Production Sprite Dimensions When Padding a Review Movie | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep Production Sprite Dimensions When Padding a Review Movie</h1><p>A one-pixel change can make a sprite review movie compatible with an encoder while unintentionally shifting the production art. Keep the video presentation size separate from the authored cel size in the delivery recipe.</p>
+<h2>Add padding in a deliberate place</h2>
+<p>For an authored 65 × 49 sprite, use a 66 × 50 review canvas if the selected video path requires even dimensions. Anchor the authored image at the same top-left coordinate and put the extra column and row on the outside edges for this example. Do not change the production PNG or its frame rectangles simply to satisfy the review encoder.</p>
+<h2>Validate both artifacts independently</h2>
+<p>Decode the movie, check its dimensions and verify that a placement marker remains aligned. Check the transparent production export independently for its original dimensions and correct coverage. An encoded file existing on disk is not enough. Try a reserved test output path so a previous movie cannot hide an encoder failure.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/pencil2d-review-odd-mp4-dimensions?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=even-review-padding-keeps-shipping-size" rel="nofollow">technical guide and test fixture</a> reproduces odd- and even-dimension results using Pencil2D’s pinned Windows export path. Check the actual encoder requirements if your workflow uses a different build.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

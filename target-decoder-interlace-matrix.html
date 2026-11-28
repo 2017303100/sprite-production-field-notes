@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two PNG files can show the same sprite in a browser while only one loads in the game. If the target importer expects plain scanlines, the producer needs a file-format gate before a correctly rendered preview can count as a shipping asset.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/target-decoder-interlace-matrix.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test a Sprite Decoder’s Scanline Requirements with the Same Artwork Twice | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Test a Sprite Decoder’s Scanline Requirements with the Same Artwork Twice</h1><p>Two PNG files can show the same sprite in a browser while only one loads in the game. If the target importer expects plain scanlines, the producer needs a file-format gate before a correctly rendered preview can count as a shipping asset.</p>
+<h2>Compare one controlled encoding difference</h2>
+<p>Make a sprite with a transparent corner and a different color on each row. Encode the same image with and without interlacing. Read the IHDR field to confirm the two files use the intended layout. Decode both in a reference tool to prove the pixels were unchanged by the conversion. Then load both on the target.</p>
+<h2>Record target support independently from source quality</h2>
+<p>If only the plain scanline file succeeds, store the required interlace mode next to the engine target. Run the same gate for future exports even if the source art comes from a different packer. A color change should be recorded as its own regression, because an interlace change need not alter the sprite.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/optipng-game-art-choose-a-noninterlaced-png-for-a-restricted-game-decoder?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=target-decoder-interlace-matrix" rel="nofollow">technical guide and test fixture</a> provides an OptiPNG round trip with verified interlace fields and equal RGBA pixels. It supplies a good pair for exercising an importer’s acceptance matrix.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

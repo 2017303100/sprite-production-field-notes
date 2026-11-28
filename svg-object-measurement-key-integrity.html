@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite AI cleanup script might measure six object IDs and use the resulting numbers to assign atlas widths. If a designer removes the third object, a native query may return five values. Zipping them with the original six names shifts every size after the missing record.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/svg-object-measurement-key-integrity.html">
+<link rel="stylesheet" href="publication.css">
+<title>Measure the Right AI Icon After a Designer Removes an SVG Object | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Measure the Right AI Icon After a Designer Removes an SVG Object</h1><p>A sprite AI cleanup script might measure six object IDs and use the resulting numbers to assign atlas widths. If a designer removes the third object, a native query may return five values. Zipping them with the original six names shifts every size after the missing record.</p>
+<h2>Test the measurement as a keyed record</h2>
+<p>Start with a narrow icon, a retired icon, and a wide icon. Ask for all three, then remove the retired icon from a separate source copy. A passing importer reports the missing ID and preserves the measurements for the two known objects. It never silently assigns the next measured width to the retired item.</p>
+<h2>Make the failure actionable</h2>
+<p>Stop before writing the size manifest if a required ID is not present. For deliberately optional parts, store an explicit missing state. If the query API returns only a positional list, validate the requested IDs before calling it or measure each named object independently.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/inkscape-cli-game-art-handle-missing-object-ids-when-querying-game-icon-bounds?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=svg-object-measurement-key-integrity" rel="nofollow">technical guide and test fixture</a> demonstrates a successful Inkscape process returning fewer widths for a list that contains a missing ID. The keyed acceptance test protects the next stage even when the process code is zero.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

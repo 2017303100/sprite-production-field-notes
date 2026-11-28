@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite AI preview can use small changed rectangles to keep the animation lightweight. If a marker appears one pixel away from its intended spot, compare the cropped frame’s internal origin with the encoded placement on the animation canvas.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/ai-sprite-preview-odd-offset-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Check Odd-Pixel Placements Before Approving a Compact AI Sprite Preview | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Check Odd-Pixel Placements Before Approving a Compact AI Sprite Preview</h1><p>A sprite AI preview can use small changed rectangles to keep the animation lightweight. If a marker appears one pixel away from its intended spot, compare the cropped frame’s internal origin with the encoded placement on the animation canvas.</p>
+<h2>Prove the actual display coordinate</h2>
+<p>In a simple patch test, place a visible marker at (3, 5) when fully composited. If the writer permits only even offsets, use an origin of (2, 4) and offset the paint inside the patch by (1, 1). Compare the decoded result against a full-frame reference with the same marker. This isolates coordinate errors from the appearance of the generated sprite.</p>
+<h2>Verify affected pixels outside the marker</h2>
+<p>Use an occupied neighboring pixel in a second frame and confirm it stays or clears according to the intended blending and disposal policy. Transparent padding can change that policy’s effect, so compare the full decoded canvas. If the compact version differs, use a known-good full-frame output in the review rather than asking the artist to correct the underlying pose.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/webpmux-odd-animation-patch-offset-rounds-down-one-pixel?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=ai-sprite-preview-odd-offset-witness" rel="nofollow">technical guide and test fixture</a> contains the native webpmux measurements for requested and encoded offsets. The display check above protects the reader who reviews the composited preview rather than the raw header.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

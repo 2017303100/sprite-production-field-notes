@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A cleaned AI icon file can contain a complete symbol library but no artwork placed on the export page. A rasterizer can return a valid blank PNG. Artist approval of the library shapes is therefore a separate step from approval of a rendered icon.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/svg-symbol-deployment-instance-check.html">
+<link rel="stylesheet" href="publication.css">
+<title>Pick the Correct SVG Symbol Before Rasterizing an AI Sprite Icon | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Pick the Correct SVG Symbol Before Rasterizing an AI Sprite Icon</h1><p>A cleaned AI icon file can contain a complete symbol library but no artwork placed on the export page. A rasterizer can return a valid blank PNG. Artist approval of the library shapes is therefore a separate step from approval of a rendered icon.</p>
+<h2>Prove that the expected instance is visible</h2>
+<p>Place the approved symbol in the target artboard and record its instance ID, placement and expected bounds. Rasterize into the intended sprite dimensions. Use one unmistakable occupied pixel in the actual icon and an unused border pixel to reject a blank export or an incorrect placement. Check the symbol’s viewport if the instance exists but shows up clipped.</p>
+<h2>Keep a library-only negative control</h2>
+<p>Render a separate copy with the symbol defined but no use element on the page. A file-decodes check can pass, but the occupancy test must fail. Repeat with a valid instance and confirm that the expected region now has visible pixels. Keep the artist’s symbol library intact.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/inkscape-cli-game-art-instantiate-svg-symbols-before-rendering-an-inkscape-icon?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=svg-symbol-deployment-instance-check" rel="nofollow">technical guide and test fixture</a> measures the empty and positioned cases with Inkscape. Its controlled comparison helps distinguish a missing instance from a missing definition.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

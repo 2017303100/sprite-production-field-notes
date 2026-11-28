@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A review tool may draw registration points above an AI sprite while the artist selects the body beneath them. The overlay can ignore ordinary mouse buttons and still win a manual geometry-based pick. Give the two layers different roles in the selection code.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/review-overlay-intent-aware-picking.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make a Sprite Review Overlay Visible Without Letting It Win Asset Picking | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Make a Sprite Review Overlay Visible Without Letting It Win Asset Picking</h1><p>A review tool may draw registration points above an AI sprite while the artist selects the body beneath them. The overlay can ignore ordinary mouse buttons and still win a manual geometry-based pick. Give the two layers different roles in the selection code.</p>
+<h2>Build an overlapping acceptance fixture</h2>
+<p>Place a bright editor overlay over the center of a blue sprite. When the selection tool is in asset mode, query the stack and filter to eligible sprite records. At the overlap, selection should identify the sprite. When the tool is in annotation mode, the same coordinate can deliberately select the annotation instead.</p>
+<h2>Keep a miss case and a visibility check</h2>
+<p>Test outside both shapes to prevent a fallback from always choosing the top visible item. Verify in a screenshot or sample that the overlay still paints above the asset even when asset picking ignores it. That preserves the reviewer’s visual information without changing the asset’s selection identity.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/qt68-graphicsview-sprite-mouse-transparent-overlay-still-wins-itemat?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=review-overlay-intent-aware-picking" rel="nofollow">technical guide and test fixture</a> shows the difference between button acceptance and a geometry query in Qt. It supplies a test for the difference between native event dispatch and a custom picker.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

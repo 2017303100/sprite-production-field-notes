@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite sheet maker may reserve one frame to carry a pivot point. The source preview can show three frames while the runtime animation is supposed to play only two. Without a frame role in the source manifest, reviewers can mistake the missing frame for a failed export or accidentally pack its marker as art.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/pivot-frame-non-playable-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Flag Pivot Control Frames So They Never Play in the Game | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Flag Pivot Control Frames So They Never Play in the Game</h1><p>A sprite sheet maker may reserve one frame to carry a pivot point. The source preview can show three frames while the runtime animation is supposed to play only two. Without a frame role in the source manifest, reviewers can mistake the missing frame for a failed export or accidentally pack its marker as art.</p>
+<h2>Give every input frame a role</h2>
+<p>In a small control sequence, mark the red and blue poses as playable and the final green marker as metadata. At 40 milliseconds per playable pose, the expected playback is 80 milliseconds. Keep the marker coordinates in the source record and compare with the pivot returned relative to the trimmed artwork.</p>
+<h2>Check both the pose count and marker disappearance</h2>
+<p>Decode the finished animation or reconstruct it from the packed rectangles. Look for the two expected color poses. The green marker must not appear in the playback sequence. A still image with a green dot is a useful control because it may contain visible art rather than metadata.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/ezspritesheet-last-frame-pivot-control-consumed?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=pivot-frame-non-playable-contract" rel="nofollow">technical guide and test fixture</a> observes how EzSpriteSheet handles a terminal marker in an animated source. The role check makes the exporter’s behavior visible to the person approving the delivery.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>
