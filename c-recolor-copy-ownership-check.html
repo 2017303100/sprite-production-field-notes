@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When a game applies a faction tint or a temporary hit color, it should change only the selected actor. Editing an image that the resource cache shares can recolor every on-screen instance that uses the original pose. Give the tint a private working surface or deliberately publish it as a separate asset for a known set of actors.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-recolor-copy-ownership-check.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep AI Sprite Recolors Private to the Actor That Requested Them | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Keep AI Sprite Recolors Private to the Actor That Requested Them</h1><p>When a game applies a faction tint or a temporary hit color, it should change only the selected actor. Editing an image that the resource cache shares can recolor every on-screen instance that uses the original pose. Give the tint a private working surface or deliberately publish it as a separate asset for a known set of actors.</p>
+<h2>Keep an unchanged actor in the test scene</h2>
+<p>Stand two copies of a character side by side. Give them the same source image and sample a patch on both before applying the tint to one actor. After redraw, check that the selected patch changed on one actor and still has its original color on the other. Spawn a third actor from the source after the edit; it should load the original color too. Finally, clear the temporary variant and verify its owner returns to the expected source pose.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-editing-global-image-cache-recolors-other-actors?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-recolor-copy-ownership-check" rel="nofollow">technical guide and test fixture</a> records Pygame Zero behavior with shared loaded surfaces and a private copy. Test the path the game actually uses to draw the modified surface or named variant. An isolated offline preview cannot reveal whether a supposedly local edit is mutating the shared resource.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

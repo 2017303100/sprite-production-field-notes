@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A review database may hold fingerprints from before a generated sprite tool changed its hashing settings. Updating the library across the fleet does not automatically make the saved comparisons compatible.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-fingerprint-index-migration-checklist.html">
+<link rel="stylesheet" href="publication.css">
+<title>Upgrade an AI Sprite Fingerprint Index Without Mixing Distances | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Upgrade an AI Sprite Fingerprint Index Without Mixing Distances</h1><p>A review database may hold fingerprints from before a generated sprite tool changed its hashing settings. Updating the library across the fleet does not automatically make the saved comparisons compatible.</p>
+<h2>Run the migration beside the current index</h2>
+<p>Attach an algorithm name, width, and preprocessing identifier to every stored signature. Build a second index from the retained source art using the new configuration. Recompute one same-image control and one visibly changed control in both generations. Query each index independently, then check that unlabeled records and mismatched configuration queries fail with an actionable diagnostic. Do not normalize two different bit widths and compare the resulting fractions as though the underlying measurements were interchangeable.</p>
+<p>The <a href="https://www.framesprite.com/guides/imagehash-game-art-cannot-compare-8-and-16-size-phashes?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-fingerprint-index-migration-checklist" rel="nofollow">technical guide and test fixture</a> demonstrates that ImageHash rejects mismatched pHash widths even for the same source artwork. Before switching review tools to the new index, compare candidate lists around the decision threshold and flag cases whose classification changes. Leave the old index read-only during rollout so a rollback restores the whole compatible configuration rather than only a threshold value.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When a gameplay actor swaps between AI-generated poses, keep its turning angle and world pivot in the actor state, separate from the image name. That lets a runtime check prove that a new image inherits the orientation rather than appearing upright for a frame. The test should look at the rendered pixels, because an exposed angle value can remain correct even when a replacement surface is no longer rotated.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-rotated-pose-pivot-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Assert World Pivot Stability When Swapping an AI Sprite Pose | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Assert World Pivot Stability When Swapping an AI Sprite Pose</h1><p>When a gameplay actor swaps between AI-generated poses, keep its turning angle and world pivot in the actor state, separate from the image name. That lets a runtime check prove that a new image inherits the orientation rather than appearing upright for a frame. The test should look at the rendered pixels, because an exposed angle value can remain correct even when a replacement surface is no longer rotated.</p>
+<p>Start with two deliberately different rectangular poses on identical canvases. Give each a colored dot on just one side of the declared pivot. At a right-angle turn, record the rendered width and height and plot a marker where the world pivot belongs. Swap the image, redraw without moving the actor, and compare the pose dot to that marker. Test both directions of the swap so the test catches an update routine applied to only one pose.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-swap-frame-drops-live-sprite-rotation?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-rotated-pose-pivot-witness" rel="nofollow">technical guide and test fixture</a> shows a Pygame Zero 1.2.1 case where assigning a new image leaves the stored angle unchanged but resets the drawn aspect, and assigning the angle again restores rotation. Turn that into a visual regression near the runtime update rather than relying on a contact sheet built without rotation.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

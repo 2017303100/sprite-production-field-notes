@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A collision outline can be traced correctly and then flipped when an importer pastes it over a packed pose. Position, pixel row direction, and trim metadata are independent quantities. Give the atlas pipeline a witness that catches mistakes in each one.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-trimmed-collider-origin-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test a Sprite Collider’s Top Edge After Trimming and Packing | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Test a Sprite Collider’s Top Edge After Trimming and Packing</h1><p>A collision outline can be traced correctly and then flipped when an importer pastes it over a packed pose. Position, pixel row direction, and trim metadata are independent quantities. Give the atlas pipeline a witness that catches mistakes in each one.</p>
+<h2>Use an off-center mark in a non-square cel</h2>
+<p>Begin with a 16 × 10 original, with a solid patch near its upper-left corner. Leave enough transparent pixels on the other sides for trimming to change the crop origin. After packing and decoding, restore the outline to untrimmed coordinates and transform to physics coordinates. Require a probe near the intended patch to hit and a vertically mirrored probe to miss. Translate the cel once more and repeat the test so asset placement cannot conceal an incorrect local origin.</p>
+<p>The <a href="https://www.framesprite.com/guides/pymunk-sprite-png-top-left-physics-y-coordinate?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-trimmed-collider-origin-witness" rel="nofollow">technical guide and test fixture</a> explains the y-up row mapping and reports approximate interpolated bounds for a native test. For your validator, use robust probe points away from contour boundaries rather than expecting all outline coordinates to equal exact integers. Save the trim offset and full canvas height alongside the witness.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

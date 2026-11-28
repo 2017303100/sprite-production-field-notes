@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When a sprite reviewer clicks from Idle to Attack, a screenshot taken immediately can show the right clip even if an older scheduled update takes control a moment later. Test the event ordering rather than trying to reproduce a visually brief glitch by hand.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-preview-clip-callback-order.html">
+<link rel="stylesheet" href="publication.css">
+<title>Reproduce a Stale Sprite Preview with a Forced Callback Order | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Reproduce a Stale Sprite Preview with a Forced Callback Order</h1><p>When a sprite reviewer clicks from Idle to Attack, a screenshot taken immediately can show the right clip even if an older scheduled update takes control a moment later. Test the event ordering rather than trying to reproduce a visually brief glitch by hand.</p>
+<h2>Put the old update behind a controllable queue</h2>
+<p>Give Idle a visibly red test frame and Attack a blue one. Queue Idle&#x27;s future update, switch to Attack, and drain the old queue before checking the display. Read both the clip identifier and the actual rendered pose. Then run a control that leaves Attack active and advances its own timer. This catches a fix that suppresses all updates instead of rejecting only obsolete ones.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/tkinter-sprite-preview-preview-switch-lets-old-timed-frame-win?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-preview-clip-callback-order" rel="nofollow">technical guide and test fixture</a> demonstrates the late Tk callback and cancellation behavior. If your preview controller uses a generation token, check it both before drawing and before scheduling the next tick. On close, force any queued updates to run and confirm that no drawing calls occur against the discarded preview. This lets the same fixture cover fast clip switching and teardown.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

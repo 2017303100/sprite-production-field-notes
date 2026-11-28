@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An action-only export can produce a perfectly readable atlas of the wrong action. Build an allowlist from the current source document and compare the requested action to it before writing into a release directory. If the tool cannot enumerate tags directly, have the artist hand off the approved tag names with a source revision and confirm that revision at export time.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-export-action-allowlist-check.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make a Misspelled Sprite Action a Build Error | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Make a Misspelled Sprite Action a Build Error</h1><p>An action-only export can produce a perfectly readable atlas of the wrong action. Build an allowlist from the current source document and compare the requested action to it before writing into a release directory. If the tool cannot enumerate tags directly, have the artist hand off the approved tag names with a source revision and confirm that revision at export time.</p>
+<h2>Exercise a plausible mistake</h2>
+<p>Create a small character with separate <code>idle</code> and <code>dodge</code> tags. Request <code>dogde</code> in a disposable run. The acceptable outcome is an explicit unknown-action diagnostic and no promoted artifact. A readable sheet containing both actions is a failure. Then run the correct request and check the frame count plus one pose marker; verifying only successful tag validation would miss a later export regression.</p>
+<p>The <a href="https://www.framesprite.com/guides/libresprite13-handoff-misspelled-tag-exports-all-poses?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-export-action-allowlist-check" rel="nofollow">technical guide and test fixture</a> shows a LibreSprite 1.3 fixture where a mismatched tag request left the timeline unfiltered. Keep the full-timeline route as an explicit build choice rather than an implicit fallback. In a review workflow, require the generated receipt to name the approved action. That helps distinguish missing tag validation from a correctly authorized full-sheet export.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

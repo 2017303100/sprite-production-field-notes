@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI art revision may arrive in a different format from the currently shipped file. If both files share the same stem, a runtime that searches extensions can keep loading the older one. Make the asset manifest state the intended file, including its extension, and detect ambiguous stems during packaging. Treat a migration that deliberately retains both formats differently from an unintended duplicate.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-overlay-stem-format-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Audit A New Sprite Format Against an Older File With the Same Stem | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Audit A New Sprite Format Against an Older File With the Same Stem</h1><p>An AI art revision may arrive in a different format from the currently shipped file. If both files share the same stem, a runtime that searches extensions can keep loading the older one. Make the asset manifest state the intended file, including its extension, and detect ambiguous stems during packaging. Treat a migration that deliberately retains both formats differently from an unintended duplicate.</p>
+<h2>Test the lookup through a clean content directory</h2>
+<p>Create two versions of a pose with different accent colors and keep both paths under the same stem. Load the shipping scene once using its usual manifest. Read a sample from the displayed pose to see which revision was actually loaded. Then add an explicit path or rename the intended output and rerun the test. Use a new process each time so you can distinguish extension selection from an image already held in memory.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-same-asset-name-selects-older-implicit-extension?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-overlay-stem-format-witness" rel="nofollow">technical guide and test fixture</a> documents that a bare name in a tested Pygame Zero version prioritizes PNG when a same-stem GIF is also present. Selecting the correct file only verifies identity. If the new format contains motion, separately test whether the runtime consumes the animation rather than just a still image.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

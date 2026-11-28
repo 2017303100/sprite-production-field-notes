@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Game asset review systems often use temporary lookup keys to retrieve near-duplicate candidates. Those keys can speed up a search, but a match at that first stage is not proof that one sprite record can replace another.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-review-signature-collision-fixture.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep Distinct Sprite Records Even When Bucket Keys Collide | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Keep Distinct Sprite Records Even When Bucket Keys Collide</h1><p>Game asset review systems often use temporary lookup keys to retrieve near-duplicate candidates. Those keys can speed up a search, but a match at that first stage is not proof that one sprite record can replace another.</p>
+<h2>Test a collision without changing asset identities</h2>
+<p>Make two records with different immutable source IDs and different complete signatures. Insert them using a test bucket function that intentionally returns the same value for both. The store should keep two candidates, recover the original signature for each, and still allow later review to accept or reject a merge. Then repeat ingestion with an already known source ID as a positive control for legitimate idempotence.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/imagehash-game-art-do-not-store-python-hash-of-imagehash-value?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-review-signature-collision-fixture" rel="nofollow">technical guide and test fixture</a> shows distinct ImageHash fingerprints receiving one Python runtime hash integer. Use the complete configuration-tagged fingerprint for the later similarity calculation and the source digest for exact byte identity. Carry both values into the review log. That lets a maintainer see whether a suspected duplicate came from exact identity, an approximate match, or merely a collision in a routing bucket.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

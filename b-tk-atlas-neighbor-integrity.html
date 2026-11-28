@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A contact sheet can look plausible even when the packer accidentally filled several empty slots with copies of one drawing. Make the gaps part of the acceptance test, especially when a runtime uses a blank slot as a reserved frame.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-tk-atlas-neighbor-integrity.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test the Empty Cel Next to a Tk Atlas Stamp | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Test the Empty Cel Next to a Tk Atlas Stamp</h1><p>A contact sheet can look plausible even when the packer accidentally filled several empty slots with copies of one drawing. Make the gaps part of the acceptance test, especially when a runtime uses a blank slot as a reserved frame.</p>
+<h2>Build a three-slot negative test</h2>
+<p>Prepare a small RGBA atlas with a checker tile in the last slot, an empty middle slot, and a separate source pose with two distinct colors. Stamp the pose into the first slot. Compare the expected first rectangle to the packed pixels, require zero alpha in the middle rectangle, and require the final checker tile to remain byte-for-byte unchanged. Give the source an asymmetric left and right edge so an offset error also becomes visible.</p>
+<h2>Let the packer report its write set</h2>
+<p>Record the intended destination origin and source size separately from the overall atlas size. Report a mismatch with the first unexpected destination coordinate. FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/tkinter-sprite-preview-copy-destination-extent-tiles-the-pose?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-tk-atlas-neighbor-integrity" rel="nofollow">technical guide and test fixture</a> demonstrates how Tk&#x27;s origin-only and rectangular photo-copy forms write different extents. Keep one deliberate pattern-fill test as well, so the regression distinguishes an intended tile fill from accidental duplication.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

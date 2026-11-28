@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite sheet review grid often needs to show where an accessory appears during an action. If an export script walks the number of existing cels, it can skip a late pose on a sparse layer. The resulting sheet may look correct around the start of the animation and still omit the reveal.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-sparse-layer-slot-coverage-report.html">
+<link rel="stylesheet" href="publication.css">
+<title>Audit a Sparse Character Layer Against Its Authored Frame Numbers | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Audit a Sparse Character Layer Against Its Authored Frame Numbers</h1><p>A sprite sheet review grid often needs to show where an accessory appears during an action. If an export script walks the number of existing cels, it can skip a late pose on a sparse layer. The resulting sheet may look correct around the start of the animation and still omit the reveal.</p>
+<p>For example, design a six-frame character timeline with a shield drawn on frames 1 and 5, using zero-based indices. Build a report with one row per authored frame. Record whether that layer has a cel, which deliberate visibility policy is in force for the frame, and the exported cell or preview reference. When the test runs, check that frame 5 is sampled and that the tool reports the other slots without confusing absence with a failure to enumerate them.</p>
+<p>Repeat the check after adding a cel to an earlier empty slot. The changed slot should become occupied, while the report should still contain six rows. The <a href="https://www.framesprite.com/guides/libresprite13-handoff-sparse-layer-celcount-does-not-bound-frame-index?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-sparse-layer-slot-coverage-report" rel="nofollow">technical guide and test fixture</a> records a LibreSprite 1.3 fixture where two existing cels do not bound the highest usable frame index. Treat the report as a timeline coverage gate, rather than a list whose length happens to equal the number of bitmaps stored.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

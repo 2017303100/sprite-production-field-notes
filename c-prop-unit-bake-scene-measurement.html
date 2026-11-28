@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite bake from a three-dimensional prop can be framed correctly and still hide an incorrect world scale, especially if the camera auto-fits the model. Verify the scene in target units before approving a render. For an illustrative millimeter-authored prop that is 800 mm wide and centered at X 1600 mm, a meter-based delivery should measure 0.8 m wide and center at X 1.6 m.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-prop-unit-bake-scene-measurement.html">
+<link rel="stylesheet" href="publication.css">
+<title>Verify an AI Prop’s Scale and Placement Before Baking Its Sprite | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Verify an AI Prop’s Scale and Placement Before Baking Its Sprite</h1><p>A sprite bake from a three-dimensional prop can be framed correctly and still hide an incorrect world scale, especially if the camera auto-fits the model. Verify the scene in target units before approving a render. For an illustrative millimeter-authored prop that is 800 mm wide and centered at X 1600 mm, a meter-based delivery should measure 0.8 m wide and center at X 1.6 m.</p>
+<h2>Use a comparison camera that does not move</h2>
+<p>Reload the exported file in the baking scene and calculate its transformed world bounds. Check both dimensions and at least one position relative to a meter-sized ruler placed in the scene. Then make one fixed-camera preview with the ruler visible. If the asset appears correctly centered only with auto-fit enabled, the test should fail even if a thumbnail looks convincing.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-convert-millimeter-game-props-to-meter-glb-before-export?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-prop-unit-bake-scene-measurement" rel="nofollow">technical guide and test fixture</a> reports a Trimesh export where raw source numbers and correctly converted scene numbers yield different reloaded GLB bounds. It also shows why a node translation field alone can be misleading when placement is baked into geometry. Record the approved units with the source and use transformed geometry for the acceptance check.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

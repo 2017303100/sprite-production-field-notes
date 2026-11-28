@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An atlas can contain a boss named Gatekeeper Two and the second frame of an unrelated Gatekeeper animation. If both are handed to the importer as `gatekeeper2`, a screenshot of the packed sheet cannot tell you which meaning the reader assigned. Keep a small import registry that records a gameplay key, the raw atlas region, the parsed name, and the parsed index. The gameplay key should remain stable even if an illustrator changes the text in the source sheet.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-atlas-name-index-registry.html">
+<link rel="stylesheet" href="publication.css">
+<title>Give Named Enemies and Numbered Atlas Frames Separate Keys | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Give Named Enemies and Numbered Atlas Frames Separate Keys</h1><p>An atlas can contain a boss named Gatekeeper Two and the second frame of an unrelated Gatekeeper animation. If both are handed to the importer as <code>gatekeeper2</code>, a screenshot of the packed sheet cannot tell you which meaning the reader assigned. Keep a small import registry that records a gameplay key, the raw atlas region, the parsed name, and the parsed index. The gameplay key should remain stable even if an illustrator changes the text in the source sheet.</p>
+<h2>Exercise both meanings before enabling the new sheet</h2>
+<p>Put a gold mark on the standalone enemy and a blue mark on the animation frame. Import the atlas through the production bridge. Ask for each entry using its declared lookup mode, then sample the colored marks in a contact sheet generated from those resolved entries. Fail if two registry records resolve to the same region unexpectedly or if an exact lookup quietly returns animation art.</p>
+<p>The <a href="https://www.framesprite.com/guides/flame-texturepacker-trailing-number-becomes-frame-index?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-atlas-name-index-registry" rel="nofollow">technical guide and test fixture</a> documents a particular Flame bridge version that parses a numeric suffix as an index when the atlas leaves the index implicit. Check the parsed registry when replacing the bridge or the exporter. An atlas filename match alone cannot prove that the enemy uses the intended pixels.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

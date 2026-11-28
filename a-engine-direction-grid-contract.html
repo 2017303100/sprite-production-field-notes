@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="For a default single-character RPG Maker MZ walk animation, a valid packing rectangle can still be an invalid direction grid. The same number of cells might be laid out as three columns by four rows or four columns by three rows. A dimension check that multiplies only row and column counts cannot distinguish them.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-engine-direction-grid-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Treat an RPG Maker Walk Grid as an Import Contract | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Treat an RPG Maker Walk Grid as an Import Contract</h1><p>For a default single-character RPG Maker MZ walk animation, a valid packing rectangle can still be an invalid direction grid. The same number of cells might be laid out as three columns by four rows or four columns by three rows. A dimension check that multiplies only row and column counts cannot distinguish them.</p>
+<h2>Validate the direction metadata first</h2>
+<p>Assign each input a direction and a movement-pattern index. Reject a manifest missing any direction or containing duplicate entries for the same pattern. Give each marked test cel a two-part label like Left-2. Generate the final sheet in the engine&#x27;s documented row order and test that the first, middle and last cel can each be recovered from their expected coordinates.</p>
+<p>At 48 by 80 pixels per cel and no gutter, the expected rectangle is 144 by 320. Treat that as a consequence of the manifest. As a negative test, transpose the export to 192 by 240 while preserving every original cel. The structural test should fail even though the atlas is full.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/framesprite-auto-fit-rpg-maker-mz-fixed-walk-grid?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-engine-direction-grid-contract" rel="nofollow">technical guide and test fixture</a> shows why the calculator&#x27;s compact fit can differ from the default MZ grid. Validate any plugin-specific layout as a separate import contract.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

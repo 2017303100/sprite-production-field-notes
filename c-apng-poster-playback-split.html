@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An animated PNG can show a polished cover image in a store listing while starting with a different pose in the game. Give the two entry points separate expectations. A static preview can show the authored poster. The animation importer should begin with the first timed exposure and exclude the poster wherever it is outside the animation.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-apng-poster-playback-split.html">
+<link rel="stylesheet" href="publication.css">
+<title>Verify That an APNG Sprite Starts With Gameplay Art Rather Than the Poster | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Verify That an APNG Sprite Starts With Gameplay Art Rather Than the Poster</h1><p>An animated PNG can show a polished cover image in a store listing while starting with a different pose in the game. Give the two entry points separate expectations. A static preview can show the authored poster. The animation importer should begin with the first timed exposure and exclude the poster wherever it is outside the animation.</p>
+<h2>Keep the cover intentionally different</h2>
+<p>For a small witness asset, choose an unmistakable violet cover and a red first motion pose, then follow with two more colors and unequal delays. Load it through the same thumbnail and animation paths used by the game. Sample each path&#x27;s first visible image and compare the timed frame count and delay sum against the authored list. If the playable path sees violet, trace whether it used the still loader or counted the default image as part of the sequence.</p>
+<p>Include an APNG without a separate poster as a second case, so the importer cannot pass by dropping the first decoded image unconditionally. The <a href="https://www.framesprite.com/guides/sdl-image-apng-static-load-shows-poster-not-first-game-frame?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-apng-poster-playback-split" rel="nofollow">technical guide and test fixture</a> records distinct still and animated results in SDL_image with an optional PNG codec. Qualify the decoder version and mode in your release test instead of assuming every APNG reader handles default images alike.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

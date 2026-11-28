@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zoom controls in an atlas inspector need to preserve alignment between the artwork and its editor handles. A preview might move the handle and drawing in the right direction while presenting the original-sized raster. Measuring only a Canvas coordinate will not expose that problem.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-tk-inspector-zoom-invariants.html">
+<link rel="stylesheet" href="publication.css">
+<title>Give a Sprite Inspector Separate View and Pixel Zoom Tests | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Give a Sprite Inspector Separate View and Pixel Zoom Tests</h1><p>Zoom controls in an atlas inspector need to preserve alignment between the artwork and its editor handles. A preview might move the handle and drawing in the right direction while presenting the original-sized raster. Measuring only a Canvas coordinate will not expose that problem.</p>
+<h2>Test three things on the same pose</h2>
+<p>Start with a 4 × 2 asymmetric test pose. Record the stored crop, the displayed bounding box, and one corner handle. At three-times preview zoom, expect a 12 × 6 display rectangle and a handle on its matching edge. Revert to one-times zoom, then export the atlas and compare the original crop to the baseline. The export must remain 4 × 2 even if the displayed bitmap was temporarily recreated.</p>
+<p>The <a href="https://www.framesprite.com/guides/tkinter-sprite-preview-canvas-scale-moves-without-zooming-pixels?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-tk-inspector-zoom-invariants" rel="nofollow">technical guide and test fixture</a> shows why scaling a Tk Canvas item changes coordinates without changing the photo raster. Treat display zoom as derived state and invalidate the scaled photo when its source changes. A fractional zoom control can use its own expected rounding rule. Keep the integer test because each source pixel then has a clear expected footprint.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reaching a sprite&#x27;s final coordinate and running the motion completion callback can be separate events. Decide which one a game action needs. A landing impact may use a stated cue time. Unlocking a controller or returning a pooled effect may deliberately follow the animation library&#x27;s completion rule. Name the two events separately in the playback log.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-motion-endpoint-two-event-policy.html">
+<link rel="stylesheet" href="publication.css">
+<title>Decide Which Sprite Event Should Fire at the Exact Motion Endpoint | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Decide Which Sprite Event Should Fire at the Exact Motion Endpoint</h1><p>Reaching a sprite&#x27;s final coordinate and running the motion completion callback can be separate events. Decide which one a game action needs. A landing impact may use a stated cue time. Unlocking a controller or returning a pooled effect may deliberately follow the animation library&#x27;s completion rule. Name the two events separately in the playback log.</p>
+<h2>Write a boundary test before connecting the sound or cleanup</h2>
+<p>Run a one-second movement. Advance to exactly one second and record the displayed pose, the sprite position, and whether each event fired. Advance by a small additional amount and verify the callback-driven cleanup runs once. Also test one larger update that crosses the cue boundary from below, so a scheduler that only triggers on exact equality cannot pass.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-completion-callback-fires-after-exact-endpoint?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-motion-endpoint-two-event-policy" rel="nofollow">technical guide and test fixture</a> documents a native Pygame Zero 1.2.1 run where the target position is already reached at the exact duration but the callback comes after an additional tick. Design the test around the boundary you want in production. A sprite preview can look identical at the last two updates while gameplay and lifetime decisions differ.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

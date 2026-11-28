@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A color photograph and a collision mask can look similar in a preview, yet require different channels at import. For an atlas of sprites with transparent backgrounds, accidentally reading RGB brightness can erase a legitimate silhouette or include invisible pixels.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-collider-mask-channel-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Check That Collider Extraction Reads the Sprite’s Intended Mask Channel | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Check That Collider Extraction Reads the Sprite’s Intended Mask Channel</h1><p>A color photograph and a collision mask can look similar in a preview, yet require different channels at import. For an atlas of sprites with transparent backgrounds, accidentally reading RGB brightness can erase a legitimate silhouette or include invisible pixels.</p>
+<h2>Give each supported input form a fixture</h2>
+<p>For an RGBA source, prepare a rectangle whose covered and transparent areas have the same red value. Require an outline around the visible region. Then prepare a separate artist-authored grayscale mask with full image alpha and ensure that its gray channel, selected explicitly in that import mode, defines the obstacle. A coverage test on only one representation is easy to pass with a hardcoded channel.</p>
+<p>Document the mask representation and sampling origin in the release manifest. Use a known point inside the shape and another outside rather than accepting any nonempty outline. FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/pymunk-alpha-mask-why-transparent-sprite-gives-no-collision?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-collider-mask-channel-contract" rel="nofollow">technical guide and test fixture</a> shows the Pymunk result when red and alpha carry different information. Keep both fixtures when changing PNG decoders, especially where a palette image can supply indices before expansion to RGBA.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

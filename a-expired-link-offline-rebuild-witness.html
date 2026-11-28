@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An approved icon should continue to build when the workstation can no longer reach its original generation URL. If the pinned project manifest contains a provider link as its only asset source, an apparently successful art review can leave the release dependent on temporary storage.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-expired-link-offline-rebuild-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make a Sprite Build Work After a Generation Link Expires | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Make a Sprite Build Work After a Generation Link Expires</h1><p>An approved icon should continue to build when the workstation can no longer reach its original generation URL. If the pinned project manifest contains a provider link as its only asset source, an apparently successful art review can leave the release dependent on temporary storage.</p>
+<h2>Use two short build passes</h2>
+<p>In a sandbox, serve a small transparent PNG from a temporary endpoint. Import it into the project-owned asset directory, save its digest in the asset manifest and mark the record ready only after decoding the stored file. Give the file a stable identifier such as a role plus a revision. Next, disable the endpoint and build with networking disabled. Confirm the emitted icon and the approved pixel sample still match the first run.</p>
+<p>Repeat after temporarily removing the local copy. This negative case should identify the missing project asset rather than attempting an undocumented online recovery. Keep the origin URL in provenance notes if it helps trace the generation job.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/recraft-game-art-save-temporary-result-bytes-for-game-build?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-expired-link-offline-rebuild-witness" rel="nofollow">technical guide and test fixture</a> reproduces an unavailable temporary URL with an offline transport. The release test above depends on your archived bytes and does not assume a provider&#x27;s lifetime or expiration status.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

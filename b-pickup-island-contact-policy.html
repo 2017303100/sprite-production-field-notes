@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated pickup often has detached glints or floating fragments around its main body. Those parts may look right in the artwork without being intended pickup surfaces. Add the decision to its interaction specification before tracing any runtime shapes.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-pickup-island-contact-policy.html">
+<link rel="stylesheet" href="publication.css">
+<title>Decide Which Parts of a Generated Pickup Can Trigger Collection | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Decide Which Parts of a Generated Pickup Can Trigger Collection</h1><p>A generated pickup often has detached glints or floating fragments around its main body. Those parts may look right in the artwork without being intended pickup surfaces. Add the decision to its interaction specification before tracing any runtime shapes.</p>
+<h2>Mark three player approach points</h2>
+<p>Make a pickup with a solid body, a detached sparkle, and a clear gap. Place an overlap probe at the center of each island and a third one between them. For a body-only item, the body activates collection and the other two probes miss. For a multipart item, both islands can trigger it, but the gap should still miss. Run the same probes after switching to another approved pose that moves a decorative particle.</p>
+<p>The <a href="https://www.framesprite.com/guides/pymunk-sprite-contours-multiple-islands-mask?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-pickup-island-contact-policy" rel="nofollow">technical guide and test fixture</a> describes why one alpha silhouette can yield several outlines in Pymunk. Select contours using a purpose-built mask or a documented rule, then validate the result with the eligible interaction points. That is safer than trusting the order of the returned contours or making every bright decorative element part of the item&#x27;s reach.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

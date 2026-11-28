@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When two sprite costumes reuse motion and differ only in color, a render cache keyed on source file and position alone can produce a subtle cross-contamination. Both costume names may exist while their atlas pixels are identical.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-costume-cache-ownership-test.html">
+<link rel="stylesheet" href="publication.css">
+<title>Stop the Sprite Export Cache from Mixing Costume Colors | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Stop the Sprite Export Cache from Mixing Costume Colors</h1><p>When two sprite costumes reuse motion and differ only in color, a render cache keyed on source file and position alone can produce a subtle cross-contamination. Both costume names may exist while their atlas pixels are identical.</p>
+<p>Use a fixture with two expected fills on a marked sleeve. Render the original costume, then the alternate, then the original once more. Repeat the calls in the opposite order in a fresh cache. Sample the same sleeve location each time. The original should remain stable and each alternate should carry its own expected color. Include a cache-hit run to distinguish a bad cache key from a shared mutable renderer state.</p>
+<h2>Decide what belongs to a variant</h2>
+<p>Keep render configuration attached to its animation instance, and include the resolved costume configuration in the output cache key. Reuse the source geometry without reusing a color-mutated object for another costume. If you intentionally share a cache for identical pixels, only unify results after the relevant render options have been considered.</p>
+<p>FrameSprite&#x27;s <a href="https://www.framesprite.com/guides/rlottie-sprite-keep-rlottie-sprite-color-variants-in-separate-render-objects?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-costume-cache-ownership-test" rel="nofollow">technical guide and test fixture</a> shows two rlottie instances preserving separate colors from a shared JSON source. The order-dependent fixture makes cache behavior visible after the outputs are packed.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

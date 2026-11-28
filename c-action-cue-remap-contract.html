@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sound or hit event authored at frame 14 needs a different index when its action starts at source frame 12 and ships as a three-frame atlas. Preserve the source index for editing and give the runtime a separate zero-based index. In this illustrative example, the event maps to local frame 2, and the local order is independent of the filenames chosen by the packer.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-action-cue-remap-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Map Original Action Cues to Clip-Local Atlas Cells Before Release | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Map Original Action Cues to Clip-Local Atlas Cells Before Release</h1><p>A sound or hit event authored at frame 14 needs a different index when its action starts at source frame 12 and ships as a three-frame atlas. Preserve the source index for editing and give the runtime a separate zero-based index. In this illustrative example, the event maps to local frame 2, and the local order is independent of the filenames chosen by the packer.</p>
+<h2>Verify the mapping with the actual clip</h2>
+<p>Mark the final pose with a white dot and give it a distinct hold time. Build only the selected action, generate a simple source-to-local manifest, then start a preview that plays the packed cells and prints the cue index. Reject the release if the event points outside the packed array, lands on a different pose, or skips that pose&#x27;s authored duration when you sum elapsed time. Include a cue on the first pose too, so an indexing shift cannot pass by matching only the end.</p>
+<p>The <a href="https://www.framesprite.com/guides/libresprite13-handoff-json-tag-ranges-stay-source-indexed-in-selected-export?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-action-cue-remap-contract" rel="nofollow">technical guide and test fixture</a> documents a LibreSprite 1.3 tag-only export where tag ranges retain source positions after the returned frame array is narrowed. A handoff should label which numbering scheme each field uses, particularly if another tool consumes the stored coordinates later.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

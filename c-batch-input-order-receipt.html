@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Give an automated sprite export a machine-readable receipt for the document it actually opens. If a wrapper assembles an argument list in the wrong order, the edit script can run before its input is loaded. A PNG left from a previous run can then make the job look productive.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-batch-input-order-receipt.html">
+<link rel="stylesheet" href="publication.css">
+<title>Block a Sprite Export Before an Empty Document Reaches the Script | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Block a Sprite Export Before an Empty Document Reaches the Script</h1><p>Give an automated sprite export a machine-readable receipt for the document it actually opens. If a wrapper assembles an argument list in the wrong order, the edit script can run before its input is loaded. A PNG left from a previous run can then make the job look productive.</p>
+<h2>Make document identity part of the export result</h2>
+<p>In a disposable workspace, build a red and a blue source file with the same dimensions. Run the intended script on each and have it write the active filename and one sample pixel alongside the delivery. Compare the receipt to the manifest for that job before accepting the result. Then deliberately reverse the input and script order and require the wrapper to reject the missing document without promoting any PNG. Start these tests in fresh output folders so the test process cannot pick up a receipt from a previous job.</p>
+<p>The <a href="https://www.framesprite.com/guides/libresprite13-handoff-script-file-must-follow-loaded-sprite?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-batch-input-order-receipt" rel="nofollow">technical guide and test fixture</a> contains a native LibreSprite 1.3 check in which loading the ASE file first changes what <code>app.activeSprite</code> reports inside the script. Use that distinction to design a preflight that still catches a wrong input with a convincing filename or size.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

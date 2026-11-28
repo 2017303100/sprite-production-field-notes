@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI-generated prop can look right in the model viewer and shade differently when a headless build bakes it into sprite frames. If the OBJ export relies on whatever normals happen to be cached, simply inspecting the geometry before export can change the handoff. Choose whether the producer writes explicit normals or the recipient computes them, and put that choice in the build configuration.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-normal-export-cold-warm-bake.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make a Sprite Bake Independent of the Mesh Inspector | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Make a Sprite Bake Independent of the Mesh Inspector</h1><p>An AI-generated prop can look right in the model viewer and shade differently when a headless build bakes it into sprite frames. If the OBJ export relies on whatever normals happen to be cached, simply inspecting the geometry before export can change the handoff. Choose whether the producer writes explicit normals or the recipient computes them, and put that choice in the build configuration.</p>
+<h2>Exercise both orders in a disposable fixture</h2>
+<p>Use a prop with one beveled edge and a fixed camera and light. Export once from a fresh load and once after a step that inspects vertex normals. Compare the two outputs for the expected presence or absence of normal rows and check that any exported normals are actually referenced by the faces. Render one crop of the bevel from both deliveries under the downstream bake configuration. Treat a difference as a handoff problem, not an art revision.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-set-obj-normal-export-explicitly-for-repeatable-builds?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-normal-export-cold-warm-bake" rel="nofollow">technical guide and test fixture</a> measures the difference between a cold and populated normal cache on an unchanged Trimesh fixture when the choice is left automatic. Keep the explicit setting through editor integrations and automated jobs so neither depends on what a person viewed earlier.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

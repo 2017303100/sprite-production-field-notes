@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A contact-sheet gallery may need the opening pose of an animated sprite while leaving every preview paused. Starting and immediately stopping each tile can fire timing callbacks or select the wrong thumbnail, depending on when the first decode occurs. Treat poster decode and playback as separate actions.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-paused-sprite-poster-initialization.html">
+<link rel="stylesheet" href="publication.css">
+<title>Give a Sprite Preview an Opening Pose Without Starting Its Clock | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Give a Sprite Preview an Opening Pose Without Starting Its Clock</h1><p>A contact-sheet gallery may need the opening pose of an animated sprite while leaving every preview paused. Starting and immediately stopping each tile can fire timing callbacks or select the wrong thumbnail, depending on when the first decode occurs. Treat poster decode and playback as separate actions.</p>
+<h2>Test three gallery tiles before pressing Play</h2>
+<p>Load an animation whose first two poses carry different corner colors. Open the gallery and require the first color in its tile, no elapsed playback time, and no gameplay cue. Add a damaged asset tile and require a clear diagnostic rather than a blank that looks like a normal loading state. Finally, press Play on one valid tile and confirm that only that tile advances.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/qt68-sprite-delivery-movie-load-does-not-show-first-frame?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-paused-sprite-poster-initialization" rel="nofollow">technical guide and test fixture</a> shows a valid Qt movie object whose current image stays empty until a frame is selected. When the opening visual is an authored poster rather than the first timed pose, store that decision separately in the gallery manifest. A passing test should say which image was decoded and which clock, if any, moved.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>
