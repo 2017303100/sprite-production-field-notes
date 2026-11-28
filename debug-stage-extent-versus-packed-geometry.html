@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An animation reviewer may drag a guide far outside the canvas to make the character easier to see. A packer should not expand every subsequent exported cel to match the review workspace. Separate an editor’s scroll extent from the geometry the game asset contract needs.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/debug-stage-extent-versus-packed-geometry.html">
+<link rel="stylesheet" href="publication.css">
+<title>Check Which Editor Objects Can Enlarge a Sprite Sheet Export | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Check Which Editor Objects Can Enlarge a Sprite Sheet Export</h1><p>An animation reviewer may drag a guide far outside the canvas to make the character easier to see. A packer should not expand every subsequent exported cel to match the review workspace. Separate an editor’s scroll extent from the geometry the game asset contract needs.</p>
+<h2>Add a deliberately distant debug object</h2>
+<p>Create a small 4 × 4 test pose at the origin, add a debug marker at x=100, and remove the marker. Record both the view’s extents and the packed output bounds. For a fixed cel contract, the output must remain 4 × 4 and contain the original marker at the same pixel even if the user can still scroll beyond it.</p>
+<h2>Apply the same rule to optional effects</h2>
+<p>If an effect is part of the shipped art, include it according to the intended output range. If it is a tool decoration, exclude it when choosing the export bounds. Use a second control that keeps a genuine shipping effect until export so your implementation cannot pass by dropping all effects.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/qt68-graphicsview-sprite-scene-rect-keeps-extents-after-effect-removal?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=debug-stage-extent-versus-packed-geometry" rel="nofollow">technical guide and test fixture</a> measures a Qt scene whose historical bounds keep their larger width after an item is removed.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

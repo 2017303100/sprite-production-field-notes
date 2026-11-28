@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A rig may behave correctly in a preview containing one character. In a scene with two copies, one character can borrow the other’s targets if their runtime modifiers share state. Test them at the same clock tick before baking a multi-character sprite sheet.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/rig-instance-independence-simultaneous-pose.html">
+<link rel="stylesheet" href="publication.css">
+<title>Verify Two Copies of a Sprite Rig Can Pose at the Same Time | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Verify Two Copies of a Sprite Rig Can Pose at the Same Time</h1><p>A rig may behave correctly in a preview containing one character. In a scene with two copies, one character can borrow the other’s targets if their runtime modifiers share state. Test them at the same clock tick before baking a multi-character sprite sheet.</p>
+<h2>Give the characters different target directions</h2>
+<p>Instantiate the same source rig twice. Place one external target to the left of the first rig and another to the right of the second. Capture both poses after processing and check that they remain distinct. Then reverse the order in which the two characters are updated. If the result follows processing order, investigate a shared runtime binding.</p>
+<h2>Keep editable rules reusable</h2>
+<p>Reuse a declarative scene or preset while creating per-instance resources for the mutable stack and its modifiers. Validate the binding of each runtime instance when switching projects or overriding targets. A correct bake for one character never demonstrates that the two can run independently.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/godot472-rig-shared-stack-has-one-current-skeleton?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=rig-instance-independence-simultaneous-pose" rel="nofollow">technical guide and test fixture</a> reproduces a Godot shared-stack binding changing between skeletons. A simultaneous two-target witness catches that hazard in the actual animation shot.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

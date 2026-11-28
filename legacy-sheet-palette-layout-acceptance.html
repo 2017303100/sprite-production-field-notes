@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An old sprite importer may require an indexed PNG even if a visually identical truecolor image opens perfectly in an editor. Treat indexed storage as a target capability. Ask the asset pipeline to deliver the correct file mode before the legacy conversion step.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/legacy-sheet-palette-layout-acceptance.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep an Archive Sprite Sheet on the Index Layout Its Legacy Importer Expects | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep an Archive Sprite Sheet on the Index Layout Its Legacy Importer Expects</h1><p>An old sprite importer may require an indexed PNG even if a visually identical truecolor image opens perfectly in an editor. Treat indexed storage as a target capability. Ask the asset pipeline to deliver the correct file mode before the legacy conversion step.</p>
+<h2>Build two files with the same visible pixels</h2>
+<p>Choose a test cel with an opaque outline and a transparent corner. Save one version as an eight-bit indexed PNG and one as truecolor with alpha, while keeping the test pixels the same. Read the PNG header to verify the cases you are actually testing. Run both through the exact legacy converter used by the build.</p>
+<h2>Check the produced artifact on the receiving side</h2>
+<p>After a conversion succeeds, inspect its palette mapping and at least one representative pixel so the pipeline cannot accept a corrupt or unexpected archive. If you need to support newer renderers too, keep the broader color version as a separate export with its own target definition.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/easyrpg-png2xyz-use-eight-bit-indexed-sprite-sheet?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=legacy-sheet-palette-layout-acceptance" rel="nofollow">technical guide and test fixture</a> measures the EasyRPG conversion case. The two-file test is a small way to record the import contract for the exact tool version in your game’s build.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

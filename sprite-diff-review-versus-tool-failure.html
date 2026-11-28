@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When generated sprite candidates run through an automated diff, an ordinary visual change can produce a nonzero process exit. If the job treats every nonzero code as an infrastructure failure, reviewers may lose the image that would explain what changed.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/sprite-diff-review-versus-tool-failure.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep AI Art Diff Images Even When the Change Needs Review | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Keep AI Art Diff Images Even When the Change Needs Review</h1><p>When generated sprite candidates run through an automated diff, an ordinary visual change can produce a nonzero process exit. If the job treats every nonzero code as an infrastructure failure, reviewers may lose the image that would explain what changed.</p>
+<h2>Model the result as more than pass or fail</h2>
+<p>Run an identical pair, a pair with one intended change, and a command with a missing input. The identical comparison should pass. The changed comparison should produce a readable diff and remain available for review. The malformed invocation should produce an execution error so the build can be fixed.</p>
+<h2>Publish an artifact only when it belongs to that run</h2>
+<p>Record candidate and reference paths, engine version, changed pixel count if available, and the diff location. Reserve a clean output path so a stale image cannot stand in for a failed comparison. If your approval policy requires a human, keep the diff available while holding release.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/pixelmatch-game-art-classify-pixelmatch-cli-diff-and-usage-exit-codes?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=sprite-diff-review-versus-tool-failure" rel="nofollow">technical guide and test fixture</a> records distinct native Pixelmatch CLI results and versioned codes. Use the evidence to implement a small adapter rather than assuming the same codes across tools.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

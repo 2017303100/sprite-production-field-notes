@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An editor can render a small preview correctly and still shrink the canonical sprite it will export later. The mistake is hard to catch if the test never runs production export after opening the thumbnail view.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/preview-thumbnail-canonical-cel-isolation.html">
+<link rel="stylesheet" href="publication.css">
+<title>Prove a Sprite Thumbnail Cannot Change the Next Production Export | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Prove a Sprite Thumbnail Cannot Change the Next Production Export</h1><p>An editor can render a small preview correctly and still shrink the canonical sprite it will export later. The mistake is hard to catch if the test never runs production export after opening the thumbnail view.</p>
+<h2>Run the two actions in product order</h2>
+<p>Start with an 8 × 6 source cel with a bright border mark. Generate a 4 × 3 thumbnail, then pack the original. Require the original cel and the packed rectangle to remain 8 × 6. Open the thumbnail twice and repeat the pack. If later exports shrink, inspect whether the preview operation mutated a shared image object even though the local thumbnail variable has a new name.</p>
+<h2>Keep revisions explicit</h2>
+<p>Store thumbnail size separately from the asset’s authored resolution. Invalidate the preview cache when a production edit changes the cel. Conversely, toggling the gallery size should change only the generated preview. Include one explicit source-resize action as a control so the test does not incorrectly disallow intended artwork changes.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/wxpython-sprite-review-thumbnail-rescale-mutates-original-cel?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=preview-thumbnail-canonical-cel-isolation" rel="nofollow">technical guide and test fixture</a> compares the wxPython methods that create an independent result and mutate the image in place.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

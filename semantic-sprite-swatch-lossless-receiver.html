@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A compressed sprite animation can look plausible while changing the exact red that a game uses as a palette marker. Size, frame timing, and casual visual approval can all pass. If a color carries meaning, test its value after decoding in the actual game path.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/semantic-sprite-swatch-lossless-receiver.html">
+<link rel="stylesheet" href="publication.css">
+<title>Check Semantic Palette Colors After Compressing an AI Sprite Animation | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Check Semantic Palette Colors After Compressing an AI Sprite Animation</h1><p>A compressed sprite animation can look plausible while changing the exact red that a game uses as a palette marker. Size, frame timing, and casual visual approval can all pass. If a color carries meaning, test its value after decoding in the actual game path.</p>
+<h2>Keep a small semantic swatch fixture</h2>
+<p>Place a known red, green, and blue in three test cels. Record exact RGBA values and where each swatch should appear. Encode one lossless candidate and one approximate candidate at the delivery resolution. Read the swatches through the target decoder and compare with their intended values.</p>
+<h2>Choose the compression policy by asset role</h2>
+<p>Use exact color round trips where the renderer looks up the literal values. For descriptive backgrounds or effects that can tolerate rounding, use an explicit tolerance and review real appearance. Keep the color check separate from the timing test so a correct delay cannot conceal a palette mismatch. Run the final comparison after decoding and before applying a color transform or filtering; those stages require their own test.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/sdl-image-webp-lossless-sprite-palette-byte-roundtrip?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=semantic-sprite-swatch-lossless-receiver" rel="nofollow">technical guide and test fixture</a> measures SDL_image decoding a lossy and lossless animated WebP with matching dimensions and holds but different red values in the lossy result.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>
