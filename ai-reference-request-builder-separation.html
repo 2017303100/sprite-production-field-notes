@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A studio can have two workflows that both start with approved reference images. One creates a reusable style; the other renders a single candidate. If the queue uses one shared payload builder, fields from one job can silently appear in the other.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/ai-reference-request-builder-separation.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a Sprite Generation Job from Sending Two Different Reference Schemas | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Keep a Sprite Generation Job from Sending Two Different Reference Schemas</h1><p>A studio can have two workflows that both start with approved reference images. One creates a reusable style; the other renders a single candidate. If the queue uses one shared payload builder, fields from one job can silently appear in the other.</p>
+<h2>Give the queue distinct operation records</h2>
+<p>Store jobs as CreateStyle or GenerateAsset, with their own allowed payload members. Add a third fixture for a generation request using a saved style identifier. For that job, confirm the approved identifier is present and the inline reference arrays are absent.</p>
+<h2>Prove the enqueue step distinguishes the two jobs</h2>
+<p>Run all three jobs against a local recording sender. Compare the selected endpoint and the actual object passed to that sender. Intentionally send the style-creation reference key through the single-asset builder. Expect a local validation error before any network call. If the input is valid, leave aesthetic approval to a separate visual review.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/recraft-game-art-create-style-and-generate-use-different-reference-fields?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=ai-reference-request-builder-separation" rel="nofollow">technical guide and test fixture</a> captures Recraft style creation and inline reference generation using different fields. The queue test turns the distinction into an error message that identifies the job type rather than a vague service failure.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

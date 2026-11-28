@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A parts-based prop can render correctly as one thumbnail even if the import merged the components the sprite baker needs separately. If two interchangeable parts use the same metal, a material-based split alone will miss the boundary.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/prop-sprite-bake-part-switch-check.html">
+<link rel="stylesheet" href="publication.css">
+<title>Bake an AI Prop into a Sprite Only After Reviewing Its Independent Parts | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Bake an AI Prop into a Sprite Only After Reviewing Its Independent Parts</h1><p>A parts-based prop can render correctly as one thumbnail even if the import merged the components the sprite baker needs separately. If two interchangeable parts use the same metal, a material-based split alone will miss the boundary.</p>
+<h2>Test the controls that drive the bake states</h2>
+<p>Take a tool with an attachable sight and an independent handle. Use the same material for both. Import it and bake at least three states: the assembled prop, no sight, and no handle. Verify each part’s visibility in the source pose and in the raster for that state. If removing one piece also removes the other, inspect object identity before adjusting lighting or texture.</p>
+<h2>Make the part manifest independent of paint</h2>
+<p>Save stable part names and the expected assembled combinations next to the approved raster settings. A later recolor should preserve the part names even when the material assignment changes. A renamed source group should require an explicit manifest change rather than silently folding into a default geometry.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/trimesh-game-art-preserve-obj-part-identity-when-materials-are-shared?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=prop-sprite-bake-part-switch-check" rel="nofollow">technical guide and test fixture</a> reproduces a two-part Trimesh OBJ import with a common material. It supplies a small negative example for the assembled-only preview.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

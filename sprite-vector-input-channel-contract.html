@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When a sprite AI workflow passes pixels directly to a vectorizer, a swapped color channel can survive every geometry check. A correctly traced orange piece can even appear blue while the path bounds still match. Use a fixture that distinguishes channel order before retiring the file-based input path.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/sprite-vector-input-channel-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Check Channel Order Before Tracing an In-Memory Sprite Icon | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Check Channel Order Before Tracing an In-Memory Sprite Icon</h1><p>When a sprite AI workflow passes pixels directly to a vectorizer, a swapped color channel can survive every geometry check. A correctly traced orange piece can even appear blue while the path bounds still match. Use a fixture that distinguishes channel order before retiring the file-based input path.</p>
+<h2>Start with an asymmetric swatch</h2>
+<p>Put a known opaque point with red 222 and blue 16 in the upper-left of a tiny test sprite. Keep a second color in the opposite corner and a transparent margin. Decode your file input and compare it with the memory tuples before tracing. For an RGBA consumer, feed the samples in red, green, blue, alpha order even if the producer stores them differently.</p>
+<h2>Compare the visible result as well as the path count</h2>
+<p>Trace the same art with unchanged vectorizer settings through the file and memory adapters. Rasterize each SVG at the same resolution and sample the two marked locations. If both corners move, inspect row order and dimensions first. If only the hues change while the positions match, inspect channel conversion.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/vtracer-game-art-pixel-list-and-encoded-png-give-matching-geometry?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=sprite-vector-input-channel-contract" rel="nofollow">technical guide and test fixture</a> shows the native VTracer comparison for file, encoded PNG bytes and direct RGBA pixels. A deliberately swapped tuple is a useful additional negative control.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

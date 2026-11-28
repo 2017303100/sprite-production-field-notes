@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI-generated icon can contain a deliberately thin opening or highlight. There are two different reasons it can vanish: the vector export can delete its geometry, and the final raster may simply have too little space to show it. Treat those as separate review results.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/small-vector-feature-runtime-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Give an AI Icon’s Smallest Feature a Two-Part Export Check | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Give an AI Icon’s Smallest Feature a Two-Part Export Check</h1><p>An AI-generated icon can contain a deliberately thin opening or highlight. There are two different reasons it can vanish: the vector export can delete its geometry, and the final raster may simply have too little space to show it. Treat those as separate review results.</p>
+<h2>Put one important detail in the test brief</h2>
+<p>For a lantern icon, choose the line separating the handle from its body. Record the two path bounds in the source design. After export, check that a relevant geometry feature remains with nonzero width. Then rasterize at both the editor size and the intended 24-pixel HUD size. A vector pass and a HUD failure means the detail needs a design decision, rather than merely another export setting.</p>
+<h2>Keep the positive and negative results together</h2>
+<p>Export one permissive and one aggressively rounded copy. Have the aggressive setting collapse the small test feature while leaving the rest visible. Assert that feature loss fails the geometry check and that the permissive version remains usable at the chosen playtest size. Store the final acceptance size with the asset.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/picosvg-game-art-thin-vector-details-collapse-at-low-coordinate-precision?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=small-vector-feature-runtime-witness" rel="nofollow">technical guide and test fixture</a> includes a PicoSVG fixture where boundaries at x=8.002 and x=8.004 can collapse at lower precision.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

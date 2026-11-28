@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An 8 × 8 Bitsy sprite can load correctly and still cover the floor art behind its empty pixels. If the problem only appears on patterned tiles, give the importer a room-overlay test instead of judging the sprite on a blank editor background.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/bitsy-overlay-tile-visibility.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a Room Tile Visible Behind an Imported Bitsy Sprite | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep a Room Tile Visible Behind an Imported Bitsy Sprite</h1><p>An 8 × 8 Bitsy sprite can load correctly and still cover the floor art behind its empty pixels. If the problem only appears on patterned tiles, give the importer a room-overlay test instead of judging the sprite on a blank editor background.</p>
+<h2>Use a background that distinguishes coverage</h2>
+<p>Draw a test tile with two distinct ink regions. Place a sprite whose painted center crosses both inks and whose empty corners lie over the second ink. When the sprite is meant to overlay the room, those corner samples should retain the tile color. Its painted center should show the sprite ink. Move the sprite to a second tile to prove that the corner pixels follow the room rather than carrying a fixed color.</p>
+<h2>Compare the intended overlay with an opaque control</h2>
+<p>Keep one version with an intentionally opaque background. The control should hide the tile in the sprite’s empty area. If both assets behave identically, inspect the drawing’s background assignment under the actual Bitsy renderer before changing the drawing itself.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/bitsy-sprite-background-knocks-out-room-tile-when-not-transparent?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=bitsy-overlay-tile-visibility" rel="nofollow">technical guide and test fixture</a> reproduces the background behavior with observable room and sprite colors. The two-tile test shows the problem even if one tile already matches the opaque fill.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

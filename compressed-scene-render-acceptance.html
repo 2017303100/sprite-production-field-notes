@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A compressed scene can open correctly on the artist’s machine while the recipient’s sprite export omits a referenced image. Test the handoff on a clean workstation or in an isolated folder. It should rebuild the atlas from the files delivered to the next person.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/compressed-scene-render-acceptance.html">
+<link rel="stylesheet" href="publication.css">
+<title>Verify a Compressed Scene Handoff by Rebuilding Its Sprite Sheet | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Verify a Compressed Scene Handoff by Rebuilding Its Sprite Sheet</h1><p>A compressed scene can open correctly on the artist’s machine while the recipient’s sprite export omits a referenced image. Test the handoff on a clean workstation or in an isolated folder. It should rebuild the atlas from the files delivered to the next person.</p>
+<h2>Record project dependencies before archiving</h2>
+<p>Create a short manifest with the scene name, referenced art, frame range, render target, and expected sheet geometry. In a small test choose two cels and add a distinctive mark loaded from a separate PNG. Save the approved pixels as the comparison asset. Compress the editable scene, then copy the manifest, scene and applicable dependencies into a clean staging folder.</p>
+<h2>Compare the rebuilt sheet and name the failure</h2>
+<p>Render from the staged folder using the same tool and settings. Decode both exports before comparison, because metadata can differ without changing any cel. If the marked image vanishes, first inspect the referenced path in the staged bundle. As a negative control, remove a copied dependency and require the handoff test to fail. Keep the original dependency intact.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/synfig-motion-verify-sifz-compression-keeps-synfig-native-sprite-sheet-pixels?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=compressed-scene-render-acceptance" rel="nofollow">technical guide and test fixture</a> reproduces pixel parity for a self-contained Synfig SIF and SIFZ. The isolated-folder exercise extends it to scenes that rely on external assets.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>
