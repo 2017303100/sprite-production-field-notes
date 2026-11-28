@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite preview can apply a left-facing transform without changing the source image. If a sprite sheet maker later sends the stored image to a PNG encoder, the receiver can get a right-facing character even though the editor shows the correct direction.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/materialize-delivered-sprite-facing.html">
+<link rel="stylesheet" href="publication.css">
+<title>Verify a Mirrored Direction in the Actual Exported Sprite PNG | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Verify a Mirrored Direction in the Actual Exported Sprite PNG</h1><p>A sprite preview can apply a left-facing transform without changing the source image. If a sprite sheet maker later sends the stored image to a PNG encoder, the receiver can get a right-facing character even though the editor shows the correct direction.</p>
+<h2>Use one asymmetrical visual cue</h2>
+<p>Put a small colored badge near the left edge of an illustrative pose. Mirror the preview and confirm the badge appears on the right. Export the frame and read the badge position in the actual delivered PNG. For a flattened left-facing export, the preview and delivered image must agree. For a runtime-mirrored asset, keep the original PNG and declare the mirror operation as part of the runtime contract.</p>
+<h2>Check the output rectangle after materializing the image</h2>
+<p>Run the comparison on a bounded cel and issue a second test for trimmed artwork. Record whether the rectangle is measured before or after mirroring. A correct-looking full frame can still supply an incorrect crop if two stages use different coordinate spaces.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/arcade-logical-texture-flip-versus-exported-png?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=materialize-delivered-sprite-facing" rel="nofollow">technical guide and test fixture</a> compares Arcade’s draw-time flip with the unchanged stored image. A distinct badge makes the distinction observable in the receiver.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

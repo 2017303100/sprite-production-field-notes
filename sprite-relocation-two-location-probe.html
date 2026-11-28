@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When an editor moves a static sprite, the render can update immediately while the query system still looks in the old location. Verify both locations before approving a map or exporting another sprite placement.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/sprite-relocation-two-location-probe.html">
+<link rel="stylesheet" href="publication.css">
+<title>Move a Static Sprite and Confirm Its Old Hit Area Is Gone | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Move a Static Sprite and Confirm Its Old Hit Area Is Gone</h1><p>When an editor moves a static sprite, the render can update immediately while the query system still looks in the old location. Verify both locations before approving a map or exporting another sprite placement.</p>
+<h2>Record a probe that must stop responding</h2>
+<p>Place a 4 × 4 prop at the origin, then move it twenty units to the right. Choose one inside point near the old origin and one by the same offset near its new origin. After the move, the old probe should miss and the new probe should hit. If both report a hit, check for a duplicate shape; if only the old location hits, inspect the index refresh.</p>
+<h2>Run the check at the operation boundary</h2>
+<p>Load the real map editor, apply a placement change, and pick the prop immediately before other scene updates can hide the stale state. For a genuinely static body, refresh the query data as part of that placement transaction. For continually moving objects, use the body behavior intended for that role.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/pymunk-static-collision-old-position-after-sprite-move?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=sprite-relocation-two-location-probe" rel="nofollow">technical guide and test fixture</a> reproduces Pymunk’s before-and-after results and names the reindexing call for static edits.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

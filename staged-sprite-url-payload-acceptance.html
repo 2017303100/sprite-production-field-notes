@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A deployed map may load its JSON successfully while the sprite URL returns the application’s HTML shell. A health check that looks only for a 200 response will accept a broken art bundle. Validate the map and PNG as different response types.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/staged-sprite-url-payload-acceptance.html">
+<link rel="stylesheet" href="publication.css">
+<title>Detect an HTML Fallback Masquerading as a Missing Sprite Sheet | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Detect an HTML Fallback Masquerading as a Missing Sprite Sheet</h1><p>A deployed map may load its JSON successfully while the sprite URL returns the application’s HTML shell. A health check that looks only for a 200 response will accept a broken art bundle. Validate the map and PNG as different response types.</p>
+<h2>Probe the paths a released client actually requests</h2>
+<p>Stage the map beneath a path such as release/maps and its image under release/img. Resolve both paths using the same base URL as the game. Parse the JSON and decode the PNG rather than relying on a path suffix. Check one known tile rectangle after import; this catches using the wrong valid PNG as well as getting an HTML response.</p>
+<h2>Keep a meaningful negative control</h2>
+<p>Remove the image from a disposable staging copy while leaving the app shell fallback enabled. When the missing path still returns HTTP 200, the payload decoder should reject it. If the test reports only a loading error, include the resolved asset path and observed media type so the next maintainer can reproduce it.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/sprite-fusion-excalibur-separate-spritesheet-http-path?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=staged-sprite-url-payload-acceptance" rel="nofollow">technical guide and test fixture</a> reproduces distinct map and image requests in the Sprite Fusion Excalibur loader, including a verified source rectangle.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>

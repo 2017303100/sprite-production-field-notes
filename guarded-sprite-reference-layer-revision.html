@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A locked guide layer can signal to an artist that registration artwork must stay intact. An automation script may still be able to write its pixels. Treat lock status and layer purpose as explicit preflight inputs in programmatic retouching.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/guarded-sprite-reference-layer-revision.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make AI Sprite Retouch Scripts Respect Protected Guide Layers | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Make AI Sprite Retouch Scripts Respect Protected Guide Layers</h1><p>A locked guide layer can signal to an artist that registration artwork must stay intact. An automation script may still be able to write its pixels. Treat lock status and layer purpose as explicit preflight inputs in programmatic retouching.</p>
+<h2>Put two editable destinations in the fixture</h2>
+<p>Create a production pose layer and a guide layer with a colored corner mark. Lock the guide. Run a small recolor intended for the production pose. Compare known pixels in both images. The pose should change. The guide mark and its placement must remain the same. Try a malformed job that targets the guide and confirm it is rejected before the write.</p>
+<h2>Avoid relying on a display name alone</h2>
+<p>When multiple versions of an asset use similar layer names, pair the editable layer identifier with a permitted role. Store the expected guide revision separately. If a protected layer needs to change intentionally, make the operation explicit so downstream tests can distinguish a controlled revision from accidental retouching.</p>
+<p>FrameSprite’s <a href="https://www.framesprite.com/guides/libresprite13-handoff-locked-guide-layer-can-still-be-edited-by-script?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=guarded-sprite-reference-layer-revision" rel="nofollow">technical guide and test fixture</a> demonstrates that LibreSprite’s script behavior differs from what a layer lock alone might imply in the UI.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
+</body>
+</html>
