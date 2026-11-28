@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A texture update can pass the game preview and still leave a mismatched boundary in a saved atlas. In the tested Arcade 3.3.3 path, an update changed the texture’s interior while the extruded outer border retained the previous color. The native sprite draws in that test remained correct. An atlas delivered for reuse has its own acceptance criteria.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-arcade-post-update-gutter-release-gate.html">
+<link rel="stylesheet" href="publication.css">
+<title>Treat a saved Arcade atlas gutter as part of the delivery | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Treat a saved Arcade atlas gutter as part of the delivery</h1><p>A texture update can pass the game preview and still leave a mismatched boundary in a saved atlas. In the tested Arcade 3.3.3 path, an update changed the texture’s interior while the extruded outer border retained the previous color. The native sprite draws in that test remained correct. An atlas delivered for reuse has its own acceptance criteria.</p>
+<h2>Compare a hot update with a fresh atlas build</h2>
+<p>Pack a diagnostic texture with four distinct edge colors. Replace its image with one that changes all four while keeping the size fixed. Export the updated page, then build a fresh page from the replacement texture alone. Use each page’s own allocation coordinates and compare the interior edge and outer gutter on all four sides.</p>
+<p>If your handoff promises extruded current edges, decide whether an image revision needs a rebuild or a packing path that refreshes those pixels. Gate the exported page independently from the in-game screenshot. Record the measured mismatch as a property of the saved page. Any visible effect would depend on how a downstream renderer samples it. FrameSprite’s <a href="https://www.framesprite.com/guides/arcade-atlas-interior-update-keeps-old-export-gutter?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-arcade-post-update-gutter-release-gate" rel="nofollow">technical guide and test fixture</a> captures the difference between the updated draw and the atlas export.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

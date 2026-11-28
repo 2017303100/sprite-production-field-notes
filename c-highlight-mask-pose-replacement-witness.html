@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated glow or highlight can be clipped properly on the first pose and leak into empty space on the next if the clip geometry belongs to the previous image. Test the silhouette as a changing input rather than qualifying a single preview frame.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-highlight-mask-pose-replacement-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Check That a Sprite Highlight Follows the Silhouette After a Pose Change | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Check That a Sprite Highlight Follows the Silhouette After a Pose Change</h1><p>A generated glow or highlight can be clipped properly on the first pose and leak into empty space on the next if the clip geometry belongs to the previous image. Test the silhouette as a changing input rather than qualifying a single preview frame.</p>
+<p>Build two same-dimension sprites with deliberately different shapes, one narrow and one wide, surrounded by clear pixels. Attach an oversized highlight beneath the chosen clipping node. On the narrow pose, sample one included body pixel and two excluded margin pixels. Then swap to the wide pose. Pick a point that was previously outside but is now occupied; it should show the highlight. Swap back and confirm it becomes transparent again. A plain bounding rectangle could pass on the body and still draw over the margin.</p>
+<p>The <a href="https://www.framesprite.com/guides/qt68-graphicsview-sprite-clip-child-effect-to-sprite-mask-shape?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-highlight-mask-pose-replacement-witness" rel="nofollow">technical guide and test fixture</a> records Qt Graphics View clipping child artwork to a parent shape in a single native fixture. In an animated system, update the relevant image and its clip definition together. If intentional bloom should extend beyond the character, keep that in a separately tested effect. This preserves the distinction between a body-confined highlight and visual treatment that is allowed outside the sprite.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

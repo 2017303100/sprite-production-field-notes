@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A replay button needs to reset compressed frame decoding and the playback clock. The decoder can be ready to read again before its status field looks like a fresh instance. Treat the reset result, next read, and new playback delay as separate checks.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-loop-rewind-first-read-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test Sprite Replay From the Last Frame Back to the First | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Test Sprite Replay From the Last Frame Back to the First</h1><p>A replay button needs to reset compressed frame decoding and the playback clock. The decoder can be ready to read again before its status field looks like a fresh instance. Treat the reset result, next read, and new playback delay as separate checks.</p>
+<h2>Use a first frame unlike the last</h2>
+<p>Prepare three marked poses with unequal holds. Play the clip once and record its last marker. Reset it and attempt a new read after confirming reset succeeded. Check the first marker and its original delay, then replay the full sequence and compare against the initial pass. Clear leftover elapsed time if pressing replay is meant to give the first frame its full hold. A reader that resets bytes but retains a long playback remainder may decode the right frame and skip displaying it.</p>
+<p>The <a href="https://www.framesprite.com/guides/sdl-image-reset-animation-decoder-unchanged-status-before-next-frame?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-loop-rewind-first-read-witness" rel="nofollow">technical guide and test fixture</a> documents SDL_image 3.4.8 returning the first GIF pose after a successful reset even though the status still reads <code>COMPLETE</code> before that read. If a reset fails or the next read yields no frame, preserve the error path. Do not infer a successful replay from the reset call alone.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

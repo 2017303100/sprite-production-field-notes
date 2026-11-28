@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated costume may appear in the game and remain absent from the editor’s sprite picker. A Solarus sprite definition can load by explicit ID even when the project database does not enumerate it. These operations answer different questions, and a migration can complete only one of them.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-solarus-tooling-inventory-crosscheck.html">
+<link rel="stylesheet" href="publication.css">
+<title>Reconcile the Solarus sprite inventory with real loads | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Reconcile the Solarus sprite inventory with real loads</h1><p>A generated costume may appear in the game and remain absent from the editor’s sprite picker. A Solarus sprite definition can load by explicit ID even when the project database does not enumerate it. These operations answer different questions, and a migration can complete only one of them.</p>
+<h2>Check the three inventory states</h2>
+<p>Build a disposable quest with one registered and functional sprite, a working unlisted variant and a deliberately stale entry. Give the two functional definitions separate marker art so the test sees a real load rather than an empty placeholder. Compare the set of explicitly loaded IDs with the resource inventory your tooling presents. Record missing expected IDs and entries that fail a load on separate lines.</p>
+<p>Agree on which generated assets are intentionally internal and which must appear in authoring pickers. Put that decision in the same shared manifest that drives the test, so an intentional internal sprite can load without creating noise. Run the reconciliation against packaged quest data too. That way a missing source PNG earns a load error even when its database entry is still present. FrameSprite’s <a href="https://www.framesprite.com/guides/solarus-game-art-unregistered-sprite?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-solarus-tooling-inventory-crosscheck" rel="nofollow">technical guide and test fixture</a> covers the distinction the check relies on.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

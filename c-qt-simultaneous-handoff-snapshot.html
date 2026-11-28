@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A paired animation shows a courier passing a parcel to a second character. Both characters need to sample the matching sockets from the same pre-update pose. If one actor reads the other after it updates, the shared prop can snap to a position that belongs to the next cel.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-qt-simultaneous-handoff-snapshot.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test a two-sprite handoff with mixed item order | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Test a two-sprite handoff with mixed item order</h1><p>A paired animation shows a courier passing a parcel to a second character. Both characters need to sample the matching sockets from the same pre-update pose. If one actor reads the other after it updates, the shared prop can snap to a position that belongs to the next cel.</p>
+<p>Build a tiny handoff fixture with different socket coordinates before and after the handoff. Give the two actors different input positions, then add them to the scene in both orders. Log the sampled cartesian coordinates and the selected cels in the draw just before, during, and after the handoff. Rotated sprites can help expose an accidental local-coordinate comparison.</p>
+<p>The <a href="https://www.framesprite.com/guides/qt68-graphicsview-sprite-advance-phase-zero-takes-shared-sprite-snapshot?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-qt-simultaneous-handoff-snapshot" rel="nofollow">technical guide and test fixture</a> describes how Qt 6.8.3 runs both phases of <code>QGraphicsScene.advance</code>. Its fixture swaps two saved positions using a phase 0 snapshot and observes an ordering-dependent result when the items reread live positions during phase 1.</p>
+<p>Use a small record per scene step to carry the old pose indices and scene-space sockets. Derive the prop location and new poses from that record. The two insertion orders should produce the same handoff trace, even if they produce different drawing order for unrelated items.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

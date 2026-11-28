@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Solarus toast can inherit yesterday’s icon and the previous notification’s fading opacity. For a reused surface, pixels and drawable opacity have separate lifetimes. In the tested runtime, filling with zero alpha did not erase the old pixels. The clear operation did erase them and retained the surface’s opacity.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-solarus-recycled-toast-surface-check.html">
+<link rel="stylesheet" href="publication.css">
+<title>Reset pixels and opacity before recycling a HUD buffer | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Reset pixels and opacity before recycling a HUD buffer</h1><p>A Solarus toast can inherit yesterday’s icon and the previous notification’s fading opacity. For a reused surface, pixels and drawable opacity have separate lifetimes. In the tested runtime, filling with zero alpha did not erase the old pixels. The clear operation did erase them and retained the surface’s opacity.</p>
+<h2>Make your buffer pool prove it can change roles</h2>
+<p>Render a red badge near the left side of a test notification and leave it at a partially faded opacity. Return its surface to the pool. Take the same allocation back, reset it for a fully opaque notification, and draw a small yellow badge near the right side. Check the old badge location for transparency and the new one for the expected opacity after compositing.</p>
+<p>Run the test with the two notifications reversed too, so an accidentally correct default does not conceal a one-way reset. Assign the initial opacity at the point where the new role acquires the surface. Keep an allocator assertion for dimensions in case a future role borrows a differently sized buffer. FrameSprite’s <a href="https://www.framesprite.com/guides/solarus-game-art-clear-pixels-retains-effect-state?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-solarus-recycled-toast-surface-check" rel="nofollow">technical guide and test fixture</a> shows why a transparent fill and an actual clear give different outcomes.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

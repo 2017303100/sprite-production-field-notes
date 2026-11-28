@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An asset path can work on the artist’s machine and fail once a quest is delivered. When using `sol.surface.load`, Solarus expects the PNG path with its extension, relative to quest data. Code migrated from a legacy creation overload can carry different directory assumptions even when the artwork itself is intact.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-solarus-hud-path-manifest-rehearsal.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test the art path inside the packaged Solarus quest | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Test the art path inside the packaged Solarus quest</h1><p>An asset path can work on the artist’s machine and fail once a quest is delivered. When using <code>sol.surface.load</code>, Solarus expects the PNG path with its extension, relative to quest data. Code migrated from a legacy creation overload can carry different directory assumptions even when the artwork itself is intact.</p>
+<h2>Add an unmistakable packaging canary</h2>
+<p>Prepare two tiny HUD images with the same basename in different quest data directories. Give them different opaque corner colors. Reference exactly one quest-relative path in the release manifest. Launch the loose quest and a packaged copy from a separate working directory. In both cases check the chosen color on the rendered surface. The duplicate basename makes accidental folder fallbacks visible.</p>
+<p>Run the same check after the art directory moves and again after dropping the extension in a deliberately invalid manifest entry. The invalid entry should be caught with the path and caller clearly recorded. Keep file paths as the authored manifest values so a migration does not silently infer a folder or extension. FrameSprite’s <a href="https://www.framesprite.com/guides/solarus-game-art-root-paths?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-solarus-hud-path-manifest-rehearsal" rel="nofollow">technical guide and test fixture</a> shows which loading paths worked in a controlled Solarus quest.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

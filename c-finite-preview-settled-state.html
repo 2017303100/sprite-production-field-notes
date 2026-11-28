@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A forge icon is supposed to flare twice and then keep its settled image while a dialog remains open. An animation conversion can preserve the cels and holds while silently changing the repeat policy, leaving the distracting flare running indefinitely.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-finite-preview-settled-state.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make a converted sprite preview settle at the intended moment | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Make a converted sprite preview settle at the intended moment</h1><p>A forge icon is supposed to flare twice and then keep its settled image while a dialog remains open. An animation conversion can preserve the cels and holds while silently changing the repeat policy, leaving the distracting flare running indefinitely.</p>
+<p>Describe the desired state in a small manifest that uses unambiguous fields such as <code>total_plays</code> and <code>final_pose</code>. Give the acceptance fixture a distinct first and final cel. Watch both the last expected transition and a later time beyond one extra cycle, using the same player the audience will use. A settled preview should still show the final image at that later sample. If a static replacement is part of the design, have the player switch to it explicitly.</p>
+<p>The <a href="https://www.framesprite.com/guides/sdl-image-resave-finite-animation-drops-gif-loop-policy?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-finite-preview-settled-state" rel="nofollow">technical guide and test fixture</a> records a basic SDL_image 3.4.8 save path writing an endless loop flag in the tested exports. Its decoded frames retained the expected holds. That result explains why an image-by-image comparison can pass while the delivery behavior changes.</p>
+<p>Preserve a separate decision for downloads and in-app playback. A downloadable file needs its own encoded policy, while an engine preview can enforce the manifest at playback. Verify both deliverables when the finite effect has a job in the interface.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

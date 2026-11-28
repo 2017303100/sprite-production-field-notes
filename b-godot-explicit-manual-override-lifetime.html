@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A character posing tool may apply a temporary hand adjustment while an animator reviews an AI-generated reference. A single screenshot can show the new pose without establishing how long it remains active. FrameSprite&#x27;s Godot 4.7.2 test measured a counterintuitive difference between two settings of the manual Skeleton2D override flag. Pinning the engine build matters when using that result.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-godot-explicit-manual-override-lifetime.html">
+<link rel="stylesheet" href="publication.css">
+<title>Verify manual sprite pose overrides over more than one frame | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Verify manual sprite pose overrides over more than one frame</h1><p>A character posing tool may apply a temporary hand adjustment while an animator reviews an AI-generated reference. A single screenshot can show the new pose without establishing how long it remains active. FrameSprite&#x27;s Godot 4.7.2 test measured a counterintuitive difference between two settings of the manual Skeleton2D override flag. Pinning the engine build matters when using that result.</p>
+<p>Give the editor an explicit contract for how long its preview owns a pose. For a one-frame nudge, capture two successive process steps and mark the frame where the hand returns to its original position. For a three-frame review hold, drive the hold from the editor&#x27;s own state and clear it when the preview is dismissed. Keep the normal animation enabled in an integration replay to check that clearing the override restores ordinary motion.</p>
+<p>Use a clean skeleton in the minimal fixture before trying the editor. Apply a clear translation, sample the bone transform at the first and second evaluations, and include an explicit release step. Log the engine version together with those observations when upgrading. <a href="https://www.framesprite.com/guides/godot472-rig-pose-override-persistent-flag-in-4-7-2?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-godot-explicit-manual-override-lifetime" rel="nofollow">technical guide and test fixture</a> records the sample positions and describes the native flag behavior for the tested build.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A one-pixel corner can matter more to traversal than the rest of a large outline. Pymunk&#x27;s hard and soft marching methods can produce different vertex layouts from the same alpha fixture. The result you want depends on whether that corner is a gameplay catch or decoration that characters should pass smoothly.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-pymunk-tracer-corner-route.html">
+<link rel="stylesheet" href="publication.css">
+<title>Compare sprite collider tracers with a corner-grazing route | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Compare sprite collider tracers with a corner-grazing route</h1><p>A one-pixel corner can matter more to traversal than the rest of a large outline. Pymunk&#x27;s hard and soft marching methods can produce different vertex layouts from the same alpha fixture. The result you want depends on whether that corner is a gameplay catch or decoration that characters should pass smoothly.</p>
+<p>Keep the mask and sampling coordinates fixed. Export the two raw traces, then draw their edges in different colors at a large zoom. Run the same small circle along a short diagonal that passes the marked corner. With a collision simulation, save the first contact point and final body position for each shape. In a geometric fixture, check a series of sampled points on the route against the polygons and keep the first discrepancy.</p>
+<p>Write the intended result for the marked corner before looking at which trace has fewer vertices. If simplify or convex decomposition happens later, rerun the route on the geometry the game actually uses. A difference that first appears after that step belongs to geometry processing. The concrete hard-versus-soft fixture in <a href="https://www.framesprite.com/guides/pymunk-pixel-art-march-hard-versus-soft-collision-grid?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-pymunk-tracer-corner-route" rel="nofollow">technical guide and test fixture</a> makes a useful starting point. Add a second test beside a straight edge where both traces should behave consistently.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

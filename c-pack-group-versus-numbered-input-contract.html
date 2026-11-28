@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sequential filenames can establish input order to an artist without telling a sprite sheet maker how to form one animation. Put the expected clip key, frame order, and holds into a recipe independent of the folder listing. Then qualify the input format that carries those relationships into the packer.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-pack-group-versus-numbered-input-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Declare Sprite Clip Grouping Before Packing Numbered PNG Poses | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Declare Sprite Clip Grouping Before Packing Numbered PNG Poses</h1><p>Sequential filenames can establish input order to an artist without telling a sprite sheet maker how to form one animation. Put the expected clip key, frame order, and holds into a recipe independent of the folder listing. Then qualify the input format that carries those relationships into the packer.</p>
+<p>Use three distinctive poses named <code>crawl_01.png</code> through <code>crawl_03.png</code>. Give them different nominal holds. First pack the loose images and inspect the number of animation records and their decoded contents. Then create the supported timed intermediate and feed it to the same packer. Accept the run only when the intended clip exists as one group, its visible pose order matches the recipe, and the duration sum agrees. Sample each pose after decoding the intermediate as well, because some encoders or optimization settings can change how identical consecutive images are represented.</p>
+<p>The <a href="https://www.framesprite.com/guides/ezspritesheet-loose-pngs-separate-animation-sources?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-pack-group-versus-numbered-input-contract" rel="nofollow">technical guide and test fixture</a> documents EzSpriteSheet treating two separate PNGs as two sources and a timed animated WebP as one clip. That is a test of a specific packing setup. Store the intended grouping explicitly even if the first implementation happens to infer it, so a tool change cannot silently turn one action into several single-frame records.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

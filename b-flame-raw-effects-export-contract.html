@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI sprite may be colorized by the game after generation. The production team might need the neutral source cell for future recoloring and a rendered preview with the current effect. Flame 1.38.2&#x27;s Sprite.toImage returns the selected source art. It doesn&#x27;t bake a runtime paint filter into those pixels.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-flame-raw-effects-export-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Give an AI sprite handoff separate raw and rendered export tests | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Give an AI sprite handoff separate raw and rendered export tests</h1><p>An AI sprite may be colorized by the game after generation. The production team might need the neutral source cell for future recoloring and a rendered preview with the current effect. Flame 1.38.2&#x27;s Sprite.toImage returns the selected source art. It doesn&#x27;t bake a runtime paint filter into those pixels.</p>
+<p>Give the two export paths separate contracts and filenames. Save a neutral cell when the asset is meant to receive its color at runtime. Produce the preview by drawing the sprite through the intended rendering path and encoding the resulting image. If the handoff includes both, identify which file game code should load so a baked preview cannot silently replace the neutral texture.</p>
+<p>Exercise the paths with a white shape, one transparent corner and a saturated green filter. After decoding both PNGs, sample the same opaque point. The neutral result should still be white, the intended preview green, and the three transparent corner color channels can be ignored where alpha is zero. Verify expected alpha at both points. <a href="https://www.framesprite.com/guides/flame-sprite-toimage-does-not-bake-paint?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-flame-raw-effects-export-contract" rel="nofollow">technical guide and test fixture</a> establishes this extraction-versus-rendering difference with a native fixture and a PNG round trip.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

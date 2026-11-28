@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When a sprite plays three times, the final frame can disappear during a seek to the exact end. In Qt 6.8.3, currentLoopTime resets at an intermediate wrap. At the finite endpoint it retains the full duration of the last iteration. A frame selector that applies modulo to the total clock can jump back to the opening pose at the endpoint.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-qt-loop-terminal-pose-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Give a finite looping sprite its own final-pose test | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Give a finite looping sprite its own final-pose test</h1><p>When a sprite plays three times, the final frame can disappear during a seek to the exact end. In Qt 6.8.3, currentLoopTime resets at an intermediate wrap. At the finite endpoint it retains the full duration of the last iteration. A frame selector that applies modulo to the total clock can jump back to the opening pose at the endpoint.</p>
+<p>Write down the contract for paused seeking, continuous playback, and reset. Suppose a 200 ms loop opens with a pose marked O and finishes with E. Sample a three-loop clip at 199, 200, 399, 400, 599, and 600 ms. The two interior boundaries should open a new repetition. At 600 ms, a player whose contract holds the last pose should display E until a restart or an explicit seek changes it.</p>
+<p>Repeat the six samples through the scrubber and through the same frame selector used for playback. That checks whether the two consumers use the same duration table and endpoint rule. Capture their selected frame IDs alongside the clocks, since different cels can look the same. The Qt boundary readings behind the exercise are in <a href="https://www.framesprite.com/guides/qt68-motion-timeline-absolute-time-and-loop-time-are-different?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-qt-loop-terminal-pose-contract" rel="nofollow">technical guide and test fixture</a>. A reset button can then deliberately return the player to O.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

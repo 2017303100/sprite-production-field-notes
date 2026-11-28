@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A vertical flip is supposed to invert an individual sprite pose. With a multipage GIF opened by libvips as a tall raster, flipping the whole strip also reverses the stored page order. The frame delay list can keep its original sequence, pairing the wrong duration with a once-correct image.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-vips-animation-flip-pose-delay-pairing.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a GIF pose paired with its delay during a libvips flip | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep a GIF pose paired with its delay during a libvips flip</h1><p>A vertical flip is supposed to invert an individual sprite pose. With a multipage GIF opened by libvips as a tall raster, flipping the whole strip also reverses the stored page order. The frame delay list can keep its original sequence, pairing the wrong duration with a once-correct image.</p>
+<p>Model each page as a record with a pose ID, its raster rectangle and its authored delay. For a flip-in-place operation, read the frame height and flip one raster rectangle at a time. Put every result back at the same sequence index and carry over the delay and loop metadata. Reversing playback is a separate editorial operation that should move each transformed image with its own duration.</p>
+<p>Construct three asymmetric test poses. Give the first pose a small top marker and the last pose a conspicuously long hold. Decode the result as an animation and check which edge has the marker, which pose comes first, and which pose receives the long hold. <a href="https://www.framesprite.com/guides/libvips-flip-sprite-animation-mirrors-order-but-not-delays?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-vips-animation-flip-pose-delay-pairing" rel="nofollow">technical guide and test fixture</a> records the mismatch from a whole-strip flip. Checking the order and exposure together helps catch mistakes a first-frame thumbnail would hide.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated game sprite may ship with depth cues or an occlusion map. A preview that shows only black and white can be answering whether a reference passed a comparison rather than displaying the underlying continuous values. Label the two views so artists can decide what actually needs repair.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-depth-texture-numeric-versus-occlusion.html">
+<link rel="stylesheet" href="publication.css">
+<title>Give Sprite Depth Inspection and Occlusion Proofs Separate Previews | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Give Sprite Depth Inspection and Occlusion Proofs Separate Previews</h1><p>A generated game sprite may ship with depth cues or an occlusion map. A preview that shows only black and white can be answering whether a reference passed a comparison rather than displaying the underlying continuous values. Label the two views so artists can decide what actually needs repair.</p>
+<h2>Compare two known depth samples</h2>
+<p>Use a near sample and a far sample on opposite sides of a stated comparison threshold. In numeric inspection mode, require two grayscale values with the expected ordering. In comparison mode, require the intended binary pass result. Toggle back to numeric inspection and verify that the original grayscale values have not changed. Log which sampler mode the renderer used for each view.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/moderngl-game-art-separate-grayscale-depth-preview-from-shadow-test?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-depth-texture-numeric-versus-occlusion" rel="nofollow">technical guide and test fixture</a> demonstrates this distinction using a real ModernGL depth texture and shader readback. When the asset is an ordinary grayscale PNG, verify its data representation before choosing a depth sampler. A convincing depth-looking thumbnail is not evidence that its source format or scene depth convention matches the compositor.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

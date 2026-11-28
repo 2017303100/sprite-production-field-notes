@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An editor can pack several sprite readbacks into one writable buffer. A correct image in a misplaced slot still produces a broken export. ModernGL&#x27;s readback write offset identifies a byte position in the destination. It doesn&#x27;t select the source rectangle or adjust for row alignment.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-modern-gl-packed-readback-slot-layout.html">
+<link rel="stylesheet" href="publication.css">
+<title>Prove sprite readbacks occupy the byte slots named in an export manifest | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Prove sprite readbacks occupy the byte slots named in an export manifest</h1><p>An editor can pack several sprite readbacks into one writable buffer. A correct image in a misplaced slot still produces a broken export. ModernGL&#x27;s readback write offset identifies a byte position in the destination. It doesn&#x27;t select the source rectangle or adjust for row alignment.</p>
+<p>Build the slot table before any image writes. Record each payload&#x27;s starting byte, byte length, dimensions, component count, and row pitch. For an illustrative tight RGB export, a 3-by-2 tile takes 18 bytes. A second slot starting after it must account for the header and those 18 bytes. If the read uses a different alignment, record that layout and calculate the second offset from the aligned row pitches instead.</p>
+<p>Initialize the slots and any padding with sentinel bytes, then fill the second slot first. An independent reader should recover its intended dimensions and pixel values while both the first slot and the trailer still match their sentinels. Repeat with a three-byte RGB row to expose assumptions about alignment. <a href="https://www.framesprite.com/guides/moderngl-game-art-pack-sprite-texels-into-preallocated-readback-buffer?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-modern-gl-packed-readback-slot-layout" rel="nofollow">technical guide and test fixture</a> documents a smaller RGBA readback with known offsets. A manifest and a separate reader make a useful pair of checks for an importer serving multiple game tools.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

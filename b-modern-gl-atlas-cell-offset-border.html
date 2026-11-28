@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite outline that samples neighboring positions can read a colored fringe where the asset should be transparent. A transparent sampler border helps when the effect crosses the edge of a standalone ModernGL texture. A sprite atlas has a different boundary. Its sampler sees the full texture, so it can reach another cell while still reading coordinates inside that texture.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-modern-gl-atlas-cell-offset-border.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make sprite offsets stop at the intended edge of each atlas cell | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Make sprite offsets stop at the intended edge of each atlas cell</h1><p>A sprite outline that samples neighboring positions can read a colored fringe where the asset should be transparent. A transparent sampler border helps when the effect crosses the edge of a standalone ModernGL texture. A sprite atlas has a different boundary. Its sampler sees the full texture, so it can reach another cell while still reading coordinates inside that texture.</p>
+<p>Give the shader both the atlas texture coordinates and the visible cell&#x27;s bounds. Map the intended offset into the appropriate coordinate space. For an effect that needs empty space around the cell, return transparent coverage when the requested sample falls outside it, or use independently allocated textures. Choose a sampling rule at filtered cell edges and include padding if the effect needs a smooth, transparent transition.</p>
+<p>Make a fixture with an opaque red tile touching a saturated blue tile and offset just beyond red&#x27;s right edge. With nearest sampling, test just inside and just outside, then repeat for a red tile by itself. The outside atlas sample should have zero coverage under your cell rule. Repeat with the project&#x27;s actual filtering and scale. <a href="https://www.framesprite.com/guides/moderngl-game-art-transparent-border-for-outside-sprite-uvs?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-modern-gl-atlas-cell-offset-border" rel="nofollow">technical guide and test fixture</a> provides the standalone texture control and explains why a texture border alone cannot isolate an interior rectangle.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

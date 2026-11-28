@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI-assisted sprite may use a springy entrance to settle into a panel. One curve can make its position feel lively while sending another animated property outside its legal range. Qt&#x27;s OutBack easing, for example, can exceed the configured endpoint in the middle of a tween even though it reaches the correct final value.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-qt-observe-midcurve-property-bounds.html">
+<link rel="stylesheet" href="publication.css">
+<title>Give a sprite&#x27;s motion and opacity separate easing rules | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Give a sprite&#x27;s motion and opacity separate easing rules</h1><p>An AI-assisted sprite may use a springy entrance to settle into a panel. One curve can make its position feel lively while sending another animated property outside its legal range. Qt&#x27;s OutBack easing, for example, can exceed the configured endpoint in the middle of a tween even though it reaches the correct final value.</p>
+<p>Assign a valid range to each property before picking curves. The horizontal transform may pass its resting position if the extra travel fits the layout. Alpha lives between zero and one, and a sprite sheet column selector needs a valid integer index. Apply spring easing to the transform and use bounded logic for coverage and frame selection.</p>
+<p>Design a fixture with a small sprite ending near the edge of a narrow viewport. Capture position, alpha and frame index every 20 ms, then render the finding with the greatest overshoot. Confirm that the transform exceeds its resting value by the intended amount, coverage stays legal, and the selected frame belongs to the clip. A correct endpoint alone exercises none of those checks. Use <a href="https://www.framesprite.com/guides/qt68-motion-timeline-elastic-or-back-easing-can-push-beyond-end?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-qt-observe-midcurve-property-bounds" rel="nofollow">technical guide and test fixture</a> to compare the shape of the Qt curve with a linear run. Keep the captured overshoot frame with the approval images to make the motion choice reviewable.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

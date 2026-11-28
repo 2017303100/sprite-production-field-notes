@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A preview editor may build two clips that both start with a short hop. Passing the same Qt animation object to each group seems like an efficient reuse of the motion. The second group takes ownership of the child, so the first group loses that phase. The underlying configuration can still be reused by creating a separate animation instance for each group.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-qt-group-local-phase-instances.html">
+<link rel="stylesheet" href="publication.css">
+<title>Clone sprite phase settings whenever two groups need the same motion | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Clone sprite phase settings whenever two groups need the same motion</h1><p>A preview editor may build two clips that both start with a short hop. Passing the same Qt animation object to each group seems like an efficient reuse of the motion. The second group takes ownership of the child, so the first group loses that phase. The underlying configuration can still be reused by creating a separate animation instance for each group.</p>
+<p>Store the hop as ordinary settings such as a start position, end position, easing choice and duration. Use them to build a child for the gallery cell and a separate child for the full-size inspector. If one preview allows speed changes, keep its controls scoped to its own instance. A reviewer should be able to slow down the inspector without changing the gallery&#x27;s timing.</p>
+<p>Build both previews in each order. Record phase counts, seek to the midpoint, and compare the first pose each group reports. Then close the gallery and replay the inspector. Its expected phase list should remain intact. On a failure, use a child identity or group count from <a href="https://www.framesprite.com/guides/qt68-motion-timeline-adding-a-clip-child-reparents-it-away?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-qt-group-local-phase-instances" rel="nofollow">technical guide and test fixture</a> to distinguish an ownership transfer from a bad settings preset. This catches a problem that can appear only on opening the second preview.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

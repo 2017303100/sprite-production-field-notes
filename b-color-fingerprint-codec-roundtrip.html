@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A historical sprite review database may contain hex signatures without saying which codec produced them. Two decoders can reconstruct the same bits while presenting different shapes. A tool that treats that shape as an arrangement of color bins may generate a misleading report.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-color-fingerprint-codec-roundtrip.html">
+<link rel="stylesheet" href="publication.css">
+<title>Round-Trip the Color Signature Before Upgrading a Sprite Review Database | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Round-Trip the Color Signature Before Upgrading a Sprite Review Database</h1><p>A historical sprite review database may contain hex signatures without saying which codec produced them. Two decoders can reconstruct the same bits while presenting different shapes. A tool that treats that shape as an arrangement of color bins may generate a misleading report.</p>
+<h2>Preserve a real signature and its configuration in a migration fixture</h2>
+<p>Keep the original serialized string, the declared bin width, and expected decoded bit length. Load it with the exact decoder appropriate to that fingerprint type. Require zero distance from the known original and verify the grouping used by any report. Add a record with missing codec information and require the migration to flag it instead of guessing based on string length.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/imagehash-game-art-colorhash-requires-flat-hex-decoder?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-color-fingerprint-codec-roundtrip" rel="nofollow">technical guide and test fixture</a> shows a case where the flat color decoder restores the intended bit stream yet a generic decoder reports another shape. Store the producer and schema with each history record. If the project changes libraries, only enable side-by-side comparisons after the new reader passes the original fixtures.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A build step needs to extract the eye layer from the second expression frame. An artist’s active frame may happen to be correct in the editor. A scheduled build has its own context and needs enough information to derive the same output every time.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-libresprite-explicit-cel-selection.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make batch cel selection independent of the artist’s last click | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Make batch cel selection independent of the artist’s last click</h1><p>A build step needs to extract the eye layer from the second expression frame. An artist’s active frame may happen to be correct in the editor. A scheduled build has its own context and needs enough information to derive the same output every time.</p>
+<p>Create a small test sheet with separate marker colors in two layers at two frame indices. Include one deliberately empty cel on the target layer. Give the extraction job an explicit layer identifier and zero-based frame index. Run the job against the file saved with two different editor selections. The selected cel should have the same color in both runs. Also require the empty cel to produce the intended empty result or a clear asset validation message.</p>
+<p>The <a href="https://www.framesprite.com/guides/libresprite13-handoff-read-cel-directly-when-batch-activeimage-is-null?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-libresprite-explicit-cel-selection" rel="nofollow">technical guide and test fixture</a> documents a LibreSprite 1.3 Windows batch fixture where <code>app.activeSprite</code> is valid and <code>app.activeImage</code> is null. Reading the requested cel directly from the layer and frame yields the expected image. The two values tell you about different kinds of state.</p>
+<p>If names are part of the production art contract, resolve and validate the layer name before reading its frame. Include the resolved identity in the export log to make an accidental layer reorder easier to spot.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

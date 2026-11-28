@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite for a crate may show the lid from above while its interaction area should follow the narrower body near floor level. An outline sliced from the source model gives the team an explicit reference for the intended footprint.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-cross-section-ruler-for-prop.html">
+<link rel="stylesheet" href="publication.css">
+<title>Choose a prop slice with a game-space ruler | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Choose a prop slice with a game-space ruler</h1><p>A sprite for a crate may show the lid from above while its interaction area should follow the narrower body near floor level. An outline sliced from the source model gives the team an explicit reference for the intended footprint.</p>
+<p>Give a test prop two distinguishable cross-sections. A stepped crate with a broad lip and a small base makes a wrong height visible. Put a named marker at the intended interaction height. Slice the mesh in world coordinates, record the returned path area, and map one known point of the planar outline back into the scene. Place a dot for that point in the sprite debug view and compare it with the matching corner of the model.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-slice-a-closed-game-prop-at-a-verified-cross-section-height?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-cross-section-ruler-for-prop" rel="nofollow">technical guide and test fixture</a> checks a centered box at a known height using Trimesh. Its fixture finds one closed section with area 12 at the center and an empty result beyond the box. A stepped prop extends that check to a wrong plane that still produces a valid shape.</p>
+<p>Ship the slice height, units, and resulting origin with the interaction outline. If the visual improves later, QA can see whether the footprint intentionally stayed anchored to the older height rule.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

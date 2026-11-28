@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A game update may distinguish changed compressed texture data from changed packaging bytes. Joining PNG data chunks can change the file digest while preserving the ordered compressed stream. Decide which identity the delivery contract protects before using a hash to classify the update.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-idat-payload-identity-migration-test.html">
+<link rel="stylesheet" href="publication.css">
+<title>Protect a Compressed Sprite Payload Without Confusing It With the Whole PNG | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Protect a Compressed Sprite Payload Without Confusing It With the Whole PNG</h1><p>A game update may distinguish changed compressed texture data from changed packaging bytes. Joining PNG data chunks can change the file digest while preserving the ordered compressed stream. Decide which identity the delivery contract protects before using a hash to classify the update.</p>
+<p>Make a small test with one valid image represented by multiple consecutive IDAT payloads. Record three comparisons for the optimized output: whole-file digest, digest of the ordered concatenated IDAT bodies, and equality of the decoded RGBA samples. Then supply a re-encoded negative control for the compressed-data policy, and a changed-pixel control for the appearance policy. Record that a stable decoded image alone does not establish an unchanged compressed payload.</p>
+<p>The <a href="https://www.framesprite.com/guides/optipng-game-art-preserve-compressed-png-bytes-while-idat-segments-change?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-idat-payload-identity-migration-test" rel="nofollow">technical guide and test fixture</a> shows OptiPNG 7.9.1 coalescing IDAT segments without changing the concatenated stream in its fixture even though the file hash differs. A signed release that requires original artifact bytes must retain the original file. If a separate caching decision only depends on the compressed image data, report that comparison by its full name so a stable payload is never presented as byte-for-byte agreement with the published image.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

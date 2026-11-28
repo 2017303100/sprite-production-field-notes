@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A successful atlas stamp can leave a corner of a pose missing. Source bounds answer whether the copier can read the region. Destination bounds answer how much room the atlas has after applying its placement offset. SFML 3.0.0 can report success after clipping a valid source at the destination edge.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-sfml-fit-copy-footprint-before-commit.html">
+<link rel="stylesheet" href="publication.css">
+<title>Preflight the copy footprint before replacing an atlas | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Preflight the copy footprint before replacing an atlas</h1><p>A successful atlas stamp can leave a corner of a pose missing. Source bounds answer whether the copier can read the region. Destination bounds answer how much room the atlas has after applying its placement offset. SFML 3.0.0 can report success after clipping a valid source at the destination edge.</p>
+<h2>Test a repack against a clearly marked edge</h2>
+<p>Prepare a synthetic strip with an uneven width, a white tick in the last column and a purple tick in the last row. Put the stamp close to the bottom-right of a test atlas. Give it exactly enough room in one case and one pixel too little in each dimension in two other cases. Preflight the requested right and bottom edges before writing. The two short cases should produce separate diagnostics specifying the strip, its offset and the missing extent.</p>
+<p>Run that validation on the entire packing plan before swapping the generated atlas into the build. Associate destination gutters with each allocation so they count against available space. For the successful case, decode the finished image and sample both ticks. This catches a placement mistake that a test of the first frame alone would miss. FrameSprite’s <a href="https://www.framesprite.com/guides/sfml3-sprite-handoff-why-atlas-stamp-succeeds-but-loses-the-rightmost-pose?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-sfml-fit-copy-footprint-before-commit" rel="nofollow">technical guide and test fixture</a> documents the native copy behavior.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

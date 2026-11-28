@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite-based terrain map can show a ridge in the wrong place even when its depth texture is valid 16-bit PNG. If the exporter consumes a binary PGM from a custom terrain tool, check the sample order at that boundary. A serializer can write the wrong value without changing either the image dimensions or its bit depth.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-game-mask-depth-integer-sentinel.html">
+<link rel="stylesheet" href="publication.css">
+<title>Diagnose byte-swapped terrain heights at a PGM handoff | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Diagnose byte-swapped terrain heights at a PGM handoff</h1><p>A sprite-based terrain map can show a ridge in the wrong place even when its depth texture is valid 16-bit PNG. If the exporter consumes a binary PGM from a custom terrain tool, check the sample order at that boundary. A serializer can write the wrong value without changing either the image dimensions or its bit depth.</p>
+<p>Make a disposable P5 PGM with maximum value 65535 and sample values <code>0x0001</code>, <code>0x0100</code>, <code>0x1234</code>, and <code>0xFFFF</code>. In the binary raster, read each two-byte sample with the most significant byte first. The third sample should be stored as <code>12 34</code> in hexadecimal. Build a negative copy with each pair reversed. Its first two values exchange places and its third becomes <code>0x3412</code>, while full scale stays the same.</p>
+<p>The <a href="https://www.framesprite.com/guides/optipng-game-art-keep-sixteen-bit-pgm-depth-steps-in-optipng-conversion?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-game-mask-depth-integer-sentinel" rel="nofollow">technical guide and test fixture</a> records an OptiPNG conversion preserving all four integers in an independent 16-bit PGM fixture. For your pipeline, compare the original numeric map, the raw PGM samples, and the decoded PNG integers. If the mismatch is already present in the PGM, fix the source serializer before tuning the game’s terrain thresholds.</p>
+<p>Keep the byte-swapped copy in the validation suite. The asymmetric values prove the test can identify a sample-order bug that a zero-to-white test would miss.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

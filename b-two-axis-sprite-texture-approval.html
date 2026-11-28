@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A game may require a generated material to keep a directional grain when it appears behind a small sprite. A review score trained on horizontal changes need not give the same reading for vertical treatment. Identify what direction matters before making a fingerprint part of an asset gate.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-two-axis-sprite-texture-approval.html">
+<link rel="stylesheet" href="publication.css">
+<title>Use Directional Texture Fingerprints Only for the Property They Measure | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Use Directional Texture Fingerprints Only for the Property They Measure</h1><p>A game may require a generated material to keep a directional grain when it appears behind a small sprite. A review score trained on horizontal changes need not give the same reading for vertical treatment. Identify what direction matters before making a fingerprint part of an asset gate.</p>
+<h2>Start with orientation controls</h2>
+<p>Make horizontal and vertical ramps with identical intensity ranges. Save separate x- and y-direction measurements for each. Check that changing the ramp orientation affects the intended readings. Next, compare the chosen metrics on one real texture pair that keeps its grain and one that intentionally rotates it. This avoids assuming a measured synthetic direction can replace a real art decision.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/imagehash-game-art-separate-horizontal-and-vertical-dhash?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-two-axis-sprite-texture-approval" rel="nofollow">technical guide and test fixture</a> documents a reversal of dHash responses for isolated horizontal and vertical ramps. Mark preview rotation explicitly in the review record. When either orientation is allowed, apply that policy during comparison rather than silently swapping the metric. Artists should be able to see whether a texture was rejected for the direction of its pattern or some other appearance change.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

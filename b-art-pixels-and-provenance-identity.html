@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A packaging step can rewrite a sprite PNG without altering a single decoded pixel. That does not make the two files interchangeable for an approval archive. The delivery cache and the asset provenance record answer different questions.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-art-pixels-and-provenance-identity.html">
+<link rel="stylesheet" href="publication.css">
+<title>Decide What a PNG Revision Means in an AI Sprite Approval Record | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Decide What a PNG Revision Means in an AI Sprite Approval Record</h1><p>A packaging step can rewrite a sprite PNG without altering a single decoded pixel. That does not make the two files interchangeable for an approval archive. The delivery cache and the asset provenance record answer different questions.</p>
+<h2>Issue two identity receipts</h2>
+<p>Keep a digest of the full file for traceability and an exact decoded RGBA fingerprint for the renderer-facing comparison. Include dimensions and pixel mode in the latter before hashing the bytes. In a test, take one approved image and write a second copy containing a harmless review note. Require different file identities but the same decoded pixel identity. A third copy with one changed colored pixel should differ on both.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/imagehash-game-art-detect-byte-metadata-versus-visible-duplicates?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-art-pixels-and-provenance-identity" rel="nofollow">technical guide and test fixture</a> demonstrates an original PNG with and without a metadata record. For a delivery requiring authorship or open-rights information, also read the specific field that matters. Pixel equivalence should permit deduplicating texture work, while the artifact that establishes approval remains independently retrievable. Fetch both original files by their file identities as a final check that cache deduplication did not discard either record.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

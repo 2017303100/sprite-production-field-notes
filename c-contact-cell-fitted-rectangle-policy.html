@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A square sprite contact sheet cell may contain a wide artwork rectangle. An aspect-preserving renderer can leave unused rows where you did not expect them if the target supplies only a top-left origin. Calculate the fitted rectangle, then decide explicitly whether its remaining space should be split, bottom-aligned, or left at the far edge.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-contact-cell-fitted-rectangle-policy.html">
+<link rel="stylesheet" href="publication.css">
+<title>Place Letterboxing Deliberately When Centering Sprite Contact Sheet Cells | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Place Letterboxing Deliberately When Centering Sprite Contact Sheet Cells</h1><p>A square sprite contact sheet cell may contain a wide artwork rectangle. An aspect-preserving renderer can leave unused rows where you did not expect them if the target supplies only a top-left origin. Calculate the fitted rectangle, then decide explicitly whether its remaining space should be split, bottom-aligned, or left at the far edge.</p>
+<p>For an 8 × 4 source drawn unchanged into an 8 × 8 cell, a centered policy can place it at row 2 with two unused rows above and below. A baseline-aligned policy can choose a different origin. Put a diagonal asymmetrical mark near one corner. After rendering and packing, decode that cell and compare its nontransparent bounds and marker relative to the intended cell anchor. Run the test on a wide and a tall source so a hardcoded vertical offset cannot succeed for both.</p>
+<p>The <a href="https://www.framesprite.com/guides/qt68-graphicsview-sprite-render-keep-aspect-leaves-output-unused?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-contact-cell-fitted-rectangle-policy" rel="nofollow">technical guide and test fixture</a> observes a Qt 6.8.3 Graphics View render where uniform aspect fitting at a specified origin occupies the upper four rows of the square image. Stretching to fill changes the shape. Treat transparent padding as part of the crop and registration contract, rather than deciding based only on an output image&#x27;s square dimensions.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

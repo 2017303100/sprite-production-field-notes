@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A delivery sprite crosses three waypoints and changes to a new cel at each corner. On a slow update it may cross more than one arrival before its next draw. The animation design needs a way to show the final position while still reporting the arrivals in order.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-waypoint-arrival-event-timeline.html">
+<link rel="stylesheet" href="publication.css">
+<title>Give waypoint arrivals a separate event timeline | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Give waypoint arrivals a separate event timeline</h1><p>A delivery sprite crosses three waypoints and changes to a new cel at each corner. On a slow update it may cross more than one arrival before its next draw. The animation design needs a way to show the final position while still reporting the arrivals in order.</p>
+<p>Specify each segment with a destination, duration, and optional arrival cue. For an illustrative test, use deadlines at 100 ms and 250 ms. Advance from 90 to 280 ms in one update. Record both arrival cues in order, then draw the pose appropriate at 280 ms. Repeat as several smaller steps and compare the event order and final position. Keep arrival cues separate from incidental draws so a dropped image cannot erase a required event.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-movement-tween-target-is-not-a-list-of-waypoints?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-waypoint-arrival-event-timeline" rel="nofollow">technical guide and test fixture</a> shows Pygame Zero 1.2.1 interpolating a single destination coordinate pair. A nested waypoint list raises a type error in its native example. The per-segment timeline gives that primitive a complete route representation.</p>
+<p>If each waypoint must remain visible for an authored hold, put the hold in the timeline as well. Record whether testing expects the viewer to see every authored hold or simply expects the game to dispatch its gameplay events.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

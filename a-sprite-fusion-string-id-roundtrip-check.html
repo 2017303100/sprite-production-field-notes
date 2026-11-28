@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A map normalization script can convert every digit-like value to a number and produce JSON that looks reasonable in a diff. Sprite Fusion placements carry their tile IDs as strings. The tested Excalibur importer validates that exact field type. A successful cleanup pass still needs to prove that the IDs reach the runtime unchanged.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-sprite-fusion-string-id-roundtrip-check.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep quoted atlas indices intact in a tile map migration | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep quoted atlas indices intact in a tile map migration</h1><p>A map normalization script can convert every digit-like value to a number and produce JSON that looks reasonable in a diff. Sprite Fusion placements carry their tile IDs as strings. The tested Excalibur importer validates that exact field type. A successful cleanup pass still needs to prove that the IDs reach the runtime unchanged.</p>
+<h2>Test conversion and resolution separately</h2>
+<p>Make a fixture with at least three numbered tile placements across two different layers. Reorder the layers through the migration code without changing placements. Reload the emitted file and compare each tile ID’s text and type to its original. Check that cell coordinates still come out as numbers.</p>
+<p>Then load the fixture using the real loader and confirm that each placement resolves to the expected artwork. One deliberately out-of-range string ID helps check whether your preflight can tell malformed JSON from a valid shape that references missing art. Prefer one typed serialization boundary for placements in any tool that does atlas arithmetic as numbers internally. The exported schema should still carry its own documented types. FrameSprite’s <a href="https://www.framesprite.com/guides/sprite-fusion-excalibur-string-tile-ids?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-sprite-fusion-string-id-roundtrip-check" rel="nofollow">technical guide and test fixture</a> identifies the field the importer rejects when it arrives as a number.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

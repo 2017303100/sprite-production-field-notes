@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A rendered sprite can have semitransparent paint while its gameplay mask treats that position as fully occupied. If a GPU readback utility silently picks the display texture for both files, the two outputs can look plausible and still encode the wrong meaning.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-display-alpha-and-coverage-readback.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a Sprite Coverage Export Distinct from Its Display Alpha | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep a Sprite Coverage Export Distinct from Its Display Alpha</h1><p>A rendered sprite can have semitransparent paint while its gameplay mask treats that position as fully occupied. If a GPU readback utility silently picks the display texture for both files, the two outputs can look plausible and still encode the wrong meaning.</p>
+<h2>Choose a witness where the channels disagree</h2>
+<p>Render a semitransparent blue pixel into the display target and a full mask value into the separate coverage target. Read the named outputs and check the display’s four bytes and the mask’s single channel. Then sample a genuinely empty pixel from both. Include expected dimensions and component counts in the recipient manifest before validation.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/moderngl-game-art-read-art-and-coverage-from-separate-attachments?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-display-alpha-and-coverage-readback" rel="nofollow">technical guide and test fixture</a> records the output of explicit ModernGL attachment reads and the default RGB readback. Keep the two products separately labeled through naming, encoding and import. Run the test after adding or reordering a framebuffer attachment, when a default read selection is most likely to drift away from the art contract. Deliberately swap the target bindings in a test run and require the validator to identify both incorrect channels.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

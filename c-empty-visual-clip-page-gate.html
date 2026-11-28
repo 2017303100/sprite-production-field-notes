@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An animation manifest may contain a timing record even when all its pixels are transparent. A consumer that assumes every frame names an allocated page can fail before reaching the draw step. Define whether the source is allowed to represent a visual pause. The playback clock can still advance while the renderer skips a draw.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-empty-visual-clip-page-gate.html">
+<link rel="stylesheet" href="publication.css">
+<title>Allow an Intentionally Invisible Sprite Clip Without Looking Up a Missing Atlas Page | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Allow an Intentionally Invisible Sprite Clip Without Looking Up a Missing Atlas Page</h1><p>An animation manifest may contain a timing record even when all its pixels are transparent. A consumer that assumes every frame names an allocated page can fail before reaching the draw step. Define whether the source is allowed to represent a visual pause. The playback clock can still advance while the renderer skips a draw.</p>
+<h2>Compare a deliberate pause with broken visible artwork</h2>
+<p>Pack one small transparent source and one visible control under the same trim policy. Inspect the exported dimensions, declared page count, and its list of actual page images. For the allowed pause, require a supported timing entry and no page access for the zero-area frame. For the visible control, require positive dimensions, an existing page, and a sample marker on that page. Submit an unexpectedly transparent version of the visible control and require a clear failure rather than recognizing it as the permitted pause.</p>
+<p>The <a href="https://www.framesprite.com/guides/ezspritesheet-transparent-animation-zero-sheet-allocation?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-empty-visual-clip-page-gate" rel="nofollow">technical guide and test fixture</a> reports an EzSpriteSheet 1.0.0 witness with an animation record and zero packed sheets after a fully transparent source is trimmed. Its zero-valued page field does not imply a loadable first page. Validate both the asset&#x27;s declared purpose and its drawable region before resolving the page.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

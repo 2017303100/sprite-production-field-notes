@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An MP4 can show the intended sprite poses and leave out a sound needed to review the animation’s contact. Pencil2D 0.7.2’s exporter skips hidden sound layers during audio assembly. If there are no other enabled sound layers, the review file can arrive without an audio stream.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-pencil2d-review-visible-audio-gate.html">
+<link rel="stylesheet" href="publication.css">
+<title>Add a sound-cue release check to Pencil2D previews | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Add a sound-cue release check to Pencil2D previews</h1><p>An MP4 can show the intended sprite poses and leave out a sound needed to review the animation’s contact. Pencil2D 0.7.2’s exporter skips hidden sound layers during audio assembly. If there are no other enabled sound layers, the review file can arrive without an audio stream.</p>
+<h2>Check that the intended cue actually arrives</h2>
+<p>Make a deliberately short test movie with a flash on one labeled exposure and a clear click from the sound layer at that moment. Export a sound-on review file and a visual-only reference with distinct filenames. Inspect each output for the expected streams. Play the sound-on copy and listen around the flash using a player outside the authoring app.</p>
+<p>The stream check catches an accidental export with no sound. The time check catches a wrong or out-of-place cue in a file that carries an audio stream. Keep the intended enabled layers and cue exposures in the review handoff. Repeat after changing the approved frame range, since trimming the visuals can change where a reviewer expects to hear the cue. FrameSprite’s <a href="https://www.framesprite.com/guides/pencil2d-review-hidden-sound-layer-removes-audio-stream?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-pencil2d-review-visible-audio-gate" rel="nofollow">technical guide and test fixture</a> compares visible and hidden sound-layer exports.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A map artist can place gameplay markers without letting the marker pictures appear in the delivered level. In the tested Excalibur Sprite Fusion importer, the tile attribute callback can see attributes on a configured object layer before the importer skips ordinary rendered and solid tile behavior for that layer.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-sprite-fusion-marker-event-validation.html">
+<link rel="stylesheet" href="publication.css">
+<title>Turn invisible tile markers into testable game events | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Turn invisible tile markers into testable game events</h1><p>A map artist can place gameplay markers without letting the marker pictures appear in the delivered level. In the tested Excalibur Sprite Fusion importer, the tile attribute callback can see attributes on a configured object layer before the importer skips ordinary rendered and solid tile behavior for that layer.</p>
+<h2>Assert the gameplay result independently of the tile image</h2>
+<p>Make a diagnostic room with visible floor art and three marker cells on a separate layer. Give one marker a valid trigger ID. Give the next a duplicate trigger ID and the third an attribute missing a required value. Capture the callback records before creating game objects and report exact layer and cell coordinates for the invalid records.</p>
+<p>Run the valid fixture with a shifted origin. Confirm that the visible floor and an event activated by the tested marker line up with the placement after its cell coordinates are converted to world coordinates. Use a collision probe to check that the marker itself did not add solidity. Keeping those assertions separate helps catch spelling mistakes in a configured layer name. FrameSprite’s <a href="https://www.framesprite.com/guides/sprite-fusion-excalibur-object-layer-attribute-markers?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-sprite-fusion-marker-event-validation" rel="nofollow">technical guide and test fixture</a> explains why the attribute data survives the skipped art pass.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

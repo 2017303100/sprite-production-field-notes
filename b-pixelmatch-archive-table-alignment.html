@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An archive parser can return an RGBA view with all the right colors and still fail a Pixelmatch comparison. In Pixelmatch 7.1.0, the input&#x27;s starting byte offset must support its 32-bit typed-array view. That view needs four-byte alignment. Checking the length proves the payload size, but says nothing about its starting offset.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-pixelmatch-archive-table-alignment.html">
+<link rel="stylesheet" href="publication.css">
+<title>Align embedded sprite pixels before passing the views to Pixelmatch | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Align embedded sprite pixels before passing the views to Pixelmatch</h1><p>An archive parser can return an RGBA view with all the right colors and still fail a Pixelmatch comparison. In Pixelmatch 7.1.0, the input&#x27;s starting byte offset must support its 32-bit typed-array view. That view needs four-byte alignment. Checking the length proves the payload size, but says nothing about its starting offset.</p>
+<p>At the file boundary, record the pixel start and expected byte count for each cell. Accept a view only if it covers the complete rectangle. For an existing archive whose variable-length header leaves a frame unaligned, copy that exact view into a fresh byte array. If you also own the archive writer, you can reserve padding so future records begin on a four-byte boundary, with the offsets declared in the manifest.</p>
+<p>Build a regression pack containing equal two-pixel fixtures at offsets one and four. Compare each with a candidate that changes one channel enough to register as a difference. The test should produce the same count through the archive parser, regardless of alignment. Also verify that the copied buffer excludes its header and trailer. <a href="https://www.framesprite.com/guides/pixelmatch-game-art-align-rgba-views-before-pixelmatch-reacts-to-byte-offset?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-pixelmatch-archive-table-alignment" rel="nofollow">technical guide and test fixture</a> demonstrates the corresponding exception and successful comparison from the same eight pixel bytes.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A character carries a lantern until it is dropped on the ground. While held, the lantern should share the character’s order against other actors. Once dropped, it must sort against the scene independently and still start at the correct socket position.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-qt-attachment-world-layer-transition.html">
+<link rel="stylesheet" href="publication.css">
+<title>Decide when a Qt sprite attachment joins the world layer | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Decide when a Qt sprite attachment joins the world layer</h1><p>A character carries a lantern until it is dropped on the ground. While held, the lantern should share the character’s order against other actors. Once dropped, it must sort against the scene independently and still start at the correct socket position.</p>
+<p>Add a fixture with two actor roots and a brightly colored lantern child. During the held state, move the actors across each other and verify that the lantern shares its owner’s stacking behavior. At release, capture the lantern’s scene-space anchor before moving it into the world layer. Convert that anchor to the new parent’s coordinates and verify that the first released draw keeps the same scene position. Then pass both actors in front and behind as a second check.</p>
+<p>The <a href="https://www.framesprite.com/guides/qt68-graphicsview-sprite-child-z-does-not-escape-parent-stack?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-qt-attachment-world-layer-transition" rel="nofollow">technical guide and test fixture</a> gives a pixel-based Qt 6.8.3 example of a high-z child remaining behind another root until it changes stacking level. A drop animation combines that ordering rule with a requirement for coordinate continuity.</p>
+<p>Run the drawing test with at least one transformed owner so a mistake in the coordinate conversion becomes visible. Preserve the release pose index and scene anchor in the review log to make a one-frame jump easy to diagnose.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

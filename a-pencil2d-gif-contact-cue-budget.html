@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite loop can be close to its expected total duration and still place a contact pose too early for an approval review. GIF delays are stored in hundredths of a second. A Pencil2D project exposure at 12 FPS lasts roughly 83.3 milliseconds. That duration needs to be represented by an available encoded delay.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-pencil2d-gif-contact-cue-budget.html">
+<link rel="stylesheet" href="publication.css">
+<title>Check GIF delay at the contact pose as well as the loop boundary | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Check GIF delay at the contact pose as well as the loop boundary</h1><p>A sprite loop can be close to its expected total duration and still place a contact pose too early for an approval review. GIF delays are stored in hundredths of a second. A Pencil2D project exposure at 12 FPS lasts roughly 83.3 milliseconds. That duration needs to be represented by an available encoded delay.</p>
+<h2>Compare the time at two landmarks</h2>
+<p>Paint a numbered action with a bright contact marker midway through. Retain the project’s frame rate and record the exact exposure where the marker begins. After exporting a GIF, read its frame delays and sum them up to the first marker frame. Also sum the delays across the whole loop. Report the two errors separately against the original timing.</p>
+<p>For a review where an illustrator only needs to see the silhouette, agree on an acceptable deviation in advance. When the animation must align to a gameplay input or audio cue, include exact timings near the reference frames and use a review artifact suited to that tolerance. Check the player you plan to use if its playback is part of approval. FrameSprite’s <a href="https://www.framesprite.com/guides/pencil2d-review-gif-centisecond-exposure?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-pencil2d-gif-contact-cue-budget" rel="nofollow">technical guide and test fixture</a> gives one measured Pencil2D export as a comparison point.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

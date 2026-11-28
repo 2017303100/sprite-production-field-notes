@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A repository update replaces three pose images but leaves an older timing file in the bundle. The images open correctly. The animation still feels wrong because the playback metadata came from another export.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-qoi-still-and-timing-release.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep QOI sprite stills and their timing in the same release | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep QOI sprite stills and their timing in the same release</h1><p>A repository update replaces three pose images but leaves an older timing file in the bundle. The images open correctly. The animation still feels wrong because the playback metadata came from another export.</p>
+<p>Give each release of the sequence its own manifest. For each still, record its stable key, duration, and a checksum of the delivered bytes. Keep the total play rule in that same file. Test the bundle by altering one duration without changing any image, then verify the candidate release’s timeline changes at the intended boundary. In a separate fixture, exchange two same-size stills and check that the consumer flags the mismatched keys or checksums instead of silently accepting them.</p>
+<p>The <a href="https://www.framesprite.com/guides/libresprite13-file-exchange-qoi-export-is-a-still-sequence-not-a-timed-clip?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-qoi-still-and-timing-release" rel="nofollow">technical guide and test fixture</a> reports LibreSprite 1.3 delivering separate QOI stills for the tested three-frame source. Its atlas JSON separately held exposure times of 50, 120, and 230 ms. Those distinct holds give reviewers three useful timing boundaries.</p>
+<p>Publish the images and manifest together through a versioned folder or atomic release. A clean player test can sample just before and after the first two boundaries, then record the complete order of displayed keys. That gives a quick check that the shipped player respects the authored holds.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite decoder&#x27;s duration field needs a unit before a playback system can schedule it. A configuration called a timebase does not establish that all backends emit ticks. Qualify the installed decoder against known values and name the conversion step.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-delay-unit-one-conversion-gate.html">
+<link rel="stylesheet" href="publication.css">
+<title>Convert Sprite Delays Once When Playback Uses Engine Ticks | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Convert Sprite Delays Once When Playback Uses Engine Ticks</h1><p>A sprite decoder&#x27;s duration field needs a unit before a playback system can schedule it. A configuration called a timebase does not establish that all backends emit ticks. Qualify the installed decoder against known values and name the conversion step.</p>
+<p>For an illustrative clip with 60, 140, and 270 millisecond holds, the desired total is 470 milliseconds. In a 60 Hz loop this represents 28.2 tick intervals, so rounding each pose separately can accumulate timing error over repetitions. Compare motion markers against cumulative elapsed time, or carry the fractional remainder across boundaries. Test 10 loops when no intentional pause is present; the expected duration is 4.7 seconds before any separately documented clock quantization.</p>
+<p>The <a href="https://www.framesprite.com/guides/sdl-image-custom-decoder-timebase-duration-still-milliseconds?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-delay-unit-one-conversion-gate" rel="nofollow">technical guide and test fixture</a> records identical millisecond values across tested timebase settings in SDL_image 3.4.8 for GIF, APNG, and animated WebP. Scope the acceptance rule to codecs you actually use. A diagnostic should show raw durations with their observed unit and converted schedule values in a separate column. Run the same fixture after a decoder upgrade so a future change does not silently convert the same timing data twice.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

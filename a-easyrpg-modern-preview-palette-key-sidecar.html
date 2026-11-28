@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An indexed PNG recovered from an EasyRPG XYZ file can look opaque in a modern animation reviewer even if the colored pixels appear correct. In the tested conversion, the PNG palette and pixel indices survived the round trip and the PNG’s transparency metadata did not. The reviewer needs the original key convention from an independent source.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-easyrpg-modern-preview-palette-key-sidecar.html">
+<link rel="stylesheet" href="publication.css">
+<title>Preserve the intended transparent palette slot through an XYZ conversion | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Preserve the intended transparent palette slot through an XYZ conversion</h1><p>An indexed PNG recovered from an EasyRPG XYZ file can look opaque in a modern animation reviewer even if the colored pixels appear correct. In the tested conversion, the PNG palette and pixel indices survived the round trip and the PNG’s transparency metadata did not. The reviewer needs the original key convention from an independent source.</p>
+<h2>Ship a small key record with review-bound art</h2>
+<p>Keep the source PNG and record its transparency index beside the asset ID and conversion output identifier. Make a diagnostic sheet with two adjacent swatches that have the same RGB color at different palette indices. Only one swatch should be transparent. Convert the sheet through XYZ, restore the recorded PNG transparency rule on a separate review copy, and inspect both swatches over a patterned background.</p>
+<p>That exercise rejects restorations that remove every occurrence of one RGB color. It also catches a stale record attached to a palette whose order changed. Regenerate the review copy from the preserved indexed source when the record is missing. The final preview can then show which cells will be clear without treating the decoded palette as a substitute for the alpha rule. FrameSprite’s <a href="https://www.framesprite.com/guides/easyrpg-xyz-roundtrip-preserve-original-index-transparency?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-easyrpg-modern-preview-palette-key-sidecar" rel="nofollow">technical guide and test fixture</a> documents the round-trip evidence.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

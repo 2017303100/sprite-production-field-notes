@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An editor may lock its timeline during export while leaving a sprite visible for review. In Tkinter, the disabled image variant on a Canvas image item can override the ordinary image slot. A timer can keep advancing the frame and updating the base image, yet the same disabled fallback keeps appearing on screen.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-tk-preview-lock-with-live-visual.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a sprite preview running while its controls are locked | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep a sprite preview running while its controls are locked</h1><p>An editor may lock its timeline during export while leaving a sprite visible for review. In Tkinter, the disabled image variant on a Canvas image item can override the ordinary image slot. A timer can keep advancing the frame and updating the base image, yet the same disabled fallback keeps appearing on screen.</p>
+<p>Treat the animation timeline and the input lock as two independent states. Disable the scrubber and guard editing actions at the command layer. Leave a purely visual preview item displaying the frames. If the animation should freeze, store the frame index that owns the frozen image and apply that choice intentionally. Using a separate disabled variant still makes sense for an actual button whose disabled appearance is meaningful.</p>
+<p>A good acceptance test uses a moving magenta square and a permanent checkerboard in the disabled variant. Begin playback, lock editing, and attempt to scrub. The square should keep moving, the scrub should have no effect, and unlocking should preserve the playback position. If the checkerboard takes over, log the Canvas item state and image slot alongside the frame index. <a href="https://www.framesprite.com/guides/tkinter-sprite-preview-disabled-image-takes-over-current-cel?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-tk-preview-lock-with-live-visual" rel="nofollow">technical guide and test fixture</a> shows the native slot behavior with images of different widths.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

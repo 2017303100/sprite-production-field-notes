@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated grayscale plate can be used as visible art or as input to a shader decision. Those uses assign different meanings to the same stored bytes. With an sRGB color texture, a shader samples converted color values. With an ordinary normalized data texture, a stored middle value can remain near the middle of its scalar range.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-modern-gl-scalar-texture-interpretation.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test an AI-generated control texture in the shader that will read it | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Test an AI-generated control texture in the shader that will read it</h1><p>A generated grayscale plate can be used as visible art or as input to a shader decision. Those uses assign different meanings to the same stored bytes. With an sRGB color texture, a shader samples converted color values. With an ordinary normalized data texture, a stored middle value can remain near the middle of its scalar range.</p>
+<p>Give every exported texture a role field. For instance, use color for a portrait and scalar for a flash mask that activates an outline when its value is at least one-half. Build a three-texel fixture with stored values 64, 128, and 192. Have the actual effect shader paint an obvious marker wherever it enters the outline branch. In the normalized data case, the latter two values should pass the threshold. Include a readback of the stored bytes to check whether a discrepancy came from the upload or the shader&#x27;s interpretation.</p>
+<p>Run the fixture with a color upload as well. The middle input illustrates how a mask can flip its decision while the source file remains identical. <a href="https://www.framesprite.com/guides/moderngl-game-art-store-linear-ui-data-separately-from-srgb-color?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-modern-gl-scalar-texture-interpretation" rel="nofollow">technical guide and test fixture</a> records that difference for a native ModernGL shader and separates it from direct texture readback.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

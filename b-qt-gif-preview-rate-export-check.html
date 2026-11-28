@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A speed slider is useful when reviewing sprites with deliberate holds. Qt&#x27;s QMovie interprets speed as a percentage and applies it to the decoded delays. That gives the reviewer an accelerated version of the crafted rhythm. Exporting should remain tied to the authored timing unless the editor explicitly communicates that it is saving a retimed copy.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-qt-gif-preview-rate-export-check.html">
+<link rel="stylesheet" href="publication.css">
+<title>Preview an uneven GIF at double speed while protecting authored holds | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Preview an uneven GIF at double speed while protecting authored holds</h1><p>A speed slider is useful when reviewing sprites with deliberate holds. Qt&#x27;s QMovie interprets speed as a percentage and applies it to the decoded delays. That gives the reviewer an accelerated version of the crafted rhythm. Exporting should remain tied to the authored timing unless the editor explicitly communicates that it is saving a retimed copy.</p>
+<p>Design the control with two observable states. Use 200% for playback review while showing the authored frame delays in the timeline. Make an export after leaving that preview speed enabled, then decode the result and compare its frame IDs and delays with the original. An illustrative clip with 180, 400 and 640 ms holds clearly exposes accidental replacement by a fixed interval.</p>
+<p>Check both the display setting and the file outcome. The preview should preserve the short-to-long ordering at the higher speed. Allow a timing tolerance for scheduling and decoding when observing wall time. For the file, compare declared delays within the format&#x27;s timing granularity. <a href="https://www.framesprite.com/guides/qt68-sprite-delivery-movie-speed-keeps-unequal-frame-delays?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-qt-gif-preview-rate-export-check" rel="nofollow">technical guide and test fixture</a> provides a Qt fixture with an uneven duration pattern. Keep the chosen rendering speed only in preview preferences so reopening the tool cannot silently change a project&#x27;s export timing.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

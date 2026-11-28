@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite browser can inspect atlas metadata before the image arrives. A thumbnail constructed during that window can retain placeholder imagery. In flame_texturepacker 5.1.2, the tested TexturePackerSprite captured its image at construction. Loading actual page pixels later updated the page without refreshing the early sprite.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-flame-late-atlas-lifecycle-review.html">
+<link rel="stylesheet" href="publication.css">
+<title>Let Flame sprites become ready only after their atlas page is usable | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Let Flame sprites become ready only after their atlas page is usable</h1><p>A sprite browser can inspect atlas metadata before the image arrives. A thumbnail constructed during that window can retain placeholder imagery. In flame_texturepacker 5.1.2, the tested TexturePackerSprite captured its image at construction. Loading actual page pixels later updated the page without refreshing the early sprite.</p>
+<p>Treat metadata readiness and thumbnail readiness as distinct states. The metadata reader can populate frame names and dimensions. When the page loads, construct new sprites from the current page data or invalidate any preview objects derived from its placeholder. Use a page revision for invalidation if a live editor can reload different textures under the same logical page name. Provide a separate visible loading state for thumbnails so a real transparent cel can still be distinguished from pending data.</p>
+<p>Build a controlled loader that delays a page containing an unmistakable red tile. Visit its gallery before the delay ends and again after the page becomes ready. Then simulate a new page revision with a blue tile. Verify successive thumbnail pixels and verify that an older load completion cannot overwrite the newer color. <a href="https://www.framesprite.com/guides/flame-texturepacker-late-page-load-retains-placeholder-image?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-flame-late-atlas-lifecycle-review" rel="nofollow">technical guide and test fixture</a> provides a native placeholder-versus-loaded-image check that isolates the construction timing.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

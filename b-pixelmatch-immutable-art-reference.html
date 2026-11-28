@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A visual comparison can return a correct difference count on its first run and contaminate the second run. Pixelmatch writes visualization bytes into its output buffer. If that output shares the same memory as the approved sprite, generating the report overwrites some of the input. Different typed view objects can still overlap one underlying byte range.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-pixelmatch-immutable-art-reference.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a failing sprite comparison from rewriting its approved reference | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Keep a failing sprite comparison from rewriting its approved reference</h1><p>A visual comparison can return a correct difference count on its first run and contaminate the second run. Pixelmatch writes visualization bytes into its output buffer. If that output shares the same memory as the approved sprite, generating the report overwrites some of the input. Different typed view objects can still overlap one underlying byte range.</p>
+<p>In a CI art review, decode approved images into read-only-by-convention inputs and allocate a separate diff buffer. When a job only needs counts, use the comparison without a visualization output. If a report is rendered on failure, save it under a diagnostic path and publish it separately from the review baseline. Keep approval as a distinct action that writes a new reference through the normal review process.</p>
+<p>Add an intentionally failing animation cel to a test fixture. Compare it twice using the same approved bytes, once requesting a visualization and once requesting a count only. Both counts should agree, and a checksum of the approved pixels should remain stable before and after every run. <a href="https://www.framesprite.com/guides/pixelmatch-game-art-keep-pristine-sprite-baseline-out-of-pixelmatch-output?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-pixelmatch-immutable-art-reference" rel="nofollow">technical guide and test fixture</a> shows how aliasing can produce a plausible first result while replacing the reference. The repeated comparison catches the state change that a single count can miss.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two generated portraits can look interchangeable at the whole-image level while disagreeing about a few pixels that identify the character. If a badge, wound, insignia or inventory lock matters to play, state the requirement at its own scale.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-protected-emblem-patch-test.html">
+<link rel="stylesheet" href="publication.css">
+<title>Protect a Tiny Identity Mark When Comparing Two Generated Portraits | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Protect a Tiny Identity Mark When Comparing Two Generated Portraits</h1><p>Two generated portraits can look interchangeable at the whole-image level while disagreeing about a few pixels that identify the character. If a badge, wound, insignia or inventory lock matters to play, state the requirement at its own scale.</p>
+<h2>Make a witness where the overall composition stays fixed</h2>
+<p>Keep an approved portrait and a candidate whose only alteration is inside the identity mark. Compare both full images, then compare the registered marker area at the intended delivery resolution. Require the marked change to be noticed even if the whole image passes. Repeat after a candidate changes the nearby background without touching the protected pixels; that should not automatically become an identity failure.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/imagehash-game-art-small-pixel-emblem-can-fall-below-phash-resolution?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-protected-emblem-patch-test" rel="nofollow">technical guide and test fixture</a> demonstrates a small emblem edit that low-resolution pHash misses. Store the patch location in the delivery’s logical coordinates and validate it after trimming or resizing. If generated variants have no stable patch placement, use an artist-reviewed landmark first rather than comparing a fixed rectangle that may no longer contain the mark.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A long preview can leave old versions of a generated character stacked behind its current pose. A fresh Tkinter Canvas image item is created every time the preview calls `create_image`. If the same game actor persists across exposures, its selection target should persist too. Switch the picture on the existing item and keep momentary effects as separate objects.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-tkinter-preview-actor-identity-stress-test.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make a Tkinter sprite preview retain one clickable actor | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Make a Tkinter sprite preview retain one clickable actor</h1><p>A long preview can leave old versions of a generated character stacked behind its current pose. A fresh Tkinter Canvas image item is created every time the preview calls <code>create_image</code>. If the same game actor persists across exposures, its selection target should persist too. Switch the picture on the existing item and keep momentary effects as separate objects.</p>
+<h2>Replay a moving actor with an overlapping effect</h2>
+<p>Use a loop with at least two distinct poses and make the preview actor move between two pickable points. Bind one action to its tag. Add a separate highlight effect that fades after a click. At regular intervals, record the number of items carrying the actor tag, the selected item identity and the presence of any effects.</p>
+<p>The actor item should stay singular and keep its identity while the image changes. Its old location should stop responding when the position changes. Remove the effect on its own schedule. Replay long enough to let several clicks and many animation cycles overlap. A persistent obsolete pose or growing effect count then becomes visible in the trace even before it slows a real session. FrameSprite’s <a href="https://www.framesprite.com/guides/tkinter-sprite-preview-canvas-creates-a-growing-stack-of-poses?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-tkinter-preview-actor-identity-stress-test" rel="nofollow">technical guide and test fixture</a> shows the underlying Canvas item difference.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

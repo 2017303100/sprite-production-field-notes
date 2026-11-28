@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A landing animation can switch from a center anchor to a foot anchor. The collision marker and the sprite can then disagree for a frame if gameplay assumes `pos` always denotes the same point.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-anchor-change-planted-boot-fixture.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a planted boot fixed when a Pygame Zero anchor changes | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Keep a planted boot fixed when a Pygame Zero anchor changes</h1><p>A landing animation can switch from a center anchor to a foot anchor. The collision marker and the sprite can then disagree for a frame if gameplay assumes <code>pos</code> always denotes the same point.</p>
+<p>Pick a rule before wiring up the clip. If the old center is where you want the new foot anchor, store the old <code>pos</code>, apply the new anchor, and assign the stored coordinate. If the boot is already correctly planted under the old drawing, measure the boot’s world location first. Use that point as the new <code>pos</code> once the new anchor is defined on the matching boot. Those decisions intentionally produce different drawing positions.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-changing-anchor-moves-position-readout?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-anchor-change-planted-boot-fixture" rel="nofollow">technical guide and test fixture</a> reports that Pygame Zero 1.2.1 initially preserves the actor’s top-left and recalculates <code>pos</code> when its anchor changes. Its small fixture records both coordinates before and after the operation.</p>
+<p>Build a diagnostic with an asymmetric boot pose and a colored mark on the ground. Log the actor coordinate and draw a crosshair at the actual boot immediately before and after the switch. A fixed gameplay pivot should stay on the mark even if the bounding rectangle moves. Repeat with a slightly wider landing cel so equal frame sizes cannot hide an offset mistake.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

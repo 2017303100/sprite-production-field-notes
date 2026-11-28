@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A texture delivery team may want to use one PNG scanline filter for all its sprite sheets. A tiny example with regular horizontal color changes can make one predictor look better than it will on detailed art. Measure size and pixel equality across assets that represent the real release rather than picking a fixed setting from one convenient result.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-scanline-filter-balanced-art-sample.html">
+<link rel="stylesheet" href="publication.css">
+<title>Benchmark Sprite PNG Compression Without Changing the Texture Under Test | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Benchmark Sprite PNG Compression Without Changing the Texture Under Test</h1><p>A texture delivery team may want to use one PNG scanline filter for all its sprite sheets. A tiny example with regular horizontal color changes can make one predictor look better than it will on detailed art. Measure size and pixel equality across assets that represent the real release rather than picking a fixed setting from one convenient result.</p>
+<h2>Choose assets before checking which treatment wins</h2>
+<p>Use a flat color badge, a sheet with horizontal gradients, and a sprite with more irregular detail and transparency. Preserve dimensions, color storage mode and source pixels while comparing filter choices. Record bytes for each output and decode both candidates to check exact texel equality. If reducing file size is the goal, compare the total for the expected release mix. If delivery prefers predictable behavior, record the selected fixed policy and its limits.</p>
+<p>The <a href="https://www.framesprite.com/guides/optipng-game-art-benchmark-row-prediction-for-a-game-texture-without-changing-texels?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-scanline-filter-balanced-art-sample" rel="nofollow">technical guide and test fixture</a> reports two OptiPNG filter choices producing different sizes and identical pixels on a synthetic regular texture. It records the decompressed row filter values as well as the file size. Treat its size outcome as a control specific to that source. Your own benchmark should keep the visible art constant and change only the intended encoder choice.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

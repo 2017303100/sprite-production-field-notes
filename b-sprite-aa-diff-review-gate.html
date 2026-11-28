@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Automated visual review often treats antialiasing differences as harmless. That may be a useful rule for a resized painted portrait and a bad rule for a one-pixel tile marker. Decide what must survive before trusting a zero count in a diff report.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-sprite-aa-diff-review-gate.html">
+<link rel="stylesheet" href="publication.css">
+<title>Decide Whether Ignored Edge Pixels Are Acceptable for a Sprite Class | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Decide Whether Ignored Edge Pixels Are Acceptable for a Sprite Class</h1><p>Automated visual review often treats antialiasing differences as harmless. That may be a useful rule for a resized painted portrait and a bad rule for a one-pixel tile marker. Decide what must survive before trusting a zero count in a diff report.</p>
+<h2>Produce a diagnostic and strict view from the same images</h2>
+<p>Run a permissive and strict comparison of one edge-only change, and keep their counts and output images. Give the approval fixture another case where a comparable edge change is expected after rasterizing a vector icon. For a pixel sprite with exact outlines, require the strict view to report the altered pixel. For soft artwork, confirm the decision under the specific renderers you support.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/pixelmatch-game-art-audit-ignored-antialiasing-before-approving-pixel-art?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-sprite-aa-diff-review-gate" rel="nofollow">technical guide and test fixture</a> shows an ignored yellow edge, a strict red difference, and a transparent masked report for one native example. Include the settings and asset class with any approval receipt. That avoids treating a green pipeline that skipped edge checks as proof that the underlying pixels were identical.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

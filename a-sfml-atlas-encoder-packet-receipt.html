@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite review inbox can acknowledge an upload even though the atlas was never encoded. Make the producer check the byte packet before it attaches a filename or sends progress. SFML 3.0.0’s in-memory encoding call takes a format token such as `png`. A token such as `.png` can make encoding fail.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-sfml-atlas-encoder-packet-receipt.html">
+<link rel="stylesheet" href="publication.css">
+<title>Reject empty preview packets at the atlas encoder | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Reject empty preview packets at the atlas encoder</h1><p>A sprite review inbox can acknowledge an upload even though the atlas was never encoded. Make the producer check the byte packet before it attaches a filename or sends progress. SFML 3.0.0’s in-memory encoding call takes a format token such as <code>png</code>. A token such as <code>.png</code> can make encoding fail.</p>
+<h2>Give the receiver a small pixel witness</h2>
+<p>Build a two-by-three image with an opaque magenta corner and a transparent pixel somewhere else. Send it through the same encode-and-read path used by the preview queue, first with the right token and then with the filename extension mistakenly used as a format. The valid result should decode to the original dimensions and alpha samples. The failing case should stop before any upload call.</p>
+<p>Carry an integer byte count and the original frame identifier in the local receipt. A decoding failure after a successful encode then has enough information to link the receiver’s complaint to the actual producer attempt. Keep the two failure messages distinct so an artist who sees a missing image knows whether to inspect export configuration or delivery. FrameSprite’s <a href="https://www.framesprite.com/guides/sfml3-sprite-handoff-choose-format-token-for-memory-saved-atlas?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-sfml-atlas-encoder-packet-receipt" rel="nofollow">technical guide and test fixture</a> records which format choices worked in the native test.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

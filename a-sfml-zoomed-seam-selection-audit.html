@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite sheet editor can highlight one cell on hover and export its neighbor on click. The symptom appears when the cursor lands on a boundary and the two paths round screen coordinates differently. SFML 3.0.0 uses rectangles that include their left and top and exclude their right and bottom, so an exact shared atlas coordinate should have one owner.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-sfml-zoomed-seam-selection-audit.html">
+<link rel="stylesheet" href="publication.css">
+<title>Pick a single atlas cell when the pointer lands on a seam | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Pick a single atlas cell when the pointer lands on a seam</h1><p>A sprite sheet editor can highlight one cell on hover and export its neighbor on click. The symptom appears when the cursor lands on a boundary and the two paths round screen coordinates differently. SFML 3.0.0 uses rectangles that include their left and top and exclude their right and bottom, so an exact shared atlas coordinate should have one owner.</p>
+<h2>Make hover and export report the same frame ID</h2>
+<p>Lay out four diagnostic cells with distinct corner marks and build a list of atlas coordinates immediately before, on and after each seam. Convert those points through the preview’s camera into screen positions at two zoom levels and with a shift in both axes. Feed the screen positions to hover and click. Log the resolved atlas point and chosen frame ID for each event.</p>
+<p>Check a third case where one row is separated by a gutter. Pointer positions in the gutter should select nothing under a cell-only selection policy. Reuse the same viewport conversion for hover, click and keyboard-assisted inspection when those actions define selection in the same coordinate space. FrameSprite’s <a href="https://www.framesprite.com/guides/sfml3-sprite-handoff-pick-exactly-one-cel-at-a-shared-atlas-border?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-sfml-zoomed-seam-selection-audit" rel="nofollow">technical guide and test fixture</a> includes the native boundary control.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

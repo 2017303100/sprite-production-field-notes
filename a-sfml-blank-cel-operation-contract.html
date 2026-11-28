@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A silent beat in an animation can be worth a timeline slot even when it has no visible pixels. A trim stage may reduce that pose to zero area. Sending the result straight to SFML 3.0.0 image copy can unexpectedly select the whole source image. The caller needs a way to distinguish a deliberate blank frame from a requested full-image copy.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-sfml-blank-cel-operation-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make the blank frame explicit in an atlas packing job | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Make the blank frame explicit in an atlas packing job</h1><p>A silent beat in an animation can be worth a timeline slot even when it has no visible pixels. A trim stage may reduce that pose to zero area. Sending the result straight to SFML 3.0.0 image copy can unexpectedly select the whole source image. The caller needs a way to distinguish a deliberate blank frame from a requested full-image copy.</p>
+<h2>Let the job describe the intended operation</h2>
+<p>Use three packing job shapes. A blank entry carries timing and placement metadata. A full-image entry explicitly selects the whole source. A cropped entry must have positive dimensions. Keep the distinction after serialization so an intermediary cannot turn a missing rectangle into four zeros.</p>
+<p>To review the contract, pack a red windup, a blank beat and a cyan release into the middle of an existing diagnostic atlas. Give neighboring cells visible corner marks. Assert that the timeline still has three exposures and examine the blank destination and both neighboring marks. Run the same test with a deliberately malformed crop and check that the packing job reports an error with the source frame ID. FrameSprite’s <a href="https://www.framesprite.com/guides/sfml3-sprite-handoff-why-zero-width-atlas-crop-copies-a-full-frame-strip?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-sfml-blank-cel-operation-contract" rel="nofollow">technical guide and test fixture</a> documents the zero-area fallback the importer is avoiding.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

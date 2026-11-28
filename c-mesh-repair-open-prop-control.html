@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated cube proxy has a tiny puncture. The plant card staged beside it also has open edges and needs to stay flat for the sprite bake. Repairing both assets based on the same watertightness flag would give the pipeline two different jobs under one rule.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-mesh-repair-open-prop-control.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test mesh hole repair against a prop that should stay open | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Test mesh hole repair against a prop that should stay open</h1><p>A generated cube proxy has a tiny puncture. The plant card staged beside it also has open edges and needs to stay flat for the sprite bake. Repairing both assets based on the same watertightness flag would give the pipeline two different jobs under one rule.</p>
+<p>Add a three-asset fixture to the prop validator. Include a finished closed proxy, a matching copy with one triangle removed, and an intentional open card. Mark the first two as closed volumes and the third as a render surface. Expect the intact proxy to pass unchanged. Repair the punctured copy, then compare closure and the location of the added face. Skip repair for the card and compare its boundary vertex count against the original. Render the card once from the intended view if it carries an important silhouette.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-test-whether-simple-mesh-hole-repair-closed-a-prop?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-mesh-repair-open-prop-control" rel="nofollow">technical guide and test fixture</a> records a Trimesh cube falling from twelve faces to eleven when a triangle is removed. The repair restores both the twelfth face and watertightness in that case.</p>
+<p>Report the validation result by prop role. A failed multi-face repair needs a manual check. An open drawing surface with the expected boundary remains valid input for its intended bake.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

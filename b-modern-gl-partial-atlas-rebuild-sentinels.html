@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A thumbnail that appears to update successfully can leave remnants of its predecessor or erase an unrelated cell. For ModernGL, an explicit region passed to the framebuffer clear call gives you a direct way to clear one rectangle. A draw viewport is useful for the redraw, but it should not be your evidence that the clear covered the same area.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-modern-gl-partial-atlas-rebuild-sentinels.html">
+<link rel="stylesheet" href="publication.css">
+<title>Check a partial sprite atlas update with four surrounding sentinels | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Check a partial sprite atlas update with four surrounding sentinels</h1><p>A thumbnail that appears to update successfully can leave remnants of its predecessor or erase an unrelated cell. For ModernGL, an explicit region passed to the framebuffer clear call gives you a direct way to clear one rectangle. A draw viewport is useful for the redraw, but it should not be your evidence that the clear covered the same area.</p>
+<p>Build a five-tile fixture with one changed tile and four differently colored neighbors. Start with a shape reaching the changed tile&#x27;s edges, then update it to a smaller shape. Clear and redraw the allocated rectangle while keeping those operations observable as separate steps. Compare pixels after the clear and after the redraw. The cleared tile should be transparent if that is the atlas contract, and the final render should contain no pixels from the first shape.</p>
+<p>Use a tile away from the origin, where swapping atlas coordinates for local coordinates would clear the wrong region. Keep the neighbor hashes from the start and compare them at both steps. <a href="https://www.framesprite.com/guides/moderngl-game-art-clear-one-atlas-region-with-explicit-viewport?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-modern-gl-partial-atlas-rebuild-sentinels" rel="nofollow">technical guide and test fixture</a> reproduces the clear behavior with an explicit rectangle and a separate scissor state. The two snapshots distinguish a clear problem from a drawing problem.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

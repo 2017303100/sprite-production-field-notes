@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI-generated motif can become a floor tile, a small creature or a collectible using the same on and off pixels. Those roles can select different default palette slots in the game. Preview the assigned role under the destination room palette before approving the conversion. Otherwise a role switch can appear to change the ai-generated paint even when the motif did not change.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-room-role-specific-drawing-ink-witness.html">
+<link rel="stylesheet" href="publication.css">
+<title>Adapt a Generated Bitsy Drawing to Its Role Before Choosing Its Ink | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Adapt a Generated Bitsy Drawing to Its Role Before Choosing Its Ink</h1><p>An AI-generated motif can become a floor tile, a small creature or a collectible using the same on and off pixels. Those roles can select different default palette slots in the game. Preview the assigned role under the destination room palette before approving the conversion. Otherwise a role switch can appear to change the ai-generated paint even when the motif did not change.</p>
+<h2>Review one drawing in a small mixed-role room</h2>
+<p>Prepare a binary motif with one unmistakable corner mark. Use it once in each supported role and choose a room palette that gives the relevant slots clearly different colors. Verify the actual sampled display colors and record the expected foreground slot alongside each role. Then change the palette without modifying the motif, so the test catches applications that hardcode the original rendered RGB. If two roles must appear identical, qualify the deliberate override separately.</p>
+<p>The <a href="https://www.framesprite.com/guides/bitsy-tile-sprite-item-default-ink-slots-differ?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-room-role-specific-drawing-ink-witness" rel="nofollow">technical guide and test fixture</a> reports Bitsy 8.15 assigning different default foreground indices for a tile and for a sprite or item with identical drawing pixels. Keep role, ink slot, palette and pixel mask as distinct fields in a generated-art handoff, especially when a reviewer sees the same image reused in several rooms.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

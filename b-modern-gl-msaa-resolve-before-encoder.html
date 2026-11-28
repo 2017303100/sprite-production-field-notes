@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A multisampled sprite preview combines multiple coverage samples at a pixel. A PNG encoder takes one value per output pixel. In ModernGL, you can copy the preview into a compatible single-sample framebuffer and hand the resolved values to the encoder.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-modern-gl-msaa-resolve-before-encoder.html">
+<link rel="stylesheet" href="publication.css">
+<title>Split sprite preview export into a resolve check and a PNG check | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Split sprite preview export into a resolve check and a PNG check</h1><p>A multisampled sprite preview combines multiple coverage samples at a pixel. A PNG encoder takes one value per output pixel. In ModernGL, you can copy the preview into a compatible single-sample framebuffer and hand the resolved values to the encoder.</p>
+<p>Make each step inspectable during an export bug. Record the input size and sample count, then save a few pixel values from the resolved buffer before encoding. Use a full-coverage block, a transparent corner and a diagonal edge in the same test. The block and corner should match known colors and coverage. The diagonal can use an approved fixture captured with the rendering setup you&#x27;re actually shipping, since the exact intermediate coverage can depend on where sampling occurs.</p>
+<p>Decode the PNG and compare it with the resolved pixel buffer in the same row order. If it matches but both disagree with the preview, investigate the resolve, blending and preview display. If it differs, check channel count, encoding and orientation. <a href="https://www.framesprite.com/guides/moderngl-game-art-resolve-multisampled-editor-preview-before-export?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-modern-gl-msaa-resolve-before-encoder" rel="nofollow">technical guide and test fixture</a> supplies a two-color resolve with exact sample output. Add the diagonal case to exercise partial coverage, and document the comparison tolerance alongside the test.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

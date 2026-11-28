@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A cape follows the character smoothly through a turn, but the first image after a hard cut can lean toward the old shot. A review performed one second later may miss the pose defect entirely. Add a first-frame check to the same acceptance pass that looks at normal follow-through.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-godot-accessory-cut-first-pose.html">
+<link rel="stylesheet" href="publication.css">
+<title>Review the first accessory pose after a Godot cut | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Review the first accessory pose after a Godot cut</h1><p>A cape follows the character smoothly through a turn, but the first image after a hard cut can lean toward the old shot. A review performed one second later may miss the pose defect entirely. Add a first-frame check to the same acceptance pass that looks at normal follow-through.</p>
+<p>Create two preview transitions with clearly different target directions. In the first, let the character turn during an uninterrupted shot. In the second, jump to the same new pose as a cut. Record the bone angle immediately after each transition and at a later settled sample. The normal turn should keep the desired motion history. The cut should begin in the authored direction after the rig is posed and simulation history is cleared, if the edit calls for an immediate match.</p>
+<p>The <a href="https://www.framesprite.com/guides/godot472-accessory-clear-jiggle-history-after-a-hard-cut?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-godot-accessory-cut-first-pose" rel="nofollow">technical guide and test fixture</a> records an illustrative Godot 4.7.2 Jiggle fixture. After changing target direction, the first step yields 78.72° with carried history and 0° after the reset. Both runs use the same new target.</p>
+<p>Store a cut marker with the animation segment or preview command. Pass it to the runtime that owns accessory simulation. This lets the capture harness test an intentional cut without removing secondary motion during ordinary playback.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

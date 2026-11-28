@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An enlarged emblem looks right in a browser mockup, but the geometry used for the sprite bake still has its old width. A second artist may then scale the entire mesh, making the shallow relief thicker than intended. The delivery contract needs a width check and an independent depth check.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-svg-extrusion-outline-depth-check.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test SVG outline units and extrusion depth on separate axes | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Test SVG outline units and extrusion depth on separate axes</h1><p>An enlarged emblem looks right in a browser mockup, but the geometry used for the sprite bake still has its old width. A second artist may then scale the entire mesh, making the shallow relief thicker than intended. The delivery contract needs a width check and an independent depth check.</p>
+<p>Use a ring with a visible central cutout as the fixture. Agree on a sample outline width of 40 game units and a relief depth of 2 units. Import the SVG path and confirm the planar width first. Extrude to the chosen depth, then measure the mesh extent along the extrusion axis. Render both the face and a side view so a filled cutout or exaggerated depth has visible evidence. Save separate expected dimensions for both views.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-scale-vector-geometry-before-trimesh-extrusion?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-svg-extrusion-outline-depth-check" rel="nofollow">technical guide and test fixture</a> documents a Trimesh case where changing SVG page dimensions leaves imported path bounds unchanged. Scaling the path changes both the bounds and its area. The SVG viewport preview and the imported geometry therefore answer different review questions.</p>
+<p>Use one known width marker when checking future variations. If production needs a uniform set of relief depths, validate the depth after each outline conversion and before any scene-level scaling is applied.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

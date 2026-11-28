@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A game uses sprite types for a character’s coat colors. Two actors can wear the same coat, so changing one color and then moving the first object of the new type risks moving the wrong character. A handle cached before the costume change can also become stale.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-sprig-stable-controller-after-costume.html">
+<link rel="stylesheet" href="publication.css">
+<title>Move the same Sprig actor after its costume changes | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Move the same Sprig actor after its costume changes</h1><p>A game uses sprite types for a character’s coat colors. Two actors can wear the same coat, so changing one color and then moving the first object of the new type risks moving the wrong character. A handle cached before the costume change can also become stale.</p>
+<p>Set up two actors with the same displayed type in different cells. Give each a stable controller ID distinct from the type. Change one actor’s costume, read the live object at the intended location using the controller record, then move it. Assert that the other actor stays put and the controller still points to the moved object in the grid. If a cell can contain several sprites, verify how the controller disambiguates that lookup in the real level design.</p>
+<p>The <a href="https://www.framesprite.com/guides/sprig-standalone-type-change-replaces-stored-sprite-reference?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-sprig-stable-controller-after-costume" rel="nofollow">technical guide and test fixture</a> describes standalone Sprig 1.1.3 replacing the stored object when its type changes. Its fixture shows a move on the old reference changing the detached object while the room remains unchanged.</p>
+<p>Run an additional switch back to the original costume. The accepted trace should show stable controller identity across replacements, a refreshed live sprite after each switch, and consistent positions in both the record and the room.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

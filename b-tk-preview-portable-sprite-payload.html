@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A desktop sprite sheet maker can have a gallery and an inspector that both want the same decoded frame. In Tkinter, a Canvas can use a PhotoImage created under the same Tcl interpreter. A Toplevel under the existing root shares that interpreter. A second Tk root introduces an independent image table, so the first root&#x27;s named photo cannot be resolved there.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-tk-preview-portable-sprite-payload.html">
+<link rel="stylesheet" href="publication.css">
+<title>Move sprite bytes between preview windows, and recreate each window&#x27;s image | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Move sprite bytes between preview windows, and recreate each window&#x27;s image</h1><p>A desktop sprite sheet maker can have a gallery and an inspector that both want the same decoded frame. In Tkinter, a Canvas can use a PhotoImage created under the same Tcl interpreter. A Toplevel under the existing root shares that interpreter. A second Tk root introduces an independent image table, so the first root&#x27;s named photo cannot be resolved there.</p>
+<p>Choose how it works at the boundary between the preview UI and the asset model. In a single-root app, keep an image cache owned by that root and let the inspector borrow images from it. If the tools are independent, use a portable payload such as PNG bytes with a source revision. Each receiving view can decode the payload into its own image table. Include the rendering scale in the receiving view&#x27;s cache key if the gallery and inspector display different resolutions.</p>
+<p>Test with a deliberately asymmetric L-shaped tile. Open the gallery, create the receiving preview, close it, change one pixel, and reopen it. The remaining view should stay responsive and the reopened inspector should show the new pixel. The native ownership example and two-window fixture are in <a href="https://www.framesprite.com/guides/tkinter-sprite-preview-carry-photo-between-preview-windows?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-tk-preview-portable-sprite-payload" rel="nofollow">technical guide and test fixture</a>.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

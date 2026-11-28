@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite review overlay that points to an eye or foot may need to follow the character&#x27;s movement while remaining readable as the character fades. A visible effect attached to that same character may instead need to fade with it. Decide which overlays inherit opacity independently of which ones inherit geometry.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-review-marker-opacity-inheritance-policy.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a Sprite Review Marker Readable While the Character Fades | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Keep a Sprite Review Marker Readable While the Character Fades</h1><p>A sprite review overlay that points to an eye or foot may need to follow the character&#x27;s movement while remaining readable as the character fades. A visible effect attached to that same character may instead need to fade with it. Decide which overlays inherit opacity independently of which ones inherit geometry.</p>
+<h2>Put an editorial label and a paint effect under the same parent</h2>
+<p>Set up a strongly colored label and a translucent paint effect, each attached to the sprite. Render both at full parent opacity and near the end of the fade. At the same time, move the parent a known distance. The review label should retain its chosen coverage and follow the expected position, while the paint effect should lose coverage with the sprite. Verify samples over a contrasting background. Exercise production export separately and ensure that a readable editorial marker does not accidentally get baked into the final asset.</p>
+<p>The <a href="https://www.framesprite.com/guides/qt68-graphicsview-sprite-sprite-fade-also-dims-child-marker?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-review-marker-opacity-inheritance-policy" rel="nofollow">technical guide and test fixture</a> measures ordinary opacity inheritance and the opt-out flag in Qt Graphics View. Switching to an independent overlay layer may also keep the text legible, but then the test should verify the positioning link with the same care.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

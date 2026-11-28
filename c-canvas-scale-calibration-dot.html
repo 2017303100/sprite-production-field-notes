@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An artist adds a follow-through pose that needs six more pixels of space on the right. The existing character registration and gameplay contact point should stay where they are. A batch script can reserve room for that pose by expanding the logical canvas and preserving every existing cel’s origin.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-canvas-scale-calibration-dot.html">
+<link rel="stylesheet" href="publication.css">
+<title>Plan a wider motion envelope without shifting the cel origins | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Plan a wider motion envelope without shifting the cel origins</h1><p>An artist adds a follow-through pose that needs six more pixels of space on the right. The existing character registration and gameplay contact point should stay where they are. A batch script can reserve room for that pose by expanding the logical canvas and preserving every existing cel’s origin.</p>
+<p>For an illustrative fixture, duplicate a 12 × 8 source and grow it to 18 × 8. Record the layer and frame positions, then place a new effect cel in the added area. Use an opaque contact pixel in an existing pose and a distinct pixel on the new cel. Confirm the original contact point and existing cel positions are unchanged, and that the new pixel survives delivery. Measure the accepted extent from the final packed cells after reconstructing their logical positions from the manifest.</p>
+<p>The <a href="https://www.framesprite.com/guides/libresprite13-handoff-sprite-resize-sets-canvas-not-art-scale?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-canvas-scale-calibration-dot" rel="nofollow">technical guide and test fixture</a> records an existing cel retaining its placement and dimensions after a LibreSprite 1.3 scripted canvas expansion. Its separate scaling example changes the geometry along with the canvas.</p>
+<p>For a shot that also needs more space on the left, plan a translation and update the anchor explicitly. Store that change in the export recipe so a wider pose does not silently change the project’s registration convention.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

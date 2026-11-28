@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A pickup sparkle or an effect emitter can be attached to a sprite socket by reading its world position. If the reviewing application listens only for changes to that socket&#x27;s local coordinates, the effect can fall behind when the character moves but the socket remains where it was authored.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-attachment-world-notification-parent-move.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test Parent-Only Motion for a Sprite Socket Tracked in World Space | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Test Parent-Only Motion for a Sprite Socket Tracked in World Space</h1><p>A pickup sparkle or an effect emitter can be attached to a sprite socket by reading its world position. If the reviewing application listens only for changes to that socket&#x27;s local coordinates, the effect can fall behind when the character moves but the socket remains where it was authored.</p>
+<h2>Measure movement without touching the socket</h2>
+<p>Put a socket at local (2, 3). Move its parent horizontally by five units without changing the child. The local coordinates should remain (2, 3), while the expected displayed point becomes (7, 3) for an otherwise untransformed scene. Capture the corresponding notification and inspect where the separate world-space effect redraws. Then move the child directly as a second control. Add parent scale or rotation in another run when production supports those transforms, using the transformed coordinates rather than the translation-only example.</p>
+<p>The <a href="https://www.framesprite.com/guides/qt68-graphicsview-sprite-socket-needs-scene-position-change-not-local-change?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-attachment-world-notification-parent-move" rel="nofollow">technical guide and test fixture</a> documents the local and scene notification distinction in Qt 6.8.3 Graphics View. An effect positioned inside the same parent transform may not need separate tracking. Give external followers their own acceptance test, because a successfully moving attached preview can otherwise conceal the missing notification.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

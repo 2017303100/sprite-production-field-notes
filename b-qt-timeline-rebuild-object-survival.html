@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Switching characters in a sprite inspector can rebuild a timeline while keeping a generic guide track running. In PySide6, a Python variable referencing a child in a Qt animation group can still exist after the native object is deleted. Clearing a group deletes children it continues to own. Taking a child out first allows a compatible controller to retain it.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-qt-timeline-rebuild-object-survival.html">
+<link rel="stylesheet" href="publication.css">
+<title>Check which animation objects survive a sprite timeline rebuild | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Check which animation objects survive a sprite timeline rebuild</h1><p>Switching characters in a sprite inspector can rebuild a timeline while keeping a generic guide track running. In PySide6, a Python variable referencing a child in a Qt animation group can still exist after the native object is deleted. Clearing a group deletes children it continues to own. Taking a child out first allows a compatible controller to retain it.</p>
+<p>Write a short ownership table for the rebuild. Mark each track as disposable, recreated from settings, or detached for reuse. Before clearing the old timeline, take only the objects that need to survive and confirm which new controller holds them. Disposable tracks should be forgotten by any preview registry. Rebuild reusable definitions into fresh objects when their state is cheap to restore.</p>
+<p>Test two successive character swaps with a deliberately retained guide animation. Verify it is valid and attached after both swaps. Check validity for the intentionally discarded native child through the framework&#x27;s validity helper before trying to use its wrapper. The test should also check that an event from the old clip cannot target the new character. <a href="https://www.framesprite.com/guides/qt68-motion-timeline-clear-group-invalidates-shared-animation-child?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-qt-timeline-rebuild-object-survival" rel="nofollow">technical guide and test fixture</a> separates native object survival from the presence of a Python reference with a minimal reproducible example.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

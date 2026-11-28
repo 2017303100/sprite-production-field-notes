@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A multipart prop can produce an inconsistent sprite bake when one closed piece has inverted winding. Give each expected solid component an orientation check before setting up the camera and lights. A whole-object total can hide individual failures.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-prop-piece-orientation-baseline.html">
+<link rel="stylesheet" href="publication.css">
+<title>Catch an inside-out prop piece before turning it into a sprite | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Catch an inside-out prop piece before turning it into a sprite</h1><p>A multipart prop can produce an inconsistent sprite bake when one closed piece has inverted winding. Give each expected solid component an orientation check before setting up the camera and lights. A whole-object total can hide individual failures.</p>
+<p>For a preflight fixture, use one large cube and one visibly smaller cube as a cap. Invert the cap. The larger shell can keep the overall signed volume positive, which makes this a helpful regression case for a check that only looks at the aggregate sign. Split by connected components and require a positive volume for each closed solid in the fixture.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-normalize-signed-volume-for-each-separate-shell?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-prop-piece-orientation-baseline" rel="nofollow">technical guide and test fixture</a> demonstrates the same underlying issue with two equally sized cubes. It records signed volumes of -1 and +1 before multibody normal repair, and +1 for each component afterward. That fixture uses closed boxes with a known outward orientation contract.</p>
+<p>Keep an inventory for the prop bake with separate rows for closed solids and open art cards. Apply the orientation check to the closed pieces and inspect the cards with the preview material used for the build. After a repair, reload the exported asset and rerun its component inventory. That catches a repaired editor view that never made it into the sprite source file.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

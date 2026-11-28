@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A one-frame flash announces that a gate has opened. If the effect is created during a slow game update, its timer can advance through several exposures before the player sees its first draw. A flash that looks reliable during normal play can vanish when the scene loads.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-slow-update-first-flash-cel.html">
+<link rel="stylesheet" href="publication.css">
+<title>Make the first flash cel survive a slow update | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Make the first flash cel survive a slow update</h1><p>A one-frame flash announces that a gate has opened. If the effect is created during a slow game update, its timer can advance through several exposures before the player sees its first draw. A flash that looks reliable during normal play can vanish when the scene loads.</p>
+<p>Set up an acceptance case with three visibly numbered cels. Trigger the effect from another update callback and deliver a synthetic 500 ms delta on that step. Check which cel the first draw actually selects. Repeat with the same total elapsed time spread across smaller steps. The first image should agree between those runs when it carries a gameplay cue.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-new-per-tick-sprite-handler-runs-in-same-pass?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-slow-update-first-flash-cel" rel="nofollow">technical guide and test fixture</a> captures Pygame Zero 1.2.1 passing a single tick’s delta to both the old callback and a fresh callback registered inside it. It is a concrete reason to establish when newly created effects enter the update list.</p>
+<p>For essential cues, give the effect a first-draw flag and start its local exposure timer at the committed draw or after the designated update boundary. If the effect is decorative and allowed to catch up, record that separately. Keep the playback rule alongside the sheet so runtime changes can be checked with the same numbered cels.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Replacing a generated costume sheet should leave the script that spawns the character intact. A Solarus sprite is created from a logical animation set ID. Its bitmap is a separate resource referenced from the definition. Treating an artist’s PNG filename as a sprite ID can break the scene the first time an export is renamed.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-solarus-sprite-reskin-art-indirection.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep Solarus reskins keyed to a logical sprite name | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Keep Solarus reskins keyed to a logical sprite name</h1><p>Replacing a generated costume sheet should leave the script that spawns the character intact. A Solarus sprite is created from a logical animation set ID. Its bitmap is a separate resource referenced from the definition. Treating an artist’s PNG filename as a sprite ID can break the scene the first time an export is renamed.</p>
+<h2>Rehearse a costume update without touching the spawn</h2>
+<p>Create a disposable animation set with a short idle cycle and one asymmetric debug frame. Keep the scene’s spawn ID stable. Replace its source PNG with a distinctly marked alternate filename and update the definition to point at it. Package the quest and verify that the same spawn request displays the alternate marker and advances the cycle.</p>
+<p>Add a negative case with a stale texture reference so the asset audit catches a missing companion image. Keep static art that needs no animation metadata on a separate loading path for surfaces. This makes the two contracts clear in the art manifest. A costume handoff carries a logical name, a definition and the required PNGs. FrameSprite’s <a href="https://www.framesprite.com/guides/solarus-game-art-bitmap-filename-vs-anim-set?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-solarus-sprite-reskin-art-indirection" rel="nofollow">technical guide and test fixture</a> compares those names in the native loader.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

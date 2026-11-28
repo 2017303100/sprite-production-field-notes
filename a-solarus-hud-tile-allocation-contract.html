@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A temporary tile surface can silently turn into a whole screen of transparent pixels. This happens in Solarus when a new surface is created without width and height, since the default is the logical quest size. A loaded image instead keeps its native dimensions. A reusable HUD cache should declare which of those sizes each item needs.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-solarus-hud-tile-allocation-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Size a Solarus HUD surface from its compositing role | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Size a Solarus HUD surface from its compositing role</h1><p>A temporary tile surface can silently turn into a whole screen of transparent pixels. This happens in Solarus when a new surface is created without width and height, since the default is the logical quest size. A loaded image instead keeps its native dimensions. A reusable HUD cache should declare which of those sizes each item needs.</p>
+<h2>Inspect the tile before placing it</h2>
+<p>Make an asymmetric eight-by-five diagnostic icon with a bright pixel in its bottom-right corner. Compose it into a small status tray through the same intermediate allocator used by production UI. Record the tile’s actual size, then place the tray at a fixed screen coordinate and check the corner pixel against the expected position. Repeat while changing the logical quest size in the test quest.</p>
+<p>The tile dimensions and local anchor should stay the same across those cases. A separate full-screen overlay can deliberately follow the quest size. Give the allocator a named path for each role and validate tile dimensions before caching the result. This also catches callers that allocate one size and later assume the dimensions come from the source PNG. FrameSprite’s <a href="https://www.framesprite.com/guides/solarus-game-art-surface-size?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-solarus-hud-tile-allocation-contract" rel="nofollow">technical guide and test fixture</a> walks through the three native surface sizes.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

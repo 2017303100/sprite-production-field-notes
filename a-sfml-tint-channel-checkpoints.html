@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated palette can look right in an editor while the in-game sprites pick up an unexpected orange cast. First compare the tint’s four decoded channel values on both sides of the import. If a source uses AARRGGBB and feeds its packed number directly to SFML 3.0.0’s RGBA constructor, the opacity byte becomes red.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-sfml-tint-channel-checkpoints.html">
+<link rel="stylesheet" href="publication.css">
+<title>Audit the tint bytes before debugging the sprite shader | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Audit the tint bytes before debugging the sprite shader</h1><p>A generated palette can look right in an editor while the in-game sprites pick up an unexpected orange cast. First compare the tint’s four decoded channel values on both sides of the import. If a source uses AARRGGBB and feeds its packed number directly to SFML 3.0.0’s RGBA constructor, the opacity byte becomes red.</p>
+<h2>Add a paired reference tint</h2>
+<p>Create a palette entry with four different byte values and a plain white diagnostic sprite. In the same scene, display the diagnostic sprite twice. Set the reference tint with explicit red, green, blue and alpha channels. Set the second tint through the normal palette file and runtime import. Record both converted tuples before drawing, then compare the two squares against the same neutral background.</p>
+<p>If the tuples differ, trace the schema version or color order in the importer. Matching tuples narrow the search to later stages such as texture modulation or the compositor. Preserve one paired entry in a test file whenever a new art tool is added to the pipeline. Give the imported field an explicit channel-order name so a shared export cannot silently acquire ambiguous semantics. FrameSprite’s <a href="https://www.framesprite.com/guides/sfml3-sprite-handoff-why-hex-tint-puts-alpha-into-the-red-channel?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-sfml-tint-channel-checkpoints" rel="nofollow">technical guide and test fixture</a> shows a worked byte-order example.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

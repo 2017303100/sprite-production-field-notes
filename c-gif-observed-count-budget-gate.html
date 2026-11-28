@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A content preview service needs to cap how many poses it reads before sending the completed strip to the sprite sheet maker. Some image streams can report a count in advance. A useful import gate should also handle a file whose frame count is undisclosed.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-gif-observed-count-budget-gate.html">
+<link rel="stylesheet" href="publication.css">
+<title>Gate a streaming GIF by what actually decodes | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Gate a streaming GIF by what actually decodes</h1><p>A content preview service needs to cap how many poses it reads before sending the completed strip to the sprite sheet maker. Some image streams can report a count in advance. A useful import gate should also handle a file whose frame count is undisclosed.</p>
+<p>Set an illustrative limit of four frames and prepare three tiny assets. Use a valid three-frame GIF with distinguishable cels, a five-frame control, and a valid four-frame file. Count each successfully decoded pose and enforce the limit before retaining a fifth image. The accepted files should produce three and four outputs respectively. The rejected file should leave the previous preview intact and report a budget result rather than saving a partial strip.</p>
+<p>The <a href="https://www.framesprite.com/guides/sdl-image-stream-unknown-gif-frame-count-versus-apng-and-webp?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-gif-observed-count-budget-gate" rel="nofollow">technical guide and test fixture</a> documents SDL_image 3.4.8 yielding all three GIF frames despite returning the metadata fallback for frame count. APNG and WebP reported three in the same test. The observed count gives the importer a consistent record across those cases.</p>
+<p>Use an available declared count for early feedback. Keep the decoded-frame cap in place as an independent check and record a separate failure reason when decoding stops due to damaged input. A contact sheet remains useful only when the pipeline can say which poses it successfully received.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

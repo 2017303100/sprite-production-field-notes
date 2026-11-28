@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An effect sheet can contain every spark and still drop an important layer at runtime. Each picture on the sheet is reusable. The number of pictures the effect can display at the same instant depends on the receiver. The RPG Maker MV CoreScript examined here allocates sixteen cell sprites for an effect frame.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-mv-effect-foreground-budget.html">
+<link rel="stylesheet" href="publication.css">
+<title>Design effect parts around the receiver&#x27;s simultaneous layer cap | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Design effect parts around the receiver&#x27;s simultaneous layer cap</h1><p>An effect sheet can contain every spark and still drop an important layer at runtime. Each picture on the sheet is reusable. The number of pictures the effect can display at the same instant depends on the receiver. The RPG Maker MV CoreScript examined here allocates sixteen cell sprites for an effect frame.</p>
+<h2>Rank the details before you add another cell</h2>
+<p>Prepare a diagnostic effect with nineteen high-contrast numbered cells. In three timeline frames, display the first fifteen, the first sixteen and then all nineteen at different positions. Check what survives in the target game. Keep the key silhouette and contact flash in the earliest receiver slots on the test that reflects your production order.</p>
+<p>If the art needs more simultaneous detail, look for pieces that move, scale and fade together. Bake one such group into a single source cell and replay the effect against a fast-moving target. Preserve independent cells for anything that must cross in front, trail behind or time its own impact. Put the required visible cell IDs into the handoff so later decorating passes cannot consume the important slots silently. FrameSprite’s <a href="https://www.framesprite.com/guides/rpg-maker-mv-effect-frame-sixteen-cell-receiver-limit?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-mv-effect-foreground-budget" rel="nofollow">technical guide and test fixture</a> explains the allocation check behind this exercise.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

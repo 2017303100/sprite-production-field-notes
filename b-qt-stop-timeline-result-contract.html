@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interrupted sprite preview needs to remove its overlay. A completed run may also save a thumbnail or mark the clip as reviewed. In Qt 6.8.3, stopping a running animation changes its state but does not emit the natural-completion signal. Using the same completion callback to release resources and record success misses one of those cases.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-qt-stop-timeline-result-contract.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test Stop and Finish as separate actions in a sprite preview | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Test Stop and Finish as separate actions in a sprite preview</h1><p>An interrupted sprite preview needs to remove its overlay. A completed run may also save a thumbnail or mark the clip as reviewed. In Qt 6.8.3, stopping a running animation changes its state but does not emit the natural-completion signal. Using the same completion callback to release resources and record success misses one of those cases.</p>
+<p>Create a small preview session with an ID and a single operation that releases its overlay, detaches its input capture, and restores ordinary controls. Call it on Stop and on completion. Make it safe to call again, so a late event cannot release resources owned by the next preview. Capture completion-only work under the session that started the animation and only log success when the animation finishes normally.</p>
+<p>Replay three cases with a clip whose full duration is easy to identify. Stop halfway, let it complete, then stop one session and immediately start another. The three runs should leave no duplicate overlays. Only the complete run should add a reviewed result, and events from the first interrupted session should leave the replacement alone. <a href="https://www.framesprite.com/guides/qt68-motion-timeline-stop-does-not-emit-interrupted-finished-cue?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-qt-stop-timeline-result-contract" rel="nofollow">technical guide and test fixture</a> shows the Qt event traces you can compare against while setting up the exercise.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

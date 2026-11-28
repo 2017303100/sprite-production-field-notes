@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A generated HUD icon can pass the visual review and still fail a test that compares its raw source colors to a composed surface. Solarus can blend a translucent fill when writing it to the surface. The stored color from that operation can already differ from the fill arguments. Approve each stage against the data it actually represents.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-solarus-authored-vs-drawn-opacity.html">
+<link rel="stylesheet" href="publication.css">
+<title>Set two acceptance checks for a translucent Solarus icon | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Set two acceptance checks for a translucent Solarus icon</h1><p>A generated HUD icon can pass the visual review and still fail a test that compares its raw source colors to a composed surface. Solarus can blend a translucent fill when writing it to the surface. The stored color from that operation can already differ from the fill arguments. Approve each stage against the data it actually represents.</p>
+<h2>Use separate golden samples for import and game display</h2>
+<p>Choose an interior pixel with partial coverage and an opaque neighboring pixel. For the import test, decode the delivered PNG and compare both source tuples to an approved asset. For the display test, composite the icon over the actual HUD background and compare the resulting pixels to an approved game capture. Add a second background color during diagnosis so a difference that was masked by the first background becomes easier to see.</p>
+<p>Name each expectation after the stage it covers. An opaque control helps isolate failures to the translucent path. Retain the alpha-bearing source even if your release build caches a flattened HUD layer. This keeps a background revision from forcing the artist to reconstruct the icon’s original coverage. FrameSprite’s <a href="https://www.framesprite.com/guides/solarus-game-art-copy-or-blend?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-solarus-authored-vs-drawn-opacity" rel="nofollow">technical guide and test fixture</a> shows where fill arguments and readback differed in a native fixture.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

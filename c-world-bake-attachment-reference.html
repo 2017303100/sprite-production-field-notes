@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A lamp baked from a rig can have the correct silhouette but fail to align with the bracket drawn on the next sprite sheet. If the mesh moves through the scene graph and the bracket marker stays in local coordinates, each asset is internally consistent and the assembled result still breaks.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-world-bake-attachment-reference.html">
+<link rel="stylesheet" href="publication.css">
+<title>Bake an attachment reference point along with the prop | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Bake an attachment reference point along with the prop</h1><p>A lamp baked from a rig can have the correct silhouette but fail to align with the bracket drawn on the next sprite sheet. If the mesh moves through the scene graph and the bracket marker stays in local coordinates, each asset is internally consistent and the assembled result still breaks.</p>
+<p>Add a bracket reference point to a disposable scene. Give the lamp a nonzero local offset and rotate its parent. Before baking, compute the marker’s world point using the same transform chain as the lamp. Project that point into the output camera and draw a small removable crosshair in the rendered fixture. Check that the crosshair lands at the intended contact edge of the prop. Repeat with a different parent rotation so a lucky local alignment cannot pass twice.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-use-world-transform-when-baking-child-prop-mesh?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-world-bake-attachment-reference" rel="nofollow">technical guide and test fixture</a> gives a Trimesh example where a 90-degree parent rotation changes a locally offset lantern’s world position. Its baked mesh bounds match the scene bounds, demonstrating which coordinates need to travel with the deliverable.</p>
+<p>Send the game team a flattened static render and the matching projected attachment marker. Keep the original scene when the parent needs further animation. Name the coordinate space in the manifest so future consumers know how to interpret the marker.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

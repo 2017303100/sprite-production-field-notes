@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI cleaning or recoloring step may touch a color that a legacy sprite uses as its transparency key. If the RGB values change before the key is resolved, an invisible border can become visible even though no new pixels were painted deliberately.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-keyed-background-recolor-preflight.html">
+<link rel="stylesheet" href="publication.css">
+<title>Preserve Cutout Transparency When Recoloring a Keyed Sprite | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Preserve Cutout Transparency When Recoloring a Keyed Sprite</h1><p>An AI cleaning or recoloring step may touch a color that a legacy sprite uses as its transparency key. If the RGB values change before the key is resolved, an invisible border can become visible even though no new pixels were painted deliberately.</p>
+<h2>Test the key on the final delivered representation</h2>
+<p>Use a red center surrounded by a magenta key color. Recolor that magenta to a conspicuous blue in a disposable version. Compare the rendered borders over a contrasting background. In the alpha-capable path, resolve the key into coverage before recoloring and require the border to remain clear. In a key-only delivery, intentionally preserve a consistent unused key and test it in the actual destination renderer.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/wxpython-sprite-review-recoloring-a-keyed-background-makes-it-visible?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-keyed-background-recolor-preflight" rel="nofollow">technical guide and test fixture</a> measures the different outcomes after replacement in a keyed image and an alpha-converted control. Record whether the receiver wants a color key or an alpha channel. Diff the silhouette separately from RGB so a newly visible border does not blend into a background of the same blue.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

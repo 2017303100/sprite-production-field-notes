@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A contact sheet can look right in a sprite maker but cut into a gutter after animation metadata is reconstructed. In the Flame 1.38.2 fixture, the direct SpriteSheet lookup accounts for gutter settings while the tested frame-data helper derives positions from cell size alone. Preview and runtime can therefore disagree even if they use the same PNG and frame order.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-flame-gutter-metadata-roundtrip.html">
+<link rel="stylesheet" href="publication.css">
+<title>Compare the first two animation rectangles when a Flame sheet has gutters | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Compare the first two animation rectangles when a Flame sheet has gutters</h1><p>A contact sheet can look right in a sprite maker but cut into a gutter after animation metadata is reconstructed. In the Flame 1.38.2 fixture, the direct SpriteSheet lookup accounts for gutter settings while the tested frame-data helper derives positions from cell size alone. Preview and runtime can therefore disagree even if they use the same PNG and frame order.</p>
+<p>Before changing the animation, give each representation a named source rectangle. An illustrative sheet with four-pixel-wide cells, one pixel of margin and two pixels of spacing should start at horizontal positions 1 and 7 for the first two cells. Fill each with a different color and give the gutters a bright third color. Probe a corner and the opposite edge of each reconstructed cell. A gutter color exposes the offset more quickly than an ordinary frame sequence.</p>
+<p>Keep a serialized fixture with the explicit rectangles your animation must use. Reopen it through the same import path as a shipped asset and verify both the measured sample and frame order. <a href="https://www.framesprite.com/guides/flame-sheet-frame-data-loses-margin-spacing?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-flame-gutter-metadata-roundtrip" rel="nofollow">technical guide and test fixture</a> shows precisely where Flame&#x27;s two lookups diverged on the tested release. Version-pin that replay when using it to decide whether a dependency update changes the workaround.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

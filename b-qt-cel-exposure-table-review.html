@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A four-frame sprite can finish on schedule while its final pose barely appears. Qt integer interpolation maps between numbers and converts the result to an integer. Four authored images therefore need their own exposure intervals, even when a separate position tween uses the same total time.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-qt-cel-exposure-table-review.html">
+<link rel="stylesheet" href="publication.css">
+<title>Check frame exposures independently from a sprite&#x27;s finish time | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Check frame exposures independently from a sprite&#x27;s finish time</h1><p>A four-frame sprite can finish on schedule while its final pose barely appears. Qt integer interpolation maps between numbers and converts the result to an integer. Four authored images therefore need their own exposure intervals, even when a separate position tween uses the same total time.</p>
+<p>Create an exposure table with four visibly distinct poses. Suppose the editorial timing calls for 70 ms of anticipation, 50 ms of movement, 180 ms of impact, and 100 ms of settle. The cumulative starts are 0, 70, 120, and 300 ms. The sampler should keep the impact at 299 ms and choose settle at 300 ms. If a paused seek can reach 400 ms, define whether that endpoint holds settle or stops displaying the clip.</p>
+<p>Export a debug track of frame IDs and presentation times. Compare sampled IDs against both sides of all three boundaries, then verify an export with real timestamps so fixed frame-rate quantization is visible to the reviewer. Mark the smallest exposure the delivery format can represent at its selected rate. <a href="https://www.framesprite.com/guides/qt68-motion-timeline-integer-index-tween-uneven-cel-exposure?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-qt-cel-exposure-table-review" rel="nofollow">technical guide and test fixture</a> compares explicit exposure lookups to an integer Qt ramp using the same start and end IDs.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

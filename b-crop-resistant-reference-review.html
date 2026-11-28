@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A small reference image might reuse part of a larger atlas, or its apparent similarity might come from a commonly reused border. A crop-resistant search can find candidate regions, but it cannot tell whether the omitted part had a different license, layout or purpose.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-crop-resistant-reference-review.html">
+<link rel="stylesheet" href="publication.css">
+<title>Use Crop Matches to Trace an AI Sprite Reference Without Treating It as a Full Match | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Use Crop Matches to Trace an AI Sprite Reference Without Treating It as a Full Match</h1><p>A small reference image might reuse part of a larger atlas, or its apparent similarity might come from a commonly reused border. A crop-resistant search can find candidate regions, but it cannot tell whether the omitted part had a different license, layout or purpose.</p>
+<h2>Flag candidates with a reviewable reason</h2>
+<p>Prepare a known crop of a source sheet and an unrelated sprite that shares a small decorative shape. Record the number of expected matching regions on the known crop. For each candidate, show the suspected region side by side with the full source and state how much of the larger image is outside the crop. Require a stronger check where the result is used to decide reuse or attribution.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/imagehash-game-art-crop-resistant-match-count-and-serialization?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-crop-resistant-reference-review" rel="nofollow">technical guide and test fixture</a> reports a native case where a crop has several matching local segments despite a sizable whole-image distance. Save the segmentation configuration and read it back in a test. Treat the number of matches as investigative evidence; final approval still needs a check of the relationship you actually care about.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

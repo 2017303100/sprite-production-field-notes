@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A tile exporter generates a Bitsy room with the expected dimensions, yet the scene looks wrong. A format mismatch can turn a long tile name into several single-character references. That failure can look surprisingly plausible if the short identifiers also point to valid art.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-bitsy-tile-id-lookalike-check.html">
+<link rel="stylesheet" href="publication.css">
+<title>Test complete Bitsy tile IDs with deliberate look-alikes | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Test complete Bitsy tile IDs with deliberate look-alikes</h1><p>A tile exporter generates a Bitsy room with the expected dimensions, yet the scene looks wrong. A format mismatch can turn a long tile name into several single-character references. That failure can look surprisingly plausible if the short identifiers also point to valid art.</p>
+<p>Prepare two visually distinct tiles with IDs such as <code>roof</code> and <code>r</code>, then place the intended longer ID near three edges of a test room. Configure the CSV room format and load the exported project. Check the complete parsed IDs at the known cells before comparing the rendered room. Include a diagnostic control that runs with the legacy setting and verify that it triggers the wrong-ID report. This catches a parser error even when the resulting scene is filled with recognizable art.</p>
+<p>The <a href="https://www.framesprite.com/guides/bitsy-room-format-csv-tile-index-multicharacter-bits?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-bitsy-tile-id-lookalike-check" rel="nofollow">technical guide and test fixture</a> records a Bitsy fixture in which <code>roof,moss,0,0</code> becomes separate characters under the legacy setting while the CSV setting preserves the intended tile IDs. The room dimensions agree in both cases.</p>
+<p>Keep the original shorthand project file when migrating an older room set. After conversion, compare a small selection of documented cells and run the project in its normal player before accepting the new format.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

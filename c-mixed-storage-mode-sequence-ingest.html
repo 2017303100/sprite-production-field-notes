@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI sprite frames can come from several output steps. A desaturation pass might write one file as true grayscale while the rest are RGBA. The pose still looks intentionally gray, so an artist browsing thumbnails can miss the storage mismatch that stops a numbered import.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-mixed-storage-mode-sequence-ingest.html">
+<link rel="stylesheet" href="publication.css">
+<title>Preflight PNG Channel Modes Before Importing an AI Sprite Sequence | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Preflight PNG Channel Modes Before Importing an AI Sprite Sequence</h1><p>AI sprite frames can come from several output steps. A desaturation pass might write one file as true grayscale while the rest are RGBA. The pose still looks intentionally gray, so an artist browsing thumbnails can miss the storage mismatch that stops a numbered import.</p>
+<h2>Use a visible marker after the incompatible file</h2>
+<p>Make a three-image sequence whose files share size, naming and ordering. Store the first and third in RGBA and the second in a true grayscale mode. Record the file modes before loading, then open the series through the editor&#x27;s numbered-import path. After converting the middle image to the accepted common mode, require all three poses to appear. Mark the last image, since counting a nominal three files on disk says nothing about how many the editor accepted. Compare the restored gray appearance and coverage, so preflight is not simply repainting a legitimate monochrome pose.</p>
+<p>The <a href="https://www.framesprite.com/guides/libresprite13-file-exchange-mixed-channel-frames-break-numbered-png-import?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-mixed-storage-mode-sequence-ingest" rel="nofollow">technical guide and test fixture</a> reports a LibreSprite 1.3 fixture that stops at a channel-mode change and succeeds after the middle PNG is rewritten as RGBA. If indexed color matters for your asset, choose a separate validated palette workflow instead of converting every sequence automatically.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

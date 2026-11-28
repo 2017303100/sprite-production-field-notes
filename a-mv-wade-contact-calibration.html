@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A tall character can look like it skims through grass while a short companion sinks to its shins. Before drawing separate grass poses, compare the rendered split with the characters’ painted ground contacts. In the stock RPG Maker MV CoreScript version covered here, the ordinary bush effect uses a twelve-pixel strip at the bottom of the logical cell. Extra height or transparent space can change where the split appears on the art.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-mv-wade-contact-calibration.html">
+<link rel="stylesheet" href="publication.css">
+<title>Calibrate wading depth before drawing a second walking sheet | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Calibrate wading depth before drawing a second walking sheet</h1><p>A tall character can look like it skims through grass while a short companion sinks to its shins. Before drawing separate grass poses, compare the rendered split with the characters’ painted ground contacts. In the stock RPG Maker MV CoreScript version covered here, the ordinary bush effect uses a twelve-pixel strip at the bottom of the logical cell. Extra height or transparent space can change where the split appears on the art.</p>
+<h2>Separate ankle height from the cell bottom</h2>
+<p>Make a debug walking sheet for each character. Mark the ground contact in a vivid color and add a second marker twelve pixels above the cell’s bottom. Walk both characters from ordinary ground into one bush tile, at the same movement speed. Repeat the pass after adding clear pixels beneath a frame while keeping its total height unchanged.</p>
+<p>If the visual split shifts relative to the ground marker, fix the relationship between the drawing and its cell first. If that relationship is already correct and the taller character needs a deeper fade, decide whether the scene needs a different rendering treatment. Keep the test art alongside the approved sheets so costume changes can be checked against the same ground contact. FrameSprite’s <a href="https://www.framesprite.com/guides/rpg-maker-mv-bush-depth-fixed-pixels-tall-frame?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-mv-wade-contact-calibration" rel="nofollow">technical guide and test fixture</a> shows the underlying split behavior.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

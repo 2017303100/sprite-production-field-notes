@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite converter finishes successfully on one machine and produces an unknown color error on another. When both text files look identical in the editor, look at how the rows are encoded before editing palette choices.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-sprig-platform-line-ending-diagnostic.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep bitmap diagnostics precise when Windows changes line endings | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep bitmap diagnostics precise when Windows changes line endings</h1><p>A sprite converter finishes successfully on one machine and produces an unknown color error on another. When both text files look identical in the editor, look at how the rows are encoded before editing palette choices.</p>
+<p>Keep a compact set of golden inputs for the converter. Use two rows with visible pixels on opposite corners, then save one as LF and another as CRLF. Expect the same decoded bitmap after dedicated line-ending normalization. In a third file, replace a known pixel with an invalid character and require a precise diagnostic giving the row, column, and character. This separates portable newline handling from genuine artist input errors.</p>
+<p>The <a href="https://www.framesprite.com/guides/sprig-standalone-bitmap-crlf-unknown-color-after-text-export?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-sprig-platform-line-ending-diagnostic" rel="nofollow">technical guide and test fixture</a> reproduces a carriage-return palette error in the tested Sprig 1.1.3 package. Its native fixture decodes the same two pixel rows successfully after converting CRLF to LF. The normalization keeps the palette symbols unchanged.</p>
+<p>Make the correction at the boundary that consumes the exported file. Preserve original input in logs or artifacts so a later issue can be reproduced. A converter that discards unspecified characters could make a typo look repaired while shifting every later pixel in a row. The third fixture ensures the repair stays narrow.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

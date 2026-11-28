@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sprite inspector can offer both an interactive preview and a repeatable shot for review. An idle that repeats forever works for an interactive preview waiting on input. In a Qt sequential group, that same indefinite idle does not supply a normal finish for the action scheduled after it.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-qt-scripted-idle-time-budget.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep an indefinite idle outside a scripted sprite take | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Keep an indefinite idle outside a scripted sprite take</h1><p>A sprite inspector can offer both an interactive preview and a repeatable shot for review. An idle that repeats forever works for an interactive preview waiting on input. In a Qt sequential group, that same indefinite idle does not supply a normal finish for the action scheduled after it.</p>
+<p>Give the scripted shot an idle time budget. An example budget is two repeats of a 100 ms idle followed by a 200 ms action. The group has 400 ms of scheduled time and should be on the action at 250 ms. In interactive mode, an explicit event should end or replace idle. Keep the triggering event visible in the preview log so a tester can distinguish an ignored input from a stalled timeline.</p>
+<p>Try changing the authored idle duration to 150 ms. If the review requirement is exactly two repeats, the expected action boundary moves to 300 ms. If the requirement is to start the action at a fixed media cue, change the shot schedule or define a one-off hold for it. <a href="https://www.framesprite.com/guides/qt68-motion-timeline-infinite-child-blocks-next-sequential-clip?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-qt-scripted-idle-time-budget" rel="nofollow">technical guide and test fixture</a> reproduces the finite and indefinite Qt cases. Record the active child at the expected handoff rather than relying on the final exported frame.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI-generated swing can line up with its weapon on the first playback and fall apart on a rapid second command. RPG Maker MV updates the actor pose and the weapon image through separate receivers. In the examined CoreScript, repeating the same actor motion can retain its progress while weapon setup resets its progress.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-mv-repeat-attack-interruption-strip.html">
+<link rel="stylesheet" href="publication.css">
+<title>Record what restarts when an attack request repeats | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Record what restarts when an attack request repeats</h1><p>An AI-generated swing can line up with its weapon on the first playback and fall apart on a rapid second command. RPG Maker MV updates the actor pose and the weapon image through separate receivers. In the examined CoreScript, repeating the same actor motion can retain its progress while weapon setup resets its progress.</p>
+<h2>Capture three snapshots at the interruption</h2>
+<p>Create rough body and weapon frames with short labels painted into the pixels, such as B1 and W1. Start an attack, request it again once both labels have advanced, and capture the last frame before the second request and the first two after it. Repeat with a genuine return to idle between requests. Take the captures in the game scene so you see the same input and update sequence players see.</p>
+<p>Decide what a second command means for the game. A queued swing can wait until the current one exits. An immediate interruption needs a restart policy that keeps both visual tracks aligned. Store the desired label sequence in the animation acceptance notes so a new source drawing can be checked without judging timing by eye. FrameSprite’s <a href="https://www.framesprite.com/guides/rpg-maker-mv-repeat-attack-body-weapon-restart-mismatch?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-mv-repeat-attack-interruption-strip" rel="nofollow">technical guide and test fixture</a> identifies where the two restart behaviors diverge.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

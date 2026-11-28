@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A new texture format can look fine in the tool that saved it, then leave an empty prop in the sprite baker. An import-only proof helps when a GLB moves between tools that use different glTF implementations.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-transparent-decal-glb-fixture.html">
+<link rel="stylesheet" href="publication.css">
+<title>Put a transparent decal in your GLB compatibility fixture | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Put a transparent decal in your GLB compatibility fixture</h1><p>A new texture format can look fine in the tool that saved it, then leave an empty prop in the sprite baker. An import-only proof helps when a GLB moves between tools that use different glTF implementations.</p>
+<p>Make a two-color decal with a transparent cutout and attach it to a small quad. Export one baseline GLB with a core PNG texture and one candidate with WebP. Render both through the receiving tool on a checkerboard or another background that makes the cutout obvious. Ask the reviewer to confirm that both color patches arrive and the background shows through the same spot. Record the importer version, and keep the files tiny enough to carry forward in upgrade tests.</p>
+<p>The <a href="https://www.framesprite.com/guides/trimesh-game-art-check-webp-texture-extension-before-delivering-a-glb?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-transparent-decal-glb-fixture" rel="nofollow">technical guide and test fixture</a> reports that the WebP option in its Trimesh 5.2.2 fixture declares <code>EXT_texture_webp</code> as required. The tested WebP export also omits a separate core image fallback. That detail makes an export-success message insufficient evidence that the producer and consumer agree.</p>
+<p>Approve WebP for the delivery step only after the consumer displays the fixture correctly. Select the established PNG path when handing the prop to a different importer whose extension support has yet to be confirmed.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

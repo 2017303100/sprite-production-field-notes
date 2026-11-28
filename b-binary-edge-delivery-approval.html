@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Some legacy sprite receivers need a yes-or-no mask. A generated illustration may also need smooth antialiasing for a modern display. Keep one soft-edge master and validate a separate binary output for the restricted receiver.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-binary-edge-delivery-approval.html">
+<link rel="stylesheet" href="publication.css">
+<title>Qualify a Binary Sprite Export Without Sacrificing the Soft-Edge Master | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Qualify a Binary Sprite Export Without Sacrificing the Soft-Edge Master</h1><p>Some legacy sprite receivers need a yes-or-no mask. A generated illustration may also need smooth antialiasing for a modern display. Keep one soft-edge master and validate a separate binary output for the restricted receiver.</p>
+<h2>Mark both sides of the intended cutoff</h2>
+<p>Use similar-color edge pixels with opacity values on opposite sides of the project’s threshold. Export the binary derivative and inspect which samples remain. Make the original and derived preview backgrounds the same so the edge difference is easy to see. Keep the fully invisible and fully covered controls too, but do not rely on them to check the cutoff.</p>
+<p>The FrameSprite <a href="https://www.framesprite.com/guides/wxpython-sprite-review-alpha-to-mask-flattens-half-coverage?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-binary-edge-delivery-approval" rel="nofollow">technical guide and test fixture</a> documents a wxPython conversion that makes alpha 127 and 128 land on opposite sides of a mask at threshold 128. Preserve the original partial coverage and name the generated binary derivative explicitly. On export, reject the wrong format for the receiving platform and compare the original source digest to its baseline so repeated mask generation never overwrites the master.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

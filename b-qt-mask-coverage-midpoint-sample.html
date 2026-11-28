@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A grayscale silhouette from an image pipeline can look like a clean cutout mask and still leave the whole sprite visible. Qt&#x27;s DestinationIn composition uses source alpha for coverage. A black and a white mask pixel can have identical alpha if the file stores both as opaque colors.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/b-qt-mask-coverage-midpoint-sample.html">
+<link rel="stylesheet" href="publication.css">
+<title>Read the alpha channel before using a grayscale sprite cutout | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Read the alpha channel before using a grayscale sprite cutout</h1><p>A grayscale silhouette from an image pipeline can look like a clean cutout mask and still leave the whole sprite visible. Qt&#x27;s DestinationIn composition uses source alpha for coverage. A black and a white mask pixel can have identical alpha if the file stores both as opaque colors.</p>
+<p>Specify the mask polarity at import. If white is meant to keep, convert its brightness to high coverage, black to zero coverage, and intermediate values to intermediate alpha. An image may already contain embedded alpha, so choose whether that coverage is authoritative or whether the grayscale channel carries the selection. Keep the decision with the asset&#x27;s import settings when it will pass through several editors.</p>
+<p>Use a diagnostic strip over a fully opaque solid sprite. Give the strip a black, middle-gray, and white pixel, and record the result&#x27;s alpha under each sample. For a direct white-keeps mapping using grayscale values 0, 128 and 255, expect corresponding coverage in the output, allowing for any intended conversion and rounding. Repeat on a checkerboard and at native resolution to inspect the half-coverage edge. The two-pixel witness in <a href="https://www.framesprite.com/guides/qt68-sprite-delivery-luma-mask-stays-opaque-in-alpha-composition?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-qt-mask-coverage-midpoint-sample" rel="nofollow">technical guide and test fixture</a> isolates the composition behavior and can help confirm what the decoded mask actually contains.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

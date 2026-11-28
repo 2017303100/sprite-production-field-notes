@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="If a character disappears by collapsing to zero width, its old position may remain clickable for exactly one exposure. Picking normally relies on an inverse transform to move a pointer into the character’s local box. In SFML 3.0.0, the inverse returned for a singular transform is identity. Treating that result as an ordinary inverse can make the old untransformed region react.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-sfml-exit-collapse-click-replay.html">
+<link rel="stylesheet" href="publication.css">
+<title>Keep a disappearing sprite out of editor picking | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Keep a disappearing sprite out of editor picking</h1><p>If a character disappears by collapsing to zero width, its old position may remain clickable for exactly one exposure. Picking normally relies on an inverse transform to move a pointer into the character’s local box. In SFML 3.0.0, the inverse returned for a singular transform is identity. Treating that result as an ordinary inverse can make the old untransformed region react.</p>
+<h2>Replay a click through the vanish and return</h2>
+<p>Put a large diagnostic button or object behind the character and arrange for the silhouette to collapse along one axis. Use a recorded scene input pointing to the original local box so every run hits the same location. Test one update before collapse, during the zero-width exposure and on the first usable exposure after expansion.</p>
+<p>Decide whether input should pass through to the object behind or be blocked while the transition is in progress. Store that choice in the state that drives picking, then keep the transform test as protection against unintended singular frames. Include a small but nonzero scale in the replay to confirm the input remains consistent on both sides of the transition. FrameSprite’s <a href="https://www.framesprite.com/guides/sfml3-sprite-handoff-prevent-zero-scale-hit-tests-when-a-cel-is-hidden?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-sfml-exit-collapse-click-replay" rel="nofollow">technical guide and test fixture</a> explains the native inverse behavior.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

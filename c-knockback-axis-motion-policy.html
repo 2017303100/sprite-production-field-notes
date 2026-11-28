@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A character gets hit halfway through a jump. The art team delivers a knockback strip with a consistent airborne silhouette. Gameplay still needs to decide whether the hit suspends the existing height curve or adds horizontal displacement while the jump continues.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/c-knockback-axis-motion-policy.html">
+<link rel="stylesheet" href="publication.css">
+<title>Give horizontal knockback its own motion policy | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite ai</p><h1>Give horizontal knockback its own motion policy</h1><p>A character gets hit halfway through a jump. The art team delivers a knockback strip with a consistent airborne silhouette. Gameplay still needs to decide whether the hit suspends the existing height curve or adds horizontal displacement while the jump continues.</p>
+<p>Keep these as separately named transitions in the controller. A stun that freezes the jump should stop the old tween before setting the new motion. An airborne push can allow the vertical track to finish while it changes x. Anchor both cases to the current position before applying the new displacement so that the cut between states has a clear reference point.</p>
+<p>The <a href="https://www.framesprite.com/guides/pgzero121-sprite-second-x-animation-leaves-older-y-track-running?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=c-knockback-axis-motion-policy" rel="nofollow">technical guide and test fixture</a> traces this behavior in Pygame Zero 1.2.1. Its native test records an older y track continuing while a new tween takes over x. That leaves a second ownership question when the old track completes and tries to start a landing state.</p>
+<p>For a small acceptance test, record the action name and x/y coordinates at the hit, one update later, and at the old landing deadline. The suspended version should hold height after the hit and keep the new action active. The airborne version should preserve the expected height change and dispatch landing only if that state still owns it.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>

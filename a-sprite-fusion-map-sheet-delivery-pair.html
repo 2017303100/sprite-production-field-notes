@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Sprite Fusion map can fail to load when a project save takes the place of the intended game export. A second failure looks more convincing. The runtime JSON loads successfully while displaying tiles from a valid but different sheet. Give the game-ready map JSON and atlas an export identifier that records their shared origin.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/a-sprite-fusion-map-sheet-delivery-pair.html">
+<link rel="stylesheet" href="publication.css">
+<title>Attach a map JSON to the sheet that was exported with it | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article><p class="topic">sprite sheet maker</p><h1>Attach a map JSON to the sheet that was exported with it</h1><p>A Sprite Fusion map can fail to load when a project save takes the place of the intended game export. A second failure looks more convincing. The runtime JSON loads successfully while displaying tiles from a valid but different sheet. Give the game-ready map JSON and atlas an export identifier that records their shared origin.</p>
+<h2>Add a tile that exposes a mismatched delivery</h2>
+<p>Create a miniature map with one unmistakable corner tile. Make another test version of the sheet where that tile’s appearance occupies a different slot. Test three deliveries in Excalibur. Start with valid runtime JSON and its matching art. Replace the JSON with the editor project save for the second case. Pair the valid runtime JSON with the second sheet for the third.</p>
+<p>The editor save should fail the runtime field or schema check, and the mismatched pair should fail the marked-tile check. Run both before installing a new bundle. Keep editable project backups in a separate authoring location and record the game-ready export pair in the release manifest. FrameSprite’s <a href="https://www.framesprite.com/guides/sprite-fusion-json-export-versus-project-save?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=a-sprite-fusion-map-sheet-delivery-pair" rel="nofollow">technical guide and test fixture</a> clarifies which JSON the Excalibur loader expects.</p>
+<p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
+</body>
+</html>
