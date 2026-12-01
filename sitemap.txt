@@ -251,3 +251,5 @@ https://2017303100.github.io/sprite-production-field-notes/c-game-mask-depth-int
 https://2017303100.github.io/sprite-production-field-notes/c-bitsy-tile-id-lookalike-check.html
 https://2017303100.github.io/sprite-production-field-notes/c-sprig-stable-controller-after-costume.html
 https://2017303100.github.io/sprite-production-field-notes/c-godot-accessory-cut-first-pose.html
+https://2017303100.github.io/sprite-production-field-notes/godot-bone-dragon-timing.html
+https://2017303100.github.io/sprite-production-field-notes/dragon-flight-timing/
