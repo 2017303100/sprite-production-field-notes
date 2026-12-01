@@ -35,6 +35,9 @@
 <h2>Check one pose by hand</h2>
 <p>Open <code>timing.json</code> and find the fifth entry in <code>frameDelaysMs</code>. Frame 004 lasts 125 milliseconds. At a base speed of 12 FPS, the relative duration in a Godot SpriteFrames animation is 0.125 × 12 = 1.5. A fixed duration of 1 gives this same pose about 83 milliseconds.</p>
 <p>Inspect <code>flight.tres</code> to see both animation definitions. Their textures point to the same 1376 × 768 PNG files. If your import plays too fast, compare the sum of the frame holds before changing the artwork.</p>
+<h2>Convert the 48 frame holds to 30 Hz or 60 Hz</h2>
+<p><a href="downloads/bone-dragon-48-frame-timing-30-60-hz.csv" download>Download the 48-frame timing schedule for 30 Hz and 60 Hz (CSV)</a> · <a href="https://www.framesprite.com/tools/sprite-animation-timing-calculator?utm_source=fs1202_github_timing&amp;utm_medium=referral&amp;utm_campaign=sprite_handoff_20261202&amp;utm_content=timing_csv">Compare equal frame holds in the FrameSprite timing calculator</a></p>
+<p>At 30 Hz, the first 83 ms rounds to tick 2 and the next 84 ms brings the running time to 167 ms (tick 5), so the two poses last 2 and 3 ticks. Rounding each running total to the nearest tick gives 134 ticks at 30 Hz or 267 ticks at 60 Hz for the full 4,458.333 ms flight.</p>
 <p>The FrameSprite team exported the dragon from one character reference using the Fly preset. <a href="https://www.youtube.com/shorts/rr2h5NhwspU">Watch the 54-second export walkthrough</a>. <a href="https://www.framesprite.com/character?utm_source=fs1202_github_readme&amp;utm_medium=referral&amp;utm_campaign=sprite_handoff_20261202&amp;utm_content=godot_project_readme">Make a sequence from your own character</a>.</p>
 <p><a href="https://docs.godotengine.org/en/stable/classes/class_spriteframes.html#class-spriteframes-method-get-frame-duration">Godot's reference for relative frame duration</a></p>
 </article></main></body></html>
