@@ -1,0 +1,65 @@
+1
+00:00:00,210 --> 00:00:03,300
+One image becomes a loop
+of transparent frames.
+
+2
+00:00:06,300 --> 00:00:07,950
+Open Animate.
+
+3
+00:00:08,170 --> 00:00:12,620
+Upload one full-body reference
+with a clear silhouette.
+
+4
+00:00:13,050 --> 00:00:15,460
+Here is my bone dragon.
+
+5
+00:00:16,300 --> 00:00:17,560
+Choose Fly.
+
+6
+00:00:17,810 --> 00:00:20,820
+Keep the same first and last frame
+for this loop,
+
+7
+00:00:21,060 --> 00:00:22,240
+then generate it.
+
+8
+00:00:26,300 --> 00:00:28,250
+Play the frame sequence.
+
+9
+00:00:28,460 --> 00:00:31,490
+Pause at the start, middle and end.
+
+10
+00:00:31,800 --> 00:00:33,120
+Look for clipped wings
+
+11
+00:00:33,120 --> 00:00:35,550
+and check that the checkerboard
+shows through.
+
+12
+00:00:39,300 --> 00:00:41,650
+Export the numbered PNG frames.
+
+13
+00:00:41,960 --> 00:00:44,960
+Open one file and check
+for transparency.
+
+14
+00:00:45,120 --> 00:00:47,020
+Keep the filenames in order.
+
+15
+00:00:49,150 --> 00:00:52,500
+Try one character and one action
+in FrameSprite.

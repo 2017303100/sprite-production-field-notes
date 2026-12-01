@@ -38,6 +38,41 @@
 <h2>Convert the 48 frame holds to 30 Hz or 60 Hz</h2>
 <p><a href="downloads/bone-dragon-48-frame-timing-30-60-hz.csv" download>Download the 48-frame timing schedule for 30 Hz and 60 Hz (CSV)</a> · <a href="https://www.framesprite.com/tools/sprite-animation-timing-calculator?utm_source=fs1202_github_timing&amp;utm_medium=referral&amp;utm_campaign=sprite_handoff_20261202&amp;utm_content=timing_csv">Compare equal frame holds in the FrameSprite timing calculator</a></p>
 <p>At 30 Hz, the first 83 ms rounds to tick 2 and the next 84 ms brings the running time to 167 ms (tick 5), so the two poses last 2 and 3 ticks. Rounding each running total to the nearest tick gives 134 ticks at 30 Hz or 267 ticks at 60 Hz for the full 4,458.333 ms flight.</p>
-<p>The FrameSprite team exported the dragon from one character reference using the Fly preset. <a href="https://www.youtube.com/shorts/rr2h5NhwspU">Watch the 54-second export walkthrough</a>. <a href="https://www.framesprite.com/character?utm_source=fs1202_github_readme&amp;utm_medium=referral&amp;utm_campaign=sprite_handoff_20261202&amp;utm_content=godot_project_readme">Make a sequence from your own character</a>.</p>
+<p>The FrameSprite team exported the dragon from one character reference using the Fly preset. <a href="#walkthrough-transcript">Read the transcript of the 54-second export walkthrough</a>. <a href="https://www.framesprite.com/character?utm_source=fs1202_github_readme&amp;utm_medium=referral&amp;utm_campaign=sprite_handoff_20261202&amp;utm_content=godot_project_readme">Make a sequence from your own character</a>.</p>
 <p><a href="https://docs.godotengine.org/en/stable/classes/class_spriteframes.html#class-spriteframes-method-get-frame-duration">Godot's reference for relative frame duration</a></p>
+<section aria-labelledby="walkthrough-transcript">
+<h2 id="walkthrough-transcript">English transcript of the 54-second walkthrough</h2>
+<p><a href="https://www.youtube.com/shorts/rr2h5NhwspU">Watch How to Turn One Character Image into 48 Transparent PNG Frames on YouTube</a></p>
+<p>Download the timed English captions in <a href="downloads/one-character-48-transparent-png-frames.en.srt" download>SRT format</a> or <a href="downloads/one-character-48-transparent-png-frames.en.vtt" download>WebVTT format</a>.</p>
+<section>
+<h3><time datetime="PT0S">0:00</time> · Finished flight loop</h3>
+<dl><dt>On screen</dt><dd>The bone dragon flaps its wings over a checkerboard. Four still poses appear below the preview, labeled “48 PNG frames · alpha channel.”</dd>
+<dt>Narration</dt><dd>One image becomes a loop of transparent frames.</dd></dl>
+</section>
+<section>
+<h3><time datetime="PT6S">0:06</time> · Upload the reference</h3>
+<dl><dt>On screen</dt><dd>The upload preview shows the full dragon, from its wing tips to its tail, against a bright green background.</dd>
+<dt>Narration</dt><dd>Open Animate. Upload one full-body reference with a clear silhouette. Here is my bone dragon.</dd></dl>
+</section>
+<section>
+<h3><time datetime="PT16S">0:16</time> · Choose the motion</h3>
+<dl><dt>On screen</dt><dd>The cursor points to Fly in the motion presets. The Generate animation button appears below the settings.</dd>
+<dt>Narration</dt><dd>Choose Fly. Keep the same first and last frame for this loop, then generate it.</dd></dl>
+</section>
+<section>
+<h3><time datetime="PT26S">0:26</time> · Check the wing edges</h3>
+<dl><dt>On screen</dt><dd>The frame review ends with three poses side by side. Their labels read frame 000, frame 024 and frame 047.</dd>
+<dt>Narration</dt><dd>Play the frame sequence. Pause at the start, middle and end. Look for clipped wings and check that the checkerboard shows through.</dd></dl>
+</section>
+<section>
+<h3><time datetime="PT39S">0:39</time> · Open an exported PNG</h3>
+<dl><dt>On screen</dt><dd>The export step shows frame_024.png on a checkerboard. The image readout shows 1376 × 768, RGBA and an alpha range of 0–255.</dd>
+<dt>Narration</dt><dd>Export the numbered PNG frames. Open one file and check for transparency. Keep the filenames in order.</dd></dl>
+</section>
+<section>
+<h3><time datetime="PT49S">0:49</time> · Return to the character workspace</h3>
+<dl><dt>On screen</dt><dd>The flight loop and four still frames return. The final screen displays framesprite.com/character.</dd>
+<dt>Narration</dt><dd>Try one character and one action in FrameSprite.</dd></dl>
+</section>
+</section>
 </article></main></body></html>
