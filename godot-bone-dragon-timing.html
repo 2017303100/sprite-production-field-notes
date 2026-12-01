@@ -13,6 +13,7 @@
 <main><article>
 <h1>Why a 48-frame dragon flies faster at 12 FPS</h1>
 <p>The bone dragon takes 4.458 seconds to complete a wingbeat sequence in its original export. Give every pose the same hold at 12 FPS and it finishes in 4 seconds. You can switch between both timings while it plays in Godot, using the same 48 images in the same order.</p>
+<p><strong><a href="dragon-flight-timing/">Try the wingbeat timing comparison in your browser</a></strong> to play the sequence before opening Godot.</p>
 <p><a href="downloads/framesprite-bone-dragon-godot4.zip" download>Download the Godot 4 project and all 48 PNG frames (14 MB ZIP)</a></p>
 <h2>Try it in Godot 4</h2>
 <ol>
@@ -23,6 +24,6 @@
 <h2>Check one pose by hand</h2>
 <p>Open <code>timing.json</code> and find the fifth entry in <code>frameDelaysMs</code>. Frame 004 lasts 125 milliseconds. At a base speed of 12 FPS, the relative duration in a Godot SpriteFrames animation is 0.125 × 12 = 1.5. A fixed duration of 1 gives this same pose about 83 milliseconds.</p>
 <p>Inspect <code>flight.tres</code> to see both animation definitions. Their textures point to the same 1376 × 768 PNG files. If your import plays too fast, compare the sum of the frame holds before changing the artwork.</p>
-<p>The FrameSprite team exported the dragon from one character reference using the Fly preset. <a href="https://www.youtube.com/shorts/rr2h5NhwspU">Watch the 54-second export walkthrough</a>. <a href="https://www.framesprite.com/character?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sprite_handoff_20261202&amp;utm_content=godot_project_readme">Make a sequence from your own character</a>.</p>
+<p>The FrameSprite team exported the dragon from one character reference using the Fly preset. <a href="https://www.youtube.com/shorts/rr2h5NhwspU">Watch the 54-second export walkthrough</a>. <a href="https://www.framesprite.com/character?utm_source=fs1202_github_readme&amp;utm_medium=referral&amp;utm_campaign=sprite_handoff_20261202&amp;utm_content=godot_project_readme">Make a sequence from your own character</a>.</p>
 <p><a href="https://docs.godotengine.org/en/stable/classes/class_spriteframes.html#class-spriteframes-method-get-frame-duration">Godot's reference for relative frame duration</a></p>
 </article></main></body></html>
