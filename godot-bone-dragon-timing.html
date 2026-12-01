@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Download a Godot 4 sprite timing exercise. Play the same 48 transparent PNGs with the exported frame delays and with a fixed 12 FPS to see what changes.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/godot-bone-dragon-timing.html">
+<link rel="stylesheet" href="publication.css">
+<title>Why a 48-frame dragon flies faster at 12 FPS | Sprite Production Field Notes</title>
+</head>
+<body>
+<header><a href="./">Sprite Production Field Notes</a></header>
+<main><article>
+<h1>Why a 48-frame dragon flies faster at 12 FPS</h1>
+<p>The bone dragon takes 4.458 seconds to complete a wingbeat sequence in its original export. Give every pose the same hold at 12 FPS and it finishes in 4 seconds. You can switch between both timings while it plays in Godot, using the same 48 images in the same order.</p>
+<p><a href="downloads/framesprite-bone-dragon-godot4.zip" download>Download the Godot 4 project and all 48 PNG frames (14 MB ZIP)</a></p>
+<h2>Try it in Godot 4</h2>
+<ol>
+<li>Extract the ZIP. In Godot's Project Manager choose <strong>Import</strong> and select the folder containing <code>project.godot</code>.</li>
+<li>Open the project and press <strong>F5</strong>. The dragon starts flying over a checkerboard.</li>
+<li>Choose <strong>Original timing</strong>, watch a complete loop, then choose <strong>Fixed 12 FPS</strong>. The switch keeps your current pose so you can compare the movement itself.</li>
+</ol>
+<h2>Check one pose by hand</h2>
+<p>Open <code>timing.json</code> and find the fifth entry in <code>frameDelaysMs</code>. Frame 004 lasts 125 milliseconds. At a base speed of 12 FPS, the relative duration in a Godot SpriteFrames animation is 0.125 × 12 = 1.5. A fixed duration of 1 gives this same pose about 83 milliseconds.</p>
+<p>Inspect <code>flight.tres</code> to see both animation definitions. Their textures point to the same 1376 × 768 PNG files. If your import plays too fast, compare the sum of the frame holds before changing the artwork.</p>
+<p>The FrameSprite team exported the dragon from one character reference using the Fly preset. <a href="https://www.youtube.com/shorts/rr2h5NhwspU">Watch the 54-second export walkthrough</a>. <a href="https://www.framesprite.com/character?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sprite_handoff_20261202&amp;utm_content=godot_project_readme">Make a sequence from your own character</a>.</p>
+<p><a href="https://docs.godotengine.org/en/stable/classes/class_spriteframes.html#class-spriteframes-method-get-frame-duration">Godot's reference for relative frame duration</a></p>
+</article></main></body></html>
