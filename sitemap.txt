@@ -254,3 +254,6 @@ https://2017303100.github.io/sprite-production-field-notes/c-godot-accessory-cut
 https://2017303100.github.io/sprite-production-field-notes/godot-bone-dragon-timing.html
 https://2017303100.github.io/sprite-production-field-notes/dragon-flight-timing/
 https://2017303100.github.io/sprite-production-field-notes/signal-bot-direction/
+https://2017303100.github.io/sprite-production-field-notes/courier-jump-starter/
+https://2017303100.github.io/sprite-production-field-notes/dragon-arch-layer-order/
+https://2017303100.github.io/sprite-production-field-notes/reference-pose-clearance/
