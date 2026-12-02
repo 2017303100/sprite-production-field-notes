@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f6f3e9;color:#1d3638;font-family:system-ui,sans-serif;line-height:1.55}main,nav{max-width:740px;margin:auto;padding:0 22px}nav{font-size:.9rem;margin-top:22px}h1,h2{line-height:1.1;font-family:Georgia,serif;font-weight:500}h1{margin:27px 0 12px;font-size:clamp(2.25rem,7vw,3.8rem);letter-spacing:-.04em}h2{font-size:1.7rem;margin:25px 0 9px}p{margin:8px 0 15px}a{color:#175c51;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #955b14;outline-offset:4px}figure{margin:19px 0 0}figure img{display:block;width:100%;height:auto;border:1px solid #c4cfbf;border-radius:5px}.downloads{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:13px}.prompt{padding:14px 17px;border-left:4px solid #c58a2a;background:#e5eadd;max-width:65ch;margin:12px 0}button{font:inherit;cursor:pointer;border:1px solid #44746b;color:#194f46;border-radius:4px;padding:6px 12px;background:transparent}.main-link{display:inline-block;background:#235448;color:white;border-radius:5px;padding:9px 15px;text-decoration:none;font-weight:650}section{padding-bottom:28px}.feedback{margin-left:10px;font-size:.9rem}
+.lamp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lamp-grid figure{margin:5px 0 12px;min-width:0}.lamp-grid figcaption{overflow-wrap:anywhere}.lamp-stage{aspect-ratio:1;max-height:245px;border:1px solid #a2b4aa;background-color:#d8e0d8;background-image:linear-gradient(45deg,#c9d6cd 25%,transparent 25%,transparent 75%,#c9d6cd 75%),linear-gradient(45deg,#c9d6cd 25%,transparent 25%,transparent 75%,#c9d6cd 75%);background-size:20px 20px;background-position:0 0,10px 10px}.lamp-stage img{width:100%;height:100%;border:0;object-fit:contain;image-rendering:pixelated}.lamp-stage img[hidden]{display:none}.lamp-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.lamp-file{display:block;max-width:100%;margin:5px 0 12px}.lamp-readout{border-left:3px solid #b77926;padding-left:12px;min-height:2.5em}.lamp-hint{font-size:.92rem}.lamp-grid small{display:block;line-height:1.35}#lamp-check{scroll-margin-top:14px}
 </style>
 </head><body><nav aria-label="Site"><a href="../">Sprite Production Field Notes</a></nav><main>
 <h1>Which hand holds the lamp?</h1>
@@ -30,6 +31,21 @@
 <button type="button" id="copy" hidden>Copy motion prompt</button><span id="status" class="feedback" role="status"></span>
 <p>When you preview the motion, watch the lamp rise beside the face on screen left. If you change to a rear view, describe whichever side the lamp occupies in the new picture.</p>
 <a class="main-link" href="https://www.framesprite.com/character?utm_source=fs1202am_github_direction&amp;utm_medium=organic_resource&amp;utm_campaign=workbench_20261202_am&amp;utm_content=signal_bot">Open the FrameSprite character workspace</a></section>
+<section id="lamp-check" aria-labelledby="lamp-heading">
+<h2 id="lamp-heading">Where is the lamp in your PNG?</h2>
+<p>Compare one exported frame with the drawing. The checker looks for a connected patch of Signal Bot’s amber lamp colors and measures its center on the full canvas. Your file stays in this browser.</p>
+<div id="lamp-controls" hidden>
+<div id="lamp-samples" class="lamp-buttons"><button type="button" data-src="signal-bot-64.png">Use original drawing</button><button type="button" data-src="signal-bot-mirrored-test.png">Use artificial mirror</button></div>
+<label for="lamp-file">Or choose a transparent PNG frame</label><input class="lamp-file" id="lamp-file" type="file" accept="image/png,.png" aria-describedby="lamp-limits">
+<div class="lamp-grid"><figure><div class="lamp-stage"><img id="lamp-original" src="signal-bot-64.png" width="64" height="64" alt="Original robot with its lamp on screen left"></div><figcaption>Original drawing<small id="lamp-reference-readout"></small></figcaption></figure>
+<figure><div class="lamp-stage"><img id="lamp-candidate" width="64" height="64" alt="Comparison frame" hidden></div><figcaption id="lamp-candidate-name">Your comparison frame</figcaption></figure></div>
+<p id="lamp-result" class="lamp-readout" role="status" aria-live="polite">Choose a frame or try one of the samples.</p>
+</div>
+<noscript><p>Enable JavaScript for the local checker, or download the samples below for a visual comparison.</p></noscript>
+<p><a href="signal-bot-mirrored-test.png" download>Download the deliberately mirrored test PNG</a>. It is a horizontal flip of the original drawing. Both samples are still images.</p>
+<p class="lamp-hint" id="lamp-limits">Use matching framing and transparent backgrounds. A smaller percentage from the top means a higher position. Cropping or moving the camera changes the coordinates. Other amber objects, a changed palette, or a patch near the middle can make the side uncertain. This check identifies a color patch, so use the picture to confirm which hand holds it. Maximum 16 MiB and 4,096 pixels per side.</p>
+</section>
+<script type="module" src="lamp-check.js"></script>
 </main><script>
 const button = document.getElementById('copy');
 const promptText = document.getElementById('prompt');
