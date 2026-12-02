@@ -13,6 +13,9 @@
 <div class="toolbar"><button type="button" id="play" disabled>Play flight</button><button type="button" id="behind" aria-pressed="true" disabled>Dragon behind arch</button><button type="button" id="front" aria-pressed="false" disabled>Dragon in front</button></div>
 <div class="scrub"><label for="frame">Frame <output id="number">024</output> / 047</label><input id="frame" type="range" min="0" max="47" value="24" disabled></div>
 <p id="order" class="order" aria-live="polite">Draw order, back to front: sky → dragon → arch.</p></section>
+<h2>Download the original transparent PNG frames</h2>
+<p>The offline practice replays the layer-order demo. To inspect the actual exported pixels, <a href="https://2017303100.github.io/sprite-production-field-notes/downloads/framesprite-bone-dragon-godot4.zip">download the dragon PNG sequence in the Godot example project</a>. Unzip it and open <code>frames/frame_024.png</code> in an image viewer. You do not need Godot. This 1376 &times; 768 RGBA image contains both transparent and opaque pixels (alpha 0 to 255). Compare its wing with frame 024 above to see which pixels the arch covers.</p>
+<p>The folder contains 48 PNG files, numbered <code>frame_000.png</code> through <code>frame_047.png</code>, one file per animation frame.</p>
 <h2>Reproduce it with your own character</h2>
 <ol><li>In FrameSprite, choose your character image and an action. For this dragon we used <strong>Fly</strong> and exported <strong>PNG sequence (ZIP)</strong> with transparency.</li>
 <li>In your scene editor, place the sky in the back, the animated dragon in the middle and the arch in front. Leave the opening of the arch transparent; the wings remain visible through it.</li>
