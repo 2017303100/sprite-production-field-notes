@@ -30,7 +30,7 @@
 <p id="prompt" class="prompt">Face the camera. Raise the amber lamp in your right hand on the left side of the picture. Hold it beside your face, then lower it. Keep the empty hand low, both feet planted and the camera still.</p>
 <button type="button" id="copy" hidden>Copy motion prompt</button><span id="status" class="feedback" role="status"></span>
 <p>When you preview the motion, watch the lamp rise beside the face on screen left. If you change to a rear view, describe whichever side the lamp occupies in the new picture.</p>
-<a class="main-link" href="https://www.framesprite.com/character?utm_source=fs1202am_github_direction&amp;utm_medium=organic_resource&amp;utm_campaign=workbench_20261202_am&amp;utm_content=signal_bot">Open the FrameSprite character workspace</a>
+<a class="main-link" id="workspace-link" href="https://www.framesprite.com/character?utm_source=fs1202am_github_direction&amp;utm_medium=organic_resource&amp;utm_campaign=workbench_20261202_am&amp;utm_content=signal_bot">Open the FrameSprite character workspace</a>
 <p class="lamp-hint">On your first visit, choose <strong>Create a sprite animation</strong> to register or <strong>Log in to your workspace</strong> if you have an account, then select <strong>Animate</strong> when the workspace opens.</p></section>
 <section id="lamp-check" aria-labelledby="lamp-heading">
 <h2 id="lamp-heading">Where is the lamp in your PNG?</h2>
@@ -55,6 +55,35 @@
 </section>
 <script type="module" src="lamp-check.js"></script>
 </main><script>
+(() => {
+  const aliases = new Map([
+    ['youtube', 'fs1202am_youtube_via_lab'],
+    ['facebook', 'fs1202am_facebook_via_lab']
+  ]);
+  const via = new URLSearchParams(window.location.search).getAll('via');
+  let source;
+  if (via.length) {
+    if (via.length === 1) source = aliases.get(via[0]);
+  } else if (document.referrer) {
+    try {
+      const referrer = new URL(document.referrer);
+      if (referrer.protocol === 'https:') {
+        const host = referrer.hostname;
+        const belongsTo = domain => host === domain || host.endsWith('.' + domain);
+        if (belongsTo('youtube.com') || belongsTo('youtu.be')) source = aliases.get('youtube');
+        if (belongsTo('facebook.com')) source = aliases.get('facebook');
+      }
+    } catch {
+      // Retain the default resource link when the referrer cannot be parsed.
+    }
+  }
+  if (source) {
+    const link = document.getElementById('workspace-link');
+    const destination = new URL(link.href);
+    destination.searchParams.set('utm_source', source);
+    link.href = destination.href;
+  }
+})();
 const button = document.getElementById('copy');
 const promptText = document.getElementById('prompt');
 const status = document.getElementById('status');
