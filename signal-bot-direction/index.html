@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/signal-bot-direction/">
+<title>Character right or screen left? A front-facing sprite exercise | Sprite Production Field Notes</title>
+<meta name="description" content="Download a front-facing robot sprite, copy a lamp-raising motion prompt and see how character right maps to screen left.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Character right or screen left? A front-facing sprite exercise">
+<meta property="og:description" content="Download a front-facing robot sprite, copy a lamp-raising motion prompt and see how character right maps to screen left.">
+<meta property="og:url" content="https://2017303100.github.io/sprite-production-field-notes/signal-bot-direction/">
+<meta property="og:image" content="https://2017303100.github.io/sprite-production-field-notes/signal-bot-direction/signal-bot-direction-card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="840">
+<meta property="og:image:alt" content="A front-facing robot holds a large amber lamp on the viewer's left. The empty claw hangs on the viewer's right.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f6f3e9;color:#1d3638;font-family:system-ui,sans-serif;line-height:1.55}main,nav{max-width:740px;margin:auto;padding:0 22px}nav{font-size:.9rem;margin-top:22px}h1,h2{line-height:1.1;font-family:Georgia,serif;font-weight:500}h1{margin:27px 0 12px;font-size:clamp(2.25rem,7vw,3.8rem);letter-spacing:-.04em}h2{font-size:1.7rem;margin:25px 0 9px}p{margin:8px 0 15px}a{color:#175c51;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #955b14;outline-offset:4px}figure{margin:19px 0 0}figure img{display:block;width:100%;height:auto;border:1px solid #c4cfbf;border-radius:5px}.downloads{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:13px}.prompt{padding:14px 17px;border-left:4px solid #c58a2a;background:#e5eadd;max-width:65ch;margin:12px 0}button{font:inherit;cursor:pointer;border:1px solid #44746b;color:#194f46;border-radius:4px;padding:6px 12px;background:transparent}.main-link{display:inline-block;background:#235448;color:white;border-radius:5px;padding:9px 15px;text-decoration:none;font-weight:650}section{padding-bottom:28px}.feedback{margin-left:10px;font-size:.9rem}
+</style>
+</head><body><nav aria-label="Site"><a href="../">Sprite Production Field Notes</a></nav><main>
+<h1>Which hand holds the lamp?</h1>
+<p>Signal Bot faces you. Its right hand, holding the amber lamp, appears on the left side of the picture. Its empty left claw appears on the right. Naming the prop and the side makes “raise your right hand” easier to interpret.</p>
+<figure><img src="signal-bot-direction-card.png" width="1200" height="840" alt="Front-facing Signal Bot. A line on the viewer’s left points to the lamp in its right hand. The other line points to its empty left claw."></figure>
+<h2>Download the character reference</h2>
+<p>The two transparent PNGs contain the same original pixel drawing. The 64-pixel sprite is native size. The 512-pixel copy enlarges each source pixel into an 8 × 8 block. Both downloads contain just the character.</p>
+<p class="downloads"><a href="signal-bot-512.png" download>Download the 512 × 512 reference PNG</a><a href="signal-bot-64.png" download>Download the native 64 × 64 PNG</a></p>
+<section><h2>Try a lamp signal</h2>
+<p>Open Animate in the character workspace and select the 512-pixel PNG as your character image. Use this direction for a small stationary gesture.</p>
+<p id="prompt" class="prompt">Face the camera. Raise the amber lamp in your right hand on the left side of the picture. Hold it beside your face, then lower it. Keep the empty hand low, both feet planted and the camera still.</p>
+<button type="button" id="copy" hidden>Copy motion prompt</button><span id="status" class="feedback" role="status"></span>
+<p>When you preview the motion, watch the lamp rise beside the face on screen left. If you change to a rear view, describe whichever side the lamp occupies in the new picture.</p>
+<a class="main-link" href="https://www.framesprite.com/character?utm_source=fs1202am_github_direction&amp;utm_medium=organic_resource&amp;utm_campaign=workbench_20261202_am&amp;utm_content=signal_bot">Open the FrameSprite character workspace</a></section>
+</main><script>
+const button = document.getElementById('copy');
+const promptText = document.getElementById('prompt');
+const status = document.getElementById('status');
+button.hidden = false;
+button.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(promptText.textContent);
+    status.textContent = 'Prompt copied.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(promptText);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = 'Prompt selected. Use your device’s Copy command.';
+  }
+});
+</script></body></html>
