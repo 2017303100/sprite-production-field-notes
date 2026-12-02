@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fly a dragon behind an arch | FrameSprite layer-order practice</title>
+<meta name="description" content="Pause a real 48-frame flying dragon and swap its order with a transparent stone arch. Compare the same pose in front of and behind a foreground object.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/dragon-arch-layer-order/">
+<meta property="og:title" content="Fly a dragon behind an arch"><meta property="og:description" content="One pose. Two draw orders. Pause the scene and swap the foreground."><meta property="og:type" content="website">
+<meta property="og:url" content="https://2017303100.github.io/sprite-production-field-notes/dragon-arch-layer-order/"><meta property="og:image" content="https://2017303100.github.io/sprite-production-field-notes/dragon-arch-layer-order/cover.png">
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f4f0e7;color:#172c36;font:17px/1.5 system-ui,sans-serif}main{max-width:870px;margin:auto;padding:34px 20px 60px}header a,p a,footer a{color:#225a53;text-underline-offset:.18em}h1{font:700 clamp(2.1rem,7vw,4.5rem)/1.02 Georgia,serif;letter-spacing:-.045em;max-width:14em;margin:.5em 0 .24em}header p{max-width:65ch}section{margin:1.6em 0}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#3d485a;border-radius:10px}.toolbar{padding:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.toolbar button,.cta{appearance:none;background:#183944;border:2px solid #183944;border-radius:7px;color:white;font:600 1rem/1.2 system-ui;padding:10px 16px;cursor:pointer}.toolbar button[aria-pressed=false]{background:transparent;color:#183944}.toolbar button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c96029;outline-offset:3px}.scrub{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}.scrub input{width:100%;min-width:65px;accent-color:#28645a}.order{margin:4px 0 14px;color:#314e53}.cta{display:inline-block;text-decoration:none}h2{font:700 1.65rem Georgia,serif;margin:1.4em 0 .3em}ol{padding-left:1.4em}li{margin:.45em 0}small{color:#456065}footer{border-top:1px solid #a2ada6;padding-top:18px;margin-top:28px}noscript{color:#98290d}
+</style></head><body><main><header><a href="../">FrameSprite field notes</a><h1>Fly a dragon behind an arch</h1>
+<p>Pause on a wing that overlaps the left pillar. Switch the foreground and watch the same pixels disappear behind the stone.</p></header>
+<section aria-label="Interactive draw-order example"><canvas id="scene" width="432" height="238" aria-label="Flying bone dragon, stone arch and distant evening sky">Use the buttons to compare draw order. The dragon occupies the same position in both versions.</canvas>
+<noscript>Enable JavaScript to switch the live layers. The instructions below explain the example.</noscript>
+<div class="toolbar"><button type="button" id="play" disabled>Play flight</button><button type="button" id="behind" aria-pressed="true" disabled>Dragon behind arch</button><button type="button" id="front" aria-pressed="false" disabled>Dragon in front</button></div>
+<div class="scrub"><label for="frame">Frame <output id="number">024</output> / 047</label><input id="frame" type="range" min="0" max="47" value="24" disabled></div>
+<p id="order" class="order" aria-live="polite">Draw order, back to front: sky → dragon → arch.</p></section>
+<h2>Reproduce it with your own character</h2>
+<ol><li>In FrameSprite, choose your character image and an action. For this dragon we used <strong>Fly</strong> and exported <strong>PNG sequence (ZIP)</strong> with transparency.</li>
+<li>In your scene editor, place the sky in the back, the animated dragon in the middle and the arch in front. Leave the opening of the arch transparent; the wings remain visible through it.</li>
+<li>Freeze on a pose that crosses solid stone. Swap just the dragon and arch layers. The same pose now covers the stone. Restore the arch to the front to finish.</li></ol>
+<p>We checked frame 024 at the practice canvas’s 432 × 238 resolution. The dragon has 4,115 pixels with alpha of at least 128. The arch covers 1,693 of those pixels in this placement (41.1%). The export itself remains intact.</p>
+<p><a class="cta" href="https://www.framesprite.com/character?utm_source=fs261202five01_layer_lab&amp;utm_medium=organic_resource&amp;utm_campaign=five01">Open the character workspace</a></p>
+<p><small>The 48 dragon frames come from one FrameSprite export. The sky, stone arch and horizontal travel were drawn or arranged for this exercise. The stacking controls belong to this practice page. If the workspace asks you to log in, use “Log in to your workspace” to continue.</small></p>
+<footer><a href="./dragon-arch-practice.zip" download>Download the offline practice (ZIP)</a></footer></main>
+<script>
+const delays=[83, 84, 83, 83, 125, 84, 83, 83, 125, 84, 83, 83, 84, 125, 83, 83, 84, 125, 83, 83, 84, 125, 83, 83, 84, 83, 125, 83, 84, 83, 125, 83, 84, 83, 125, 83, 84, 83, 83, 125, 84, 83, 83, 125, 84, 83, 83, 125.33299999999963], ends=[];let total=0;for(const duration of delays){total+=duration;ends.push(total);}
+const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'),scrub=document.querySelector('#frame'),number=document.querySelector('#number'),play=document.querySelector('#play'),behind=document.querySelector('#behind'),front=document.querySelector('#front'),order=document.querySelector('#order');
+let running=false,isBehind=true,frame=24,clock=0,last=null,images;
+function load(src){return new Promise((resolve,reject)=>{const i=new Image;i.onload=()=>resolve(i);i.onerror=reject;i.src=src;});}
+function render(){
+  if(!images)return;
+  ctx.clearRect(0,0,432,238);ctx.imageSmoothingEnabled=false;ctx.drawImage(images[0],0,0);
+  const drawDragon=()=>ctx.drawImage(images[1],(frame%8)*176,Math.floor(frame/8)*134,176,134,Math.round(360-520*frame/47),67,176,134);
+  if(isBehind){drawDragon();ctx.drawImage(images[2],0,0);}else{ctx.drawImage(images[2],0,0);drawDragon();}
+  number.value=String(frame).padStart(3,'0');scrub.value=String(frame);
+}
+function setOrder(value){isBehind=value;behind.setAttribute('aria-pressed',String(value));front.setAttribute('aria-pressed',String(!value));order.textContent='Draw order, back to front: '+(value?'sky → dragon → arch.':'sky → arch → dragon.');render();}
+behind.addEventListener('click',()=>setOrder(true));front.addEventListener('click',()=>setOrder(false));
+function toggleRun(on){running=on;last=null;play.textContent=on?'Pause flight':'Play flight';if(on)requestAnimationFrame(step);}
+function step(now){if(!running)return;if(last!==null)clock=(clock+now-last)%total;last=now;frame=ends.findIndex(t=>t>clock);if(frame<0)frame=47;render();requestAnimationFrame(step);}
+play.addEventListener('click',()=>{if(!running)clock=(frame?ends[frame-1]:0);toggleRun(!running);});
+scrub.addEventListener('input',()=>{toggleRun(false);frame=Number(scrub.value);render();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)toggleRun(false);});
+Promise.all(['sky.png','dragon.webp','arch.png'].map(load)).then(value=>{images=value;[play,behind,front,scrub].forEach(x=>x.disabled=false);render();}).catch(()=>{order.textContent='The practice images could not load. If using the ZIP, extract all files to one folder, then open index.html.';});
+</script></body></html>
