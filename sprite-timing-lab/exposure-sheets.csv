@@ -1,0 +1,210 @@
+case,link,group,tick_rate_hz,playback,frame_one_based,pose,start_tick,end_tick_exclusive,hold_ticks,start_ms_rounded,end_ms_rounded,value,measurement,unit
+planted-heel,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#planted-heel,Body mechanics,24,loop,1,Heel strike,0,3,3,0,125,0,Rear heel clearance,px
+planted-heel,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#planted-heel,Body mechanics,24,loop,2,Load the knee,3,6,3,125,250,0,Rear heel clearance,px
+planted-heel,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#planted-heel,Body mechanics,24,loop,3,Heel lifts,6,8,2,250,333.33,2,Rear heel clearance,px
+planted-heel,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#planted-heel,Body mechanics,24,loop,4,Foot passes,8,10,2,333.33,416.67,5,Rear heel clearance,px
+planted-heel,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#planted-heel,Body mechanics,24,loop,5,Leg reaches,10,12,2,416.67,500,3,Rear heel clearance,px
+planted-heel,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#planted-heel,Body mechanics,24,loop,6,Toe lowers,12,14,2,500,583.33,1,Rear heel clearance,px
+sprint-airborne,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#sprint-airborne,Body mechanics,30,loop,1,Lead contact,0,2,2,0,66.67,0,Lowest sole above ground,px
+sprint-airborne,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#sprint-airborne,Body mechanics,30,loop,2,Compress,2,4,2,66.67,133.33,0,Lowest sole above ground,px
+sprint-airborne,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#sprint-airborne,Body mechanics,30,loop,3,Toe push,4,5,1,133.33,166.67,0,Lowest sole above ground,px
+sprint-airborne,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#sprint-airborne,Body mechanics,30,loop,4,First flight,5,7,2,166.67,233.33,3,Lowest sole above ground,px
+sprint-airborne,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#sprint-airborne,Body mechanics,30,loop,5,Legs exchange,7,9,2,233.33,300,6,Lowest sole above ground,px
+sprint-airborne,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#sprint-airborne,Body mechanics,30,loop,6,Reach down,9,10,1,300,333.33,2,Lowest sole above ground,px
+pivot-on-toe,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#pivot-on-toe,Body mechanics,24,once,1,Set the toe,0,3,3,0,125,0,Planted toe relative to tape,px
+pivot-on-toe,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#pivot-on-toe,Body mechanics,24,once,2,Shoulder turns,3,5,2,125,208.33,0,Planted toe relative to tape,px
+pivot-on-toe,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#pivot-on-toe,Body mechanics,24,once,3,Hips cross,5,8,3,208.33,333.33,0,Planted toe relative to tape,px
+pivot-on-toe,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#pivot-on-toe,Body mechanics,24,once,4,Release the toe,8,10,2,333.33,416.67,2,Planted toe relative to tape,px
+pivot-on-toe,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#pivot-on-toe,Body mechanics,24,once,5,Step away,10,13,3,416.67,541.67,5,Planted toe relative to tape,px
+crate-setdown,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#crate-setdown,Body mechanics,24,once,1,Carry high,0,3,3,0,125,8,Crate bottom above floor,px
+crate-setdown,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#crate-setdown,Body mechanics,24,once,2,Bend knees,3,6,3,125,250,5,Crate bottom above floor,px
+crate-setdown,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#crate-setdown,Body mechanics,24,once,3,Lower crate,6,8,2,250,333.33,2,Crate bottom above floor,px
+crate-setdown,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#crate-setdown,Body mechanics,24,once,4,Crate lands,8,11,3,333.33,458.33,0,Crate bottom above floor,px
+crate-setdown,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#crate-setdown,Body mechanics,24,once,5,Fingers open,11,13,2,458.33,541.67,0,Crate bottom above floor,px
+crate-setdown,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#crate-setdown,Body mechanics,24,once,6,Stand up,13,17,4,541.67,708.33,0,Crate bottom above floor,px
+ledge-grip,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ledge-grip,Body mechanics,30,once,1,Reach,0,3,3,0,100,5,Hand distance below ledge,px
+ledge-grip,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ledge-grip,Body mechanics,30,once,2,Stretch,3,5,2,100,166.67,1,Hand distance below ledge,px
+ledge-grip,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ledge-grip,Body mechanics,30,once,3,Catch lip,5,9,4,166.67,300,0,Hand distance below ledge,px
+ledge-grip,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ledge-grip,Body mechanics,30,once,4,Hang settles,9,12,3,300,400,0,Hand distance below ledge,px
+ledge-grip,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ledge-grip,Body mechanics,30,once,5,Elbows bend,12,15,3,400,500,0,Hand distance below ledge,px
+ledge-grip,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ledge-grip,Body mechanics,30,once,6,Hands leave,15,17,2,500,566.67,-2,Hand distance below ledge,px
+ladder-handoff,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ladder-handoff,Body mechanics,24,loop,1,Left hand supports,0,3,3,0,125,1,Hands touching rungs,hands
+ladder-handoff,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ladder-handoff,Body mechanics,24,loop,2,Right hand reaches,3,5,2,125,208.33,1,Hands touching rungs,hands
+ladder-handoff,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ladder-handoff,Body mechanics,24,loop,3,Both hands grip,5,7,2,208.33,291.67,2,Hands touching rungs,hands
+ladder-handoff,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ladder-handoff,Body mechanics,24,loop,4,Left hand releases,7,9,2,291.67,375,1,Hands touching rungs,hands
+ladder-handoff,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ladder-handoff,Body mechanics,24,loop,5,Left hand climbs,9,11,2,375,458.33,1,Hands touching rungs,hands
+ladder-handoff,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ladder-handoff,Body mechanics,24,loop,6,Reset both grips,11,13,2,458.33,541.67,2,Hands touching rungs,hands
+jump-apex,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#jump-apex,Body mechanics,30,once,1,Coil,0,3,3,0,100,0,Sole height above ground,px
+jump-apex,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#jump-apex,Body mechanics,30,once,2,Lift off,3,5,2,100,166.67,4,Sole height above ground,px
+jump-apex,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#jump-apex,Body mechanics,30,once,3,Climb,5,7,2,166.67,233.33,9,Sole height above ground,px
+jump-apex,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#jump-apex,Body mechanics,30,once,4,Tuck at apex,7,10,3,233.33,333.33,11,Sole height above ground,px
+jump-apex,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#jump-apex,Body mechanics,30,once,5,Open on descent,10,12,2,333.33,400,7,Sole height above ground,px
+jump-apex,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#jump-apex,Body mechanics,30,once,6,Touch down,12,14,2,400,466.67,0,Sole height above ground,px
+cloak-followthrough,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#cloak-followthrough,Body mechanics,24,once,1,Pass the mark,0,3,3,0,125,-5,Hem offset from rest,px
+cloak-followthrough,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#cloak-followthrough,Body mechanics,24,once,2,Boot stops,3,5,2,125,208.33,-3,Hem offset from rest,px
+cloak-followthrough,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#cloak-followthrough,Body mechanics,24,once,3,Hem swings ahead,5,8,3,208.33,333.33,4,Hem offset from rest,px
+cloak-followthrough,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#cloak-followthrough,Body mechanics,24,once,4,Hem swings back,8,10,2,333.33,416.67,-2,Hem offset from rest,px
+cloak-followthrough,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#cloak-followthrough,Body mechanics,24,once,5,Fold closes,10,12,2,416.67,500,1,Hem offset from rest,px
+cloak-followthrough,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#cloak-followthrough,Body mechanics,24,once,6,At rest,12,15,3,500,625,0,Hem offset from rest,px
+idle-breath,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#idle-breath,Rhythm and loops,24,loop,1,Rest,0,7,7,0,291.67,0,Collar height above rest,px
+idle-breath,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#idle-breath,Rhythm and loops,24,loop,2,Ribs lift,7,13,6,291.67,541.67,1,Collar height above rest,px
+idle-breath,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#idle-breath,Rhythm and loops,24,loop,3,Collar high,13,16,3,541.67,666.67,2,Collar height above rest,px
+idle-breath,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#idle-breath,Rhythm and loops,24,loop,4,Exhale,16,22,6,666.67,916.67,1,Collar height above rest,px
+idle-breath,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#idle-breath,Rhythm and loops,24,loop,5,Return,22,24,2,916.67,1000,0,Collar height above rest,px
+blink-reopen,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#blink-reopen,Rhythm and loops,30,once,1,Watching,0,4,4,0,133.33,5,Visible eye opening,px
+blink-reopen,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#blink-reopen,Rhythm and loops,30,once,2,Lid falls,4,5,1,133.33,166.67,2,Visible eye opening,px
+blink-reopen,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#blink-reopen,Rhythm and loops,30,once,3,Closed,5,7,2,166.67,233.33,0,Visible eye opening,px
+blink-reopen,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#blink-reopen,Rhythm and loops,30,once,4,Lid lifts,7,9,2,233.33,300,1,Visible eye opening,px
+blink-reopen,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#blink-reopen,Rhythm and loops,30,once,5,Half open,9,11,2,300,366.67,3,Visible eye opening,px
+blink-reopen,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#blink-reopen,Rhythm and loops,30,once,6,Watching again,11,15,4,366.67,500,5,Visible eye opening,px
+wing-downstroke,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#wing-downstroke,Rhythm and loops,24,loop,1,Wings fold up,0,3,3,0,125,7,Wingtip relative to shoulder,px
+wing-downstroke,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#wing-downstroke,Rhythm and loops,24,loop,2,Crest,3,5,2,125,208.33,10,Wingtip relative to shoulder,px
+wing-downstroke,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#wing-downstroke,Rhythm and loops,24,loop,3,Drive down,5,6,1,208.33,250,1,Wingtip relative to shoulder,px
+wing-downstroke,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#wing-downstroke,Rhythm and loops,24,loop,4,Low spread,6,9,3,250,375,-7,Wingtip relative to shoulder,px
+wing-downstroke,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#wing-downstroke,Rhythm and loops,24,loop,5,Fold to recover,9,11,2,375,458.33,-2,Wingtip relative to shoulder,px
+wing-downstroke,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#wing-downstroke,Rhythm and loops,24,loop,6,Rise,11,14,3,458.33,583.33,4,Wingtip relative to shoulder,px
+tail-phase,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#tail-phase,Rhythm and loops,30,once,1,Face left,0,3,3,0,100,-7,Tail tip from centerline,px
+tail-phase,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#tail-phase,Rhythm and loops,30,once,2,Torso pivots,3,5,2,100,166.67,-7,Tail tip from centerline,px
+tail-phase,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#tail-phase,Rhythm and loops,30,once,3,Tail trails,5,8,3,166.67,266.67,-4,Tail tip from centerline,px
+tail-phase,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#tail-phase,Rhythm and loops,30,once,4,Tip crosses,8,10,2,266.67,333.33,2,Tail tip from centerline,px
+tail-phase,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#tail-phase,Rhythm and loops,30,once,5,Tip overshoots,10,13,3,333.33,433.33,8,Tail tip from centerline,px
+tail-phase,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#tail-phase,Rhythm and loops,30,once,6,Tail settles,13,15,2,433.33,500,5,Tail tip from centerline,px
+four-beat-dance,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#four-beat-dance,Rhythm and loops,24,loop,1,Step left,0,8,8,0,333.33,-12,Torso lean,deg
+four-beat-dance,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#four-beat-dance,Rhythm and loops,24,loop,2,Gather left,8,12,4,333.33,500,-3,Torso lean,deg
+four-beat-dance,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#four-beat-dance,Rhythm and loops,24,loop,3,Clap high,12,18,6,500,750,0,Torso lean,deg
+four-beat-dance,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#four-beat-dance,Rhythm and loops,24,loop,4,Arms open,18,24,6,750,1000,4,Torso lean,deg
+four-beat-dance,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#four-beat-dance,Rhythm and loops,24,loop,5,Step right,24,32,8,1000,1333.33,12,Torso lean,deg
+four-beat-dance,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#four-beat-dance,Rhythm and loops,24,loop,6,Gather right,32,36,4,1333.33,1500,3,Torso lean,deg
+four-beat-dance,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#four-beat-dance,Rhythm and loops,24,loop,7,Clap low,36,41,5,1500,1708.33,0,Torso lean,deg
+four-beat-dance,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#four-beat-dance,Rhythm and loops,24,loop,8,Reset,41,48,7,1708.33,2000,-2,Torso lean,deg
+torch-flicker,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#torch-flicker,Rhythm and loops,24,loop,1,Steady wick,0,5,5,0,208.33,6,Visible flame height,px
+torch-flicker,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#torch-flicker,Rhythm and loops,24,loop,2,First flare,5,7,2,208.33,291.67,10,Visible flame height,px
+torch-flicker,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#torch-flicker,Rhythm and loops,24,loop,3,Fold left,7,10,3,291.67,416.67,7,Visible flame height,px
+torch-flicker,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#torch-flicker,Rhythm and loops,24,loop,4,Low pocket,10,12,2,416.67,500,4,Visible flame height,px
+torch-flicker,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#torch-flicker,Rhythm and loops,24,loop,5,Second flare,12,15,3,500,625,9,Visible flame height,px
+torch-flicker,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#torch-flicker,Rhythm and loops,24,loop,6,Short tongue,15,17,2,625,708.33,7,Visible flame height,px
+torch-flicker,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#torch-flicker,Rhythm and loops,24,loop,7,Ember,17,21,4,708.33,875,5,Visible flame height,px
+wheel-alias,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#wheel-alias,Rhythm and loops,12,loop,1,Tape at zero,0,1,1,0,83.33,0,Marked spoke angle,deg
+wheel-alias,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#wheel-alias,Rhythm and loops,12,loop,2,Tape at sixty,1,2,1,83.33,166.67,60,Marked spoke angle,deg
+wheel-alias,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#wheel-alias,Rhythm and loops,12,loop,3,Tape at one-twenty,2,3,1,166.67,250,120,Marked spoke angle,deg
+wheel-alias,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#wheel-alias,Rhythm and loops,12,loop,4,Tape at half-turn,3,4,1,250,333.33,180,Marked spoke angle,deg
+wheel-alias,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#wheel-alias,Rhythm and loops,12,loop,5,Tape at two-forty,4,5,1,333.33,416.67,240,Marked spoke angle,deg
+wheel-alias,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#wheel-alias,Rhythm and loops,12,loop,6,Tape at three hundred,5,6,1,416.67,500,300,Marked spoke angle,deg
+seam-hold,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#seam-hold,Rhythm and loops,24,loop,1,Low opening,0,3,3,0,125,0,Float height above dock,px
+seam-hold,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#seam-hold,Rhythm and loops,24,loop,2,Rises,3,5,2,125,208.33,2,Float height above dock,px
+seam-hold,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#seam-hold,Rhythm and loops,24,loop,3,High,5,7,2,208.33,291.67,4,Float height above dock,px
+seam-hold,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#seam-hold,Rhythm and loops,24,loop,4,Drops,7,9,2,291.67,375,2,Float height above dock,px
+seam-hold,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#seam-hold,Rhythm and loops,24,loop,5,Low closing,9,12,3,375,500,0,Float height above dock,px
+godot-relative-holds,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#godot-relative-holds,Engine clocks,12,once,1,Grip,0,1,1,0,83.33,0,Lever tooth engaged,index
+godot-relative-holds,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#godot-relative-holds,Engine clocks,12,once,2,Pull,1,3,2,83.33,250,1,Lever tooth engaged,index
+godot-relative-holds,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#godot-relative-holds,Engine clocks,12,once,3,Latch engages,3,7,4,250,583.33,2,Lever tooth engaged,index
+godot-relative-holds,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#godot-relative-holds,Engine clocks,12,once,4,Release,7,8,1,583.33,666.67,3,Lever tooth engaged,index
+godot-speed-scale,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#godot-speed-scale,Engine clocks,20,once,1,Flag down,0,2,2,0,100,0,Signal flag angle,deg
+godot-speed-scale,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#godot-speed-scale,Engine clocks,20,once,2,Lift,2,4,2,100,200,35,Signal flag angle,deg
+godot-speed-scale,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#godot-speed-scale,Engine clocks,20,once,3,Flag upright,4,7,3,200,350,85,Signal flag angle,deg
+godot-speed-scale,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#godot-speed-scale,Engine clocks,20,once,4,Lower,7,9,2,350,450,40,Signal flag angle,deg
+godot-speed-scale,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#godot-speed-scale,Engine clocks,20,once,5,At side,9,10,1,450,500,0,Signal flag angle,deg
+physics-tick-window,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#physics-tick-window,Engine clocks,60,once,1,Prepare,0,5,5,0,83.33,0,Contact enabled,0/1
+physics-tick-window,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#physics-tick-window,Engine clocks,60,once,2,Reach,5,7,2,83.33,116.67,0,Contact enabled,0/1
+physics-tick-window,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#physics-tick-window,Engine clocks,60,once,3,Touch switch,7,10,3,116.67,166.67,1,Contact enabled,0/1
+physics-tick-window,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#physics-tick-window,Engine clocks,60,once,4,Retract,10,14,4,166.67,233.33,0,Contact enabled,0/1
+physics-tick-window,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#physics-tick-window,Engine clocks,60,once,5,Rest,14,16,2,233.33,266.67,0,Contact enabled,0/1
+raf-wall-clock,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#raf-wall-clock,Engine clocks,10,loop,1,Closed,0,2,2,0,200,0,Beacon shutter opening,px
+raf-wall-clock,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#raf-wall-clock,Engine clocks,10,loop,2,Half open,2,3,1,200,300,3,Beacon shutter opening,px
+raf-wall-clock,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#raf-wall-clock,Engine clocks,10,loop,3,Open,3,5,2,300,500,6,Beacon shutter opening,px
+raf-wall-clock,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#raf-wall-clock,Engine clocks,10,loop,4,Close,5,6,1,500,600,2,Beacon shutter opening,px
+hitch-crossing,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#hitch-crossing,Engine clocks,60,once,1,Wind back,0,5,5,0,83.33,0,Bell striker touching,0/1
+hitch-crossing,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#hitch-crossing,Engine clocks,60,once,2,Swing forward,5,7,2,83.33,116.67,0,Bell striker touching,0/1
+hitch-crossing,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#hitch-crossing,Engine clocks,60,once,3,Bell contact,7,8,1,116.67,133.33,1,Bell striker touching,0/1
+hitch-crossing,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#hitch-crossing,Engine clocks,60,once,4,Bounce clear,8,11,3,133.33,183.33,0,Bell striker touching,0/1
+hitch-crossing,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#hitch-crossing,Engine clocks,60,once,5,Rest,11,14,3,183.33,233.33,0,Bell striker touching,0/1
+reverse-scrub,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#reverse-scrub,Engine clocks,24,once,1,Park,0,3,3,0,125,0,Dial needle,deg
+reverse-scrub,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#reverse-scrub,Engine clocks,24,once,2,Dial sweeps,3,5,2,125,208.33,28,Dial needle,deg
+reverse-scrub,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#reverse-scrub,Engine clocks,24,once,3,Needle at detent,5,8,3,208.33,333.33,45,Dial needle,deg
+reverse-scrub,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#reverse-scrub,Engine clocks,24,once,4,Needle releases,8,10,2,333.33,416.67,30,Dial needle,deg
+clock-wrap,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#clock-wrap,Engine clocks,20,loop,1,Scan left,0,2,2,0,100,0,Scanner column,px
+clock-wrap,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#clock-wrap,Engine clocks,20,loop,2,Middle band,2,5,3,100,250,4,Scanner column,px
+clock-wrap,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#clock-wrap,Engine clocks,20,loop,3,Scan right,5,7,2,250,350,8,Scanner column,px
+clock-wrap,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#clock-wrap,Engine clocks,20,loop,4,Return band,7,8,1,350,400,3,Scanner column,px
+pause-resume,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#pause-resume,Engine clocks,20,once,1,Bridge shut,0,2,2,0,100,0,Bridge angle,deg
+pause-resume,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#pause-resume,Engine clocks,20,once,2,Chain takes load,2,4,2,100,200,5,Bridge angle,deg
+pause-resume,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#pause-resume,Engine clocks,20,once,3,Bridge halfway,4,8,4,200,400,45,Bridge angle,deg
+pause-resume,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#pause-resume,Engine clocks,20,once,4,Bridge high,8,11,3,400,550,75,Bridge angle,deg
+pause-resume,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#pause-resume,Engine clocks,20,once,5,Bridge open,11,13,2,550,650,90,Bridge angle,deg
+png-sidecar,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#png-sidecar,Export and delivery,12,once,1,Stamp high,0,1,1,0,83.33,6,Stamp height above paper,px
+png-sidecar,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#png-sidecar,Export and delivery,12,once,2,Plunger down,1,3,2,83.33,250,2,Stamp height above paper,px
+png-sidecar,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#png-sidecar,Export and delivery,12,once,3,Ink on paper,3,7,4,250,583.33,0,Stamp height above paper,px
+png-sidecar,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#png-sidecar,Export and delivery,12,once,4,Plunger lifts,7,8,1,583.33,666.67,3,Stamp height above paper,px
+gif-centiseconds,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#gif-centiseconds,Export and delivery,24,once,1,Sector A,0,1,1,0,41.67,0,Spinner sector,index
+gif-centiseconds,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#gif-centiseconds,Export and delivery,24,once,2,Sector B,1,2,1,41.67,83.33,1,Spinner sector,index
+gif-centiseconds,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#gif-centiseconds,Export and delivery,24,once,3,Sector C,2,3,1,83.33,125,2,Spinner sector,index
+gif-centiseconds,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#gif-centiseconds,Export and delivery,24,once,4,Sector D,3,4,1,125,166.67,3,Spinner sector,index
+gif-centiseconds,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#gif-centiseconds,Export and delivery,24,once,5,Sector E,4,5,1,166.67,208.33,4,Spinner sector,index
+gif-centiseconds,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#gif-centiseconds,Export and delivery,24,once,6,Sector F,5,6,1,208.33,250,5,Spinner sector,index
+apng-rational-delay,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#apng-rational-delay,Export and delivery,30,once,1,Pinprick,0,1,1,0,33.33,1,Bubble radius,px
+apng-rational-delay,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#apng-rational-delay,Export and delivery,30,once,2,Swells,1,3,2,33.33,100,3,Bubble radius,px
+apng-rational-delay,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#apng-rational-delay,Export and delivery,30,once,3,Full bubble,3,6,3,100,200,5,Bubble radius,px
+apng-rational-delay,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#apng-rational-delay,Export and delivery,30,once,4,Bursts,6,7,1,200,233.33,7,Bubble radius,px
+twelve-to-thirty,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#twelve-to-thirty,Export and delivery,12,once,1,Gate shut,0,1,1,0,83.33,0,Gate opening,px
+twelve-to-thirty,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#twelve-to-thirty,Export and delivery,12,once,2,First crack,1,2,1,83.33,166.67,2,Gate opening,px
+twelve-to-thirty,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#twelve-to-thirty,Export and delivery,12,once,3,Halfway,2,3,1,166.67,250,5,Gate opening,px
+twelve-to-thirty,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#twelve-to-thirty,Export and delivery,12,once,4,Gate open,3,4,1,250,333.33,8,Gate opening,px
+ping-pong-endpoints,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ping-pong-endpoints,Export and delivery,12,loop,1,Far left,0,1,1,0,83.33,-6,Pendulum horizontal offset,px
+ping-pong-endpoints,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ping-pong-endpoints,Export and delivery,12,loop,2,Mid left,1,2,1,83.33,166.67,-3,Pendulum horizontal offset,px
+ping-pong-endpoints,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ping-pong-endpoints,Export and delivery,12,loop,3,Vertical,2,3,1,166.67,250,0,Pendulum horizontal offset,px
+ping-pong-endpoints,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ping-pong-endpoints,Export and delivery,12,loop,4,Mid right,3,4,1,250,333.33,3,Pendulum horizontal offset,px
+ping-pong-endpoints,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ping-pong-endpoints,Export and delivery,12,loop,5,Far right,4,5,1,333.33,416.67,6,Pendulum horizontal offset,px
+ping-pong-endpoints,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ping-pong-endpoints,Export and delivery,12,loop,6,Returns right,5,6,1,416.67,500,3,Pendulum horizontal offset,px
+ping-pong-endpoints,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ping-pong-endpoints,Export and delivery,12,loop,7,Returns center,6,7,1,500,583.33,0,Pendulum horizontal offset,px
+ping-pong-endpoints,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#ping-pong-endpoints,Export and delivery,12,loop,8,Returns left,7,8,1,583.33,666.67,-3,Pendulum horizontal offset,px
+trimmed-atlas,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#trimmed-atlas,Export and delivery,24,once,1,Lamp off,0,2,2,0,83.33,0,Lamp brightness level,level
+trimmed-atlas,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#trimmed-atlas,Export and delivery,24,once,2,Filament warms,2,4,2,83.33,166.67,1,Lamp brightness level,level
+trimmed-atlas,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#trimmed-atlas,Export and delivery,24,once,3,Bright hold,4,8,4,166.67,333.33,3,Lamp brightness level,level
+trimmed-atlas,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#trimmed-atlas,Export and delivery,24,once,4,Filament cools,8,10,2,333.33,416.67,1,Lamp brightness level,level
+trimmed-atlas,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#trimmed-atlas,Export and delivery,24,once,5,Dark,10,12,2,416.67,500,0,Lamp brightness level,level
+numbered-files,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#numbered-files,Export and delivery,12,once,1,Take 1,0,1,1,0,83.33,0,Drawer opening,px
+numbered-files,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#numbered-files,Export and delivery,12,once,2,Take 2,1,2,1,83.33,166.67,2,Drawer opening,px
+numbered-files,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#numbered-files,Export and delivery,12,once,3,Take 9,2,3,1,166.67,250,6,Drawer opening,px
+numbered-files,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#numbered-files,Export and delivery,12,once,4,Take 10,3,6,3,250,500,9,Drawer opening,px
+poster-vs-first-exposure,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#poster-vs-first-exposure,Export and delivery,24,once,1,Bud closed,0,4,4,0,166.67,2,Flower width,px
+poster-vs-first-exposure,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#poster-vs-first-exposure,Export and delivery,24,once,2,Petals part,4,7,3,166.67,291.67,4,Flower width,px
+poster-vs-first-exposure,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#poster-vs-first-exposure,Export and delivery,24,once,3,Bloom open,7,12,5,291.67,500,9,Flower width,px
+poster-vs-first-exposure,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#poster-vs-first-exposure,Export and delivery,24,once,4,Petals settle,12,15,3,500,625,8,Flower width,px
+button-acknowledgement,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#button-acknowledgement,Interactive feedback,60,once,1,Press acknowledged,0,2,2,0,33.33,2,Button face depression,px
+button-acknowledgement,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#button-acknowledgement,Interactive feedback,60,once,2,Button bottoms out,2,5,3,33.33,83.33,3,Button face depression,px
+button-acknowledgement,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#button-acknowledgement,Interactive feedback,60,once,3,Spring returns,5,8,3,83.33,133.33,1,Button face depression,px
+button-acknowledgement,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#button-acknowledgement,Interactive feedback,60,once,4,Button free,8,11,3,133.33,183.33,0,Button face depression,px
+coin-pickup,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#coin-pickup,Interactive feedback,30,once,1,Coin collected,0,1,1,0,33.33,100,Coin outline opacity,%
+coin-pickup,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#coin-pickup,Interactive feedback,30,once,2,Outline shrinks,1,3,2,33.33,100,65,Coin outline opacity,%
+coin-pickup,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#coin-pickup,Interactive feedback,30,once,3,Coin gone,3,5,2,100,166.67,0,Coin outline opacity,%
+coin-pickup,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#coin-pickup,Interactive feedback,30,once,4,Sparkle crest,5,8,3,166.67,266.67,0,Coin outline opacity,%
+coin-pickup,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#coin-pickup,Interactive feedback,30,once,5,Sparkle fades,8,11,3,266.67,366.67,0,Coin outline opacity,%
+telegraph-release,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#telegraph-release,Interactive feedback,30,once,1,Tell appears,0,4,4,0,133.33,3,Charge ring radius,px
+telegraph-release,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#telegraph-release,Interactive feedback,30,once,2,Ring widens,4,8,4,133.33,266.67,6,Charge ring radius,px
+telegraph-release,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#telegraph-release,Interactive feedback,30,once,3,Ring holds,8,12,4,266.67,400,8,Charge ring radius,px
+telegraph-release,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#telegraph-release,Interactive feedback,30,once,4,Release,12,14,2,400,466.67,2,Charge ring radius,px
+telegraph-release,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#telegraph-release,Interactive feedback,30,once,5,Afterglow,14,17,3,466.67,566.67,1,Charge ring radius,px
+impact-freeze,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#impact-freeze,Interactive feedback,60,once,1,Approach,0,3,3,0,50,0,Glove overlap with training pad,px
+impact-freeze,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#impact-freeze,Interactive feedback,60,once,2,First contact,3,4,1,50,66.67,1,Glove overlap with training pad,px
+impact-freeze,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#impact-freeze,Interactive feedback,60,once,3,Pad compresses,4,7,3,66.67,116.67,3,Glove overlap with training pad,px
+impact-freeze,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#impact-freeze,Interactive feedback,60,once,4,Glove recoils,7,9,2,116.67,150,0,Glove overlap with training pad,px
+impact-freeze,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#impact-freeze,Interactive feedback,60,once,5,Return guard,9,13,4,150,216.67,0,Glove overlap with training pad,px
+charge-threshold,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#charge-threshold,Interactive feedback,60,once,1,Charge starts,0,4,4,0,66.67,1,Meter segments lit,segments
+charge-threshold,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#charge-threshold,Interactive feedback,60,once,2,Charge rises,4,8,4,66.67,133.33,2,Meter segments lit,segments
+charge-threshold,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#charge-threshold,Interactive feedback,60,once,3,Nearly ready,8,12,4,133.33,200,3,Meter segments lit,segments
+charge-threshold,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#charge-threshold,Interactive feedback,60,once,4,Full charge,12,18,6,200,300,4,Meter segments lit,segments
+invulnerability-return,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#invulnerability-return,Interactive feedback,20,once,1,Shield strong,0,3,3,0,150,100,Shield outline opacity,%
+invulnerability-return,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#invulnerability-return,Interactive feedback,20,once,2,Shield soft,3,5,2,150,250,55,Shield outline opacity,%
+invulnerability-return,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#invulnerability-return,Interactive feedback,20,once,3,Last outline,5,8,3,250,400,20,Shield outline opacity,%
+invulnerability-return,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#invulnerability-return,Interactive feedback,20,once,4,Shield gone,8,11,3,400,550,0,Shield outline opacity,%
+dialogue-mouth,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#dialogue-mouth,Interactive feedback,25,once,1,First syllable,0,3,3,0,120,3,Mouth aperture,px
+dialogue-mouth,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#dialogue-mouth,Interactive feedback,25,once,2,Narrow vowel,3,5,2,120,200,1,Mouth aperture,px
+dialogue-mouth,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#dialogue-mouth,Interactive feedback,25,once,3,Second syllable,5,8,3,200,320,4,Mouth aperture,px
+dialogue-mouth,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#dialogue-mouth,Interactive feedback,25,once,4,Pause closed,8,13,5,320,520,0,Mouth aperture,px
+dialogue-mouth,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#dialogue-mouth,Interactive feedback,25,once,5,Next syllable,13,16,3,520,640,3,Mouth aperture,px
+dialogue-mouth,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#dialogue-mouth,Interactive feedback,25,once,6,Rest,16,18,2,640,720,0,Mouth aperture,px
+success-checkmark,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#success-checkmark,Interactive feedback,30,once,1,Stroke starts,0,2,2,0,66.67,15,Checkmark stroke drawn,%
+success-checkmark,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#success-checkmark,Interactive feedback,30,once,2,Short arm complete,2,4,2,66.67,133.33,40,Checkmark stroke drawn,%
+success-checkmark,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#success-checkmark,Interactive feedback,30,once,3,Long arm extends,4,7,3,133.33,233.33,75,Checkmark stroke drawn,%
+success-checkmark,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#success-checkmark,Interactive feedback,30,once,4,Check complete,7,13,6,233.33,433.33,100,Checkmark stroke drawn,%
+success-checkmark,https://2017303100.github.io/sprite-production-field-notes/sprite-timing-lab/#success-checkmark,Interactive feedback,30,once,5,Message dismissed,13,14,1,433.33,466.67,0,Checkmark stroke drawn,%
