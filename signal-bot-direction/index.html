@@ -46,6 +46,13 @@
 <p><a href="signal-bot-mirrored-test.png" download>Download the deliberately mirrored test PNG</a>. It is a horizontal flip of the original drawing. Both samples are still images.</p>
 <p class="lamp-hint" id="lamp-limits">Use matching framing and transparent backgrounds. A smaller percentage from the top means a higher position. Cropping or moving the camera changes the coordinates. Other amber objects, a changed palette, or a patch near the middle can make the side uncertain. This check identifies a color patch, so use the picture to confirm which hand holds it. Maximum 16 MiB and 4,096 pixels per side.</p>
 </section>
+<section id="godot-filter-lab" aria-labelledby="filter-heading">
+<h2 id="filter-heading">Why does this pixel sprite soften in Godot?</h2>
+<p>Run the same 64 × 64 Signal Bot side by side at 4×. The left sprite uses Nearest filtering and the right uses Linear. Start paused and look at the edge of the lamp. Then step both sprites a quarter pixel at a time or play the same horizontal motion on both sides.</p>
+<figure><img src="godot-filter-preview.png" loading="lazy" width="880" height="530" alt="Godot running the still comparison. The left lamp has a sharp stepped edge, and the same lamp on the right has a softer edge."><figcaption>Captured from the running Godot project at its native 880 × 530 window size. Both panels move the same still drawing.</figcaption></figure>
+<p><a href="signal-bot-godot-filter-lab.zip" download>Download the Godot 4 sprite filtering lab (ZIP)</a>. Unzip it, import <code>project.godot</code>, then press F5. The project includes its PNG and runs offline.</p>
+<p>In our Godot 4.7.2 capture, the first 0.25-pixel step changed no pixels in the Nearest sprite area and 11,013 in the matching Linear area. The camera and viewport stayed fixed throughout. If your own sprite softens with both filters, repeat the test at the native viewport size before testing camera movement.</p>
+</section>
 <script type="module" src="lamp-check.js"></script>
 </main><script>
 const button = document.getElementById('copy');
