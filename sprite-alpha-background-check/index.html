@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprite PNG Alpha Checker | Sprite Production Field Notes</title>
+<meta name="description" content="Open a sprite PNG and compare it on light and dark backgrounds. Check the actual alpha counts and see whether a preview baked the backdrop into the image.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/sprite-alpha-background-check/">
+<link rel="stylesheet" href="../publication.css">
+<style>
+.controls,.boards{display:flex;gap:1rem;flex-wrap:wrap}.controls{align-items:center;margin-block:1rem}.boards figure{flex:1 1 12rem;margin:0}.boards canvas{display:block;width:100%;height:auto;max-height:24rem;object-fit:contain;image-rendering:pixelated;border:1px solid #8b9b93}.boards figure:last-child canvas{background:#deded3}.boards figure:first-child canvas{background:#101b29}button,input{font:inherit}button{padding:.35rem .7rem}output{display:block;min-height:1.6em;font-weight:650;margin-block:1rem}figcaption{margin-top:.4rem}
+</style>
+</head>
+<body>
+<header><a href="../">Sprite Production Field Notes</a></header>
+<main>
+<article>
+<h1>Does my sprite PNG actually have a transparent background?</h1>
+<p>Open the delivered file and compare it on two different backdrops. A render with the backdrop baked in can look identical on the original review color, even if every pixel in the delivered artwork is opaque.</p>
+<p>Choose a PNG to inspect the full image at its original size. The previews may be scaled to fit the page. Your file is decoded in your browser. For an animated PNG, the checker shows a single decoded image.</p>
+<div class="controls">
+<label for="png">Sprite PNG</label>
+<input id="png" type="file" accept=".png,image/png">
+<button id="source" type="button">Transparent example</button>
+<button id="baked" type="button">Baked example</button>
+</div>
+<output id="result" aria-live="polite"></output>
+<div class="boards">
+<figure><canvas id="dark" role="img" aria-label="Sprite over a dark blue backdrop"></canvas><figcaption>Dark blue · #101b29</figcaption></figure>
+<figure><canvas id="light" role="img" aria-label="Sprite over a light backdrop"></canvas><figcaption>Light · #deded3</figcaption></figure>
+</div>
+<h2>Read the result</h2>
+<ul>
+<li>Fully transparent pixels have alpha 0. Sample pixels outside the sprite if you expect this particular region to show through.</li>
+<li>Partially transparent pixels have alpha 1–254. They may contain anti-aliasing, a glow or a soft mask.</li>
+<li>If all pixels have alpha 255 and you expected a cutout, reopen the pre-composite art and export the sprite layer with transparency. This result alone cannot identify how or when the backdrop was baked.</li>
+</ul>
+<h2>Compare two files that appear identical on dark blue</h2>
+<p>Choose the transparent example. It contains a 14 × 14 opaque core and two 14-pixel soft edge rows in a 24 × 24 canvas. The expected report is 352 clear, 28 partial and 196 opaque pixels. Choose the baked example. On dark blue the pictures match. The baked example still shows its dark blue square on the light backdrop and reports 576 opaque pixels. This example tests decoded pixel coverage and does not measure the blend settings of your game engine.</p>
+<p>If the preview changes with the background but the edge still has a fringe, inspect the partial-alpha edge pixels and your engine’s blend settings. Keep the transparent PNG beside a reference background used only for review.</p>
+<p>After verifying the file, you can pack it with other frames. <a href="https://www.framesprite.com/tools/sprite-sheet?utm_source=sprite_production_field_notes&amp;utm_medium=referral&amp;utm_campaign=sprite_alpha_background_check">Open the FrameSprite sprite sheet maker</a></p>
+<h2>Technical references</h2>
+<ul><li>PNG defines alpha independently from the color samples. <a href="https://www.w3.org/TR/png-3/#6AlphaRepresentation">PNG specification</a></li>
+<li>Canvas exposes decoded pixel channels as image data. <a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData">Canvas getImageData</a></li></ul>
+</article>
+</main>
+<script>
+const result = document.querySelector('#result');
+const input = document.querySelector('#png');
+const boards = [
+  [document.querySelector('#dark'), '#101b29'],
+  [document.querySelector('#light'), '#deded3']
+];
+let revision = 0;
+
+function makeCanvas(width, height) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  return canvas;
+}
+
+function countAlpha(pixels) {
+  const counts = { clear: 0, partial: 0, opaque: 0 };
+  for (let i = 3; i < pixels.length; i += 4) {
+    const alpha = pixels[i];
+    if (alpha === 0) counts.clear += 1;
+    else if (alpha === 255) counts.opaque += 1;
+    else counts.partial += 1;
+  }
+  return counts;
+}
+
+function pngDimensions(bytes) {
+  if (bytes.length < 24 || [137, 80, 78, 71, 13, 10, 26, 10].some((value, i) => bytes[i] !== value)
+      || String.fromCharCode(...bytes.slice(12, 16)) !== 'IHDR') {
+    throw new Error('Choose a valid PNG image.');
+  }
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const width = view.getUint32(16);
+  const height = view.getUint32(20);
+  if (!width || !height || width > 8192 || height > 8192 || width * height > 16000000) {
+    throw new Error('Choose a PNG under 16 million pixels with sides at most 8,192 pixels.');
+  }
+  return { width, height };
+}
+
+function paint(image, label) {
+  const { width, height } = image;
+  const raw = makeCanvas(width, height);
+  const context = raw.getContext('2d', { willReadFrequently: true });
+  context.drawImage(image, 0, 0);
+  const counts = countAlpha(context.getImageData(0, 0, width, height).data);
+  const scale = Math.min(1, 512 / Math.max(width, height));
+  for (const [board, background] of boards) {
+    board.width = Math.max(1, Math.round(width * scale));
+    board.height = Math.max(1, Math.round(height * scale));
+    const ctx = board.getContext('2d');
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, board.width, board.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(raw, 0, 0, board.width, board.height);
+  }
+  result.textContent = label + ' · ' + width + ' × ' + height + ' · ' + counts.clear.toLocaleString() +
+    ' clear · ' + counts.partial.toLocaleString() + ' partial · ' + counts.opaque.toLocaleString() + ' opaque';
+}
+
+function showExample(baked) {
+  revision += 1;
+  input.value = '';
+  const drawing = makeCanvas(24, 24);
+  const ctx = drawing.getContext('2d');
+  if (baked) {
+    ctx.fillStyle = '#101b29';
+    ctx.fillRect(0, 0, 24, 24);
+  }
+  ctx.fillStyle = '#f1bd64';
+  ctx.fillRect(5, 5, 14, 14);
+  ctx.fillStyle = 'rgba(241,189,100,0.5)';
+  ctx.fillRect(5, 4, 14, 1);
+  ctx.fillRect(5, 19, 14, 1);
+  paint(drawing, baked ? 'Baked example' : 'Transparent example');
+}
+
+input.addEventListener('change', async () => {
+  const file = input.files[0];
+  if (!file) return;
+  const ownRevision = ++revision;
+  result.textContent = 'Reading PNG…';
+  try {
+    if (file.size > 32 * 1024 * 1024) throw new Error('Choose a PNG under 32 MB.');
+    const dimensions = pngDimensions(new Uint8Array(await file.slice(0, 24).arrayBuffer()));
+    const image = await createImageBitmap(file);
+    try {
+      if (image.width !== dimensions.width || image.height !== dimensions.height) {
+        throw new Error('The PNG dimensions differ from the decoded image.');
+      }
+      if (ownRevision === revision) paint(image, file.name);
+    } finally {
+      image.close();
+    }
+  } catch (error) {
+    if (ownRevision === revision) result.textContent = error.message || 'Could not read this PNG.';
+  }
+});
+
+document.querySelector('#source').addEventListener('click', () => showExample(false));
+document.querySelector('#baked').addEventListener('click', () => showExample(true));
+showExample(false);
+</script>
+</body>
+</html>
