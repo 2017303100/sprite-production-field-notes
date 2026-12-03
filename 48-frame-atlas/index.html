@@ -45,11 +45,18 @@
   <p><a href="dragon-48-preview.webp">Open a smaller preview of the complete atlas</a> to check the frame order. The download uses transparent gutters. Engines that use linear filtering or mipmaps may need copied edge pixels or more separation. Choose those settings for the target game before committing to the one-page layout. The JSON lists frame durations in milliseconds and top-left pixel coordinates.</p>
   <p><a href="../godot-character-facing/">Run the same dragon animation in Godot</a> to see how a character can keep its facing direction when the arrow key is released. The project includes its own sprite sheet.</p>
 <h2>Try another animation</h2>
-  <p><a href="https://www.framesprite.com/character?utm_source=fs261203am_gh_atlas&amp;utm_medium=organic_resource&amp;utm_campaign=atlas03">Create a sequence from your own character in FrameSprite</a>. Once you have your PNGs, measure their common crop and enter the dimensions in the <a href="https://www.framesprite.com/tools/sprite-sheet-size-calculator">sprite sheet size calculator</a>.</p>
+  <p><a id="workspace" href="https://www.framesprite.com/character?utm_source=fs261203am_gh_atlas&amp;utm_medium=organic_resource&amp;utm_campaign=atlas03">Create a sequence from your own character in FrameSprite</a>. Once you have your PNGs, measure their common crop and enter the dimensions in the <a href="https://www.framesprite.com/tools/sprite-sheet-size-calculator">sprite sheet size calculator</a>.</p>
   <p><small>Measured by the FrameSprite team using the public bone dragon Fly sequence.</small></p>
 </main>
 <script>
 const slider = document.getElementById('gutter');
+if (new URLSearchParams(location.search).get('from') === 'youtube-padding') {
+  const target = document.getElementById('workspace');
+  const destination = new URL(target.href);
+  destination.searchParams.set('utm_source', 'fs261203am_yt_padding');
+  destination.searchParams.set('utm_medium', 'organic_video');
+  target.href = destination.href;
+}
 const label = document.getElementById('pad');
 const result = document.getElementById('result');
 slider.addEventListener('input', () => {
