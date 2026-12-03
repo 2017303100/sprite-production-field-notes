@@ -4,6 +4,14 @@ const silhouette = document.querySelector('#sil');
 const backdrop = document.querySelector('#dark');
 const tray = document.querySelector('#tray');
 const sample = document.querySelector('.intro img');
+const workspace = document.querySelector('#workspace');
+const entry = new URLSearchParams(window.location.search).get('from');
+if (workspace && entry === 'youtube-tutorial') {
+  const destination = new URL(workspace.href);
+  destination.searchParams.set('utm_source', 'fs261203am_yt_reference');
+  destination.searchParams.set('utm_medium', 'organic_video');
+  workspace.href = destination.href;
+}
 let current = sample;
 let displayName = 'Bell-ringer frog';
 let requestNumber = 0;
