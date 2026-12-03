@@ -19,12 +19,23 @@ img{display:block;width:100%;height:auto;border-radius:5px}figcaption{margin-top
 ol{padding-left:1.25em}li{margin:8px 0}pre{overflow:auto;color:#f8f2dd;background:#142f31;padding:20px;border-radius:5px;font:clamp(13px,2.5vw,17px)/1.55 Consolas,monospace}
 footer{padding:18px 0 40px;margin-top:42px;border-top:1px solid var(--line);font-size:15px;color:#4b6762}p{margin:12px 0}
 </style>
+<style>
+.flight-preview{margin:28px 0}.flight-preview h2{margin-bottom:9px}.flight-stage{display:block;width:100%;height:auto;aspect-ratio:960/340;border:2px solid #315549;border-radius:6px;background:#294c46}
+.flight-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0}.flight-controls button{min-height:44px;padding:9px 15px;background:#fbf7e8;color:#193e36;border:1px solid #608276;border-radius:5px;font:600 16px system-ui;touch-action:none}.flight-controls button:enabled{cursor:pointer}.flight-controls button:focus-visible,.flight-stage:focus-visible{outline:3px solid #b95a19;outline-offset:2px}.flight-controls label{font-size:15px;padding:6px}.flight-status{font-size:15px;color:#31554d;min-height:1.6em}
+</style>
 </head><body>
 <header><strong>FrameSprite</strong><span> / Godot practice files</span></header>
 <main>
 <h1>Keep your sprite facing the way it stopped.</h1>
 <p class="intro">Hold the right arrow and release it. The dragon should stop moving, keep looking right, and continue beating its wings.</p>
-<div class="actions"><a class="primary" href="FrameSprite-Godot-Flight-Controls.zip" download>Download the Godot project</a><a class="secondary" href="https://www.framesprite.com/character?utm_source=fs261203am_yt_facing_lab&amp;utm_medium=organic_video&amp;utm_campaign=workbench_20261203_am">Animate your own character</a></div>
+<div class="actions"><a class="primary" href="FrameSprite-Godot-Flight-Controls.zip" download>Download the Godot project</a><a id="workspace" class="secondary" href="https://www.framesprite.com/character?utm_source=fs261203am_yt_facing_lab&amp;utm_medium=organic_video&amp;utm_campaign=workbench_20261203_am">Animate your own character</a></div>
+<section class="flight-preview" aria-labelledby="flight-title">
+<h2 id="flight-title">Park the dragon between the flags</h2>
+<p>Fly right to the two gold markers and let go. Can the dragon stop there facing right? This browser preview uses the downloadable project’s actual 48 poses and frame timings.</p>
+<canvas id="flight" class="flight-stage" tabindex="0" width="960" height="340" aria-label="Flying dragon practice. Start the preview, use the left and right arrow keys or the movement buttons, then release to stop.">Use the downloadable Godot project to play the scene.</canvas>
+<div class="flight-controls"><button id="play" type="button" disabled>Start preview</button><button id="left" type="button" disabled>Fly left</button><button id="right" type="button" disabled>Fly right</button><button id="reset" type="button" disabled>Reset</button><label><input id="bug" type="checkbox"> Recreate the release bug</label></div>
+<p class="flight-status" id="state" aria-live="polite">Loading the sprite sheet…</p><noscript><p>The keyboard preview requires JavaScript. The Godot download above works independently.</p></noscript>
+</section>
 <figure><img src="frame-23.webp" width="960" height="440" alt="Godot capture after the right arrow was released. The dragon still faces right at X 758, animation frame 23."><figcaption>Recorded in Godot 4.7.2. This is the same position and pose used to compare the two versions.</figcaption></figure>
 <h2>Run the test</h2>
 <ol><li>Extract the ZIP. Import <code>project.godot</code> in Godot 4, then run the main scene with F5.</li><li>Hold Right and release. Read <strong>Arrow</strong>, <strong>Facing</strong> and <strong>Frame</strong> below the character.</li><li>Press Left and release. The facing direction should change once, and only the horizontal motion should stop.</li></ol>
@@ -39,4 +50,4 @@ move_and_slide()</code></pre>
 <p>The download includes the controller, runnable scene, and one 8 × 6 sheet made from FrameSprite’s 48 transparent flight frames. No plugins or account are required to run it.</p>
 <p><a href="../48-frame-atlas/">See how the 48 source frames fit on a 4096-pixel atlas</a> and download their measured rectangles and timings.</p>
 <footer>Adapted from the team’s flight-controller test. Engine reference · <a href="https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html">Godot AnimatedSprite2D</a> · <a href="../">Sprite production field notes</a></footer>
-</main></body></html>
+</main><script src="flight-timing.js" defer></script><script src="flight-preview.js" defer></script></body></html>
