@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep a Godot sprite facing its last direction | FrameSprite</title>
+<meta name="description" content="Use one 48-frame flight sheet for both directions. Download a tested Godot 4 project and check what the dragon does when you release the right arrow.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/godot-character-facing/">
+<meta property="og:title" content="Keep a Godot sprite facing its last direction">
+<meta property="og:image" content="https://2017303100.github.io/sprite-production-field-notes/godot-character-facing/frame-23.webp">
+<style>
+:root{color-scheme:light;--ink:#173336;--cream:#fbf7e8;--green:#17665f;--line:#cbd1ba}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(880px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line);padding:23px 0;display:flex;gap:10px;align-items:center}
+header strong{font-size:20px}header span{font-size:15px;color:#4b6762}h1{font:750 clamp(42px,7vw,75px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:44px 0 18px;max-width:760px}
+.intro{font-size:clamp(20px,3.9vw,26px);line-height:1.38;max-width:770px}figure{margin:29px 0 32px}
+img{display:block;width:100%;height:auto;border-radius:5px}figcaption{margin-top:8px;color:#415752;font-size:15px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin:26px 0}.actions a{font-weight:670;border:1px solid var(--green);border-radius:5px;padding:11px 17px;text-decoration:none}
+.primary{color:white;background:var(--green)}.secondary,a{color:var(--green)}h2{font:700 clamp(27px,5vw,38px)/1.18 Georgia,serif;letter-spacing:-.025em;margin:38px 0 13px}
+ol{padding-left:1.25em}li{margin:8px 0}pre{overflow:auto;color:#f8f2dd;background:#142f31;padding:20px;border-radius:5px;font:clamp(13px,2.5vw,17px)/1.55 Consolas,monospace}
+footer{padding:18px 0 40px;margin-top:42px;border-top:1px solid var(--line);font-size:15px;color:#4b6762}p{margin:12px 0}
+</style>
+</head><body>
+<header><strong>FrameSprite</strong><span> / Godot practice files</span></header>
+<main>
+<h1>Keep your sprite facing the way it stopped.</h1>
+<p class="intro">Hold the right arrow and release it. The dragon should stop moving, keep looking right, and continue beating its wings.</p>
+<div class="actions"><a class="primary" href="FrameSprite-Godot-Flight-Controls.zip" download>Download the Godot project</a><a class="secondary" href="https://www.framesprite.com/character?utm_source=fs261203am_yt_facing_lab&amp;utm_medium=organic_video&amp;utm_campaign=workbench_20261203_am">Animate your own character</a></div>
+<figure><img src="frame-23.webp" width="960" height="440" alt="Godot capture after the right arrow was released. The dragon still faces right at X 758, animation frame 23."><figcaption>Recorded in Godot 4.7.2. This is the same position and pose used to compare the two versions.</figcaption></figure>
+<h2>Run the test</h2>
+<ol><li>Extract the ZIP. Import <code>project.godot</code> in Godot 4, then run the main scene with F5.</li><li>Hold Right and release. Read <strong>Arrow</strong>, <strong>Facing</strong> and <strong>Frame</strong> below the character.</li><li>Press Left and release. The facing direction should change once, and only the horizontal motion should stop.</li></ol>
+<h2>Change the direction only on input</h2>
+<p>The skull points left in the original art. A positive horizontal input therefore needs a horizontal flip. At zero input, leave the last flip value alone.</p>
+<pre><code>var axis := Input.get_axis("ui_left", "ui_right")
+velocity.x = axis * speed
+if axis != 0.0:
+    sprite.flip_h = axis &gt; 0.0
+move_and_slide()</code></pre>
+<p>For artwork drawn facing right, use <code>axis &lt; 0.0</code> inside the same guard. Mirroring also reverses lettering and which hand holds an item, so check your source drawing first.</p>
+<p>The download includes the controller, runnable scene, and one 8 × 6 sheet made from FrameSprite’s 48 transparent flight frames. No plugins or account are required to run it.</p>
+<footer>Adapted from the team’s flight-controller test. Engine reference · <a href="https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html">Godot AnimatedSprite2D</a> · <a href="../">Sprite production field notes</a></footer>
+</main></body></html>
