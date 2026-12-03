@@ -7,10 +7,18 @@ const sheet=new Image();
 const held=new Set();
 let x=457,headingRight=false,frame=0,elapsed=0,last=0,ticket=0,playing=false;
 const workspace=document.querySelector('#workspace');
-if(new URLSearchParams(location.search).get('from')==='reddit-gamers'){
+const entry = new URLSearchParams(location.search).get('from');
+const knownEntries = new Map([
+  ['reddit-gamers', ['fs261203am_rd_dragon', 'organic_community']],
+  ['youtube', ['fs261203am_yt_facing_lab', 'organic_video']],
+  ['godot-guide', ['fs261203am_guide_godot_facing', 'organic_guide']],
+  ['substack', ['fs261203am_sub_facing_lab', 'organic_editorial']]
+]);
+if(knownEntries.has(entry)){
+  const [source,medium]=knownEntries.get(entry);
   const dest=new URL(workspace.href);
-  dest.searchParams.set('utm_source','fs261203am_rd_dragon');
-  dest.searchParams.set('utm_medium','organic_community');
+  dest.searchParams.set('utm_source',source);
+  dest.searchParams.set('utm_medium',medium);
   dest.searchParams.set('utm_campaign','facing03');
   workspace.href=dest.href;
 }
