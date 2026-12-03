@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fit 48 Sprite Frames in a 4096 px Atlas | FrameSprite</title>
+  <meta name="description" content="Try a sprite sheet packing example with 48 real PNG frames. Compare 1 and 2 px gutters, download the atlas and rectangles, and check the original frame positions.">
+  <link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/48-frame-atlas/">
+  <meta property="og:title" content="Can 48 dragon frames fit on one 4096 px texture?">
+  <meta property="og:image" content="https://2017303100.github.io/sprite-production-field-notes/48-frame-atlas/gutter-comparison.png">
+  <meta property="og:description" content="One extra pixel of padding costs a full column. Inspect the real atlas, change the gutter and download the source rectangles.">
+  <style>
+    :root{color-scheme:dark;font-family:Inter,"Segoe UI",sans-serif;background:#101b1e;color:#eff2e9}
+    *{box-sizing:border-box}body{margin:0}main{max-width:880px;margin:auto;padding:30px 24px 65px}a{color:#a3e8b7;text-underline-offset:3px}
+    h1{font-size:clamp(32px,5.4vw,56px);line-height:1.07;max-width:780px;letter-spacing:-.035em;margin:27px 0 18px}h2{font-size:clamp(23px,3.4vw,32px);line-height:1.18;margin:36px 0 12px}
+    p,li,figcaption{font-size:17px;line-height:1.58}p{max-width:77ch;margin:12px 0}figure{margin:18px 0}figure img{width:100%;height:auto;display:block}
+    .panel{background:#1c2b2e;padding:20px 22px;border:1px solid #34474a}fieldset{border:0;margin:0;padding:0}legend{font-size:17px;font-weight:600;margin-bottom:12px}
+    input[type=range]{width:min(100%,420px);accent-color:#9ce8b1;display:block;min-height:30px;cursor:pointer}output{color:#bbefc8;font-weight:700}
+    .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;border-bottom:1px solid #415253;padding:10px 12px}
+    .downloads{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.downloads a{padding:10px 15px;background:#b9ecc9;color:#15241b;font-weight:650;border-radius:4px}
+    .downloads a+a{color:#ccedd8;background:transparent;border:1px solid #8ead9a}code{font-size:.92em}figcaption{color:#bbc9c3;font-size:15px}
+  </style>
+</head>
+<body><main>
+  <nav><a href="../">Sprite Production Field Notes</a></nav>
+  <h1>Can 48 dragon frames fit on one 4096 px texture?</h1>
+  <p>Yes, with a shared crop and a one-pixel gutter on every side. Our 48 original PNG frames are each 1376 × 768. Their visible pixels all fall inside the same 510 × 622 rectangle. Keep that rectangle for every frame and the packed sheet measures 4096 × 3744.</p>
+  <div class="downloads"><a href="dragon-48-atlas.png" download>Download the 48-frame PNG atlas</a><a href="dragon-48-rectangles.json" download>Download frame rectangles and timing</a></div>
+  <figure><img src="gutter-comparison.png" width="1200" height="840" alt="Comparison of the same dragon sequence. With one pixel of transparent padding per side, eight frames fit across. With two pixels, seven fit."></figure>
+  <h2>Change the gap</h2>
+  <p>Keep the frames upright in a uniform grid and leave a separate gutter around each cell. The limit below applies independently to the width and height of each page.</p>
+  <section class="panel"><fieldset><legend>Transparent padding per side</legend>
+    <label for="gutter"><output id="pad" for="gutter">1 px</output></label>
+    <input type="range" id="gutter" min="0" max="8" value="1" step="1" aria-label="Padding on each side of a frame, in pixels">
+    <p aria-live="polite" id="result">512 × 624 px cells. 8 columns × 6 rows = 48 frames per page. The sequence takes 1 page.</p>
+  </fieldset></section>
+  <div class="scroll"><table><caption>At a 4096 × 4096 maximum texture size</caption><thead><tr><th>Source</th><th>Cell</th><th>Columns × rows</th><th>Pages for 48</th></tr></thead><tbody>
+    <tr><td>Original canvas, no gutter</td><td>1376 × 768</td><td>2 × 5</td><td>5</td></tr>
+    <tr><td>Shared crop, 1 px per side</td><td>512 × 624</td><td>8 × 6</td><td>1</td></tr>
+    <tr><td>Shared crop, 2 px per side</td><td>514 × 626</td><td>7 × 6</td><td>2</td></tr>
+  </tbody></table></div>
+  <p>Eight 512-pixel cells fit exactly across 4096. At 514 pixels, an eighth cell would end at 4112. There is room for 42 poses on the first page and six on a second. Engines with different texture limits or packers that rotate or trim each pose can give different results.</p>
+  <h2>Keep the dragon at the same origin</h2>
+  <p>Download the <a href="../downloads/framesprite-bone-dragon-godot4.zip">original 48 transparent frames in the Godot sample</a> and open the <code>frames</code> folder. The shared crop begins 433 pixels from the left and 85 pixels from the top of the original canvas. Every frame uses that same offset. A separate tight crop on each frame would need its own offset.</p>
+  <p>To check frame 024, read its top-left source rectangle from the JSON file. Copy the 510 × 622 region from the atlas, leave out the gutter, and paste it at (433, 85) on a transparent 1376 × 768 canvas. Compare against <code>frames/frame_024.png</code>. We ran this check on all 48 frames, comparing the complete alpha channel and the image composited on black and white.</p>
+  <p><a href="dragon-48-preview.webp">Open a smaller preview of the complete atlas</a> to check the frame order. The download uses transparent gutters. Engines that use linear filtering or mipmaps may need copied edge pixels or more separation. Choose those settings for the target game before committing to the one-page layout. The JSON lists frame durations in milliseconds and top-left pixel coordinates.</p>
+  <h2>Try another animation</h2>
+  <p><a href="https://www.framesprite.com/character?utm_source=fs261203am_gh_atlas&amp;utm_medium=organic_resource&amp;utm_campaign=atlas03">Create a sequence from your own character in FrameSprite</a>. Once you have your PNGs, measure their common crop and enter the dimensions in the <a href="https://www.framesprite.com/tools/sprite-sheet-size-calculator">sprite sheet size calculator</a>.</p>
+  <p><small>Measured by the FrameSprite team using the public bone dragon Fly sequence.</small></p>
+</main>
+<script>
+const slider = document.getElementById('gutter');
+const label = document.getElementById('pad');
+const result = document.getElementById('result');
+slider.addEventListener('input', () => {
+  const padding = Number(slider.value);
+  const width = 510 + 2 * padding;
+  const height = 622 + 2 * padding;
+  const columns = Math.floor(4096 / width);
+  const rows = Math.floor(4096 / height);
+  const capacity = columns * rows;
+  const pages = Math.ceil(48 / capacity);
+  label.textContent = padding + ' px';
+  result.textContent = width + ' × ' + height + ' px cells. ' + columns + ' columns × ' + rows + ' rows = ' + capacity + ' frames per page. The sequence takes ' + pages + (pages === 1 ? ' page.' : ' pages.');
+});
+</script>
+</body></html>
