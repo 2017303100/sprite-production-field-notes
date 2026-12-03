@@ -43,7 +43,8 @@
   <p>Download the <a href="../downloads/framesprite-bone-dragon-godot4.zip">original 48 transparent frames in the Godot sample</a> and open the <code>frames</code> folder. The shared crop begins 433 pixels from the left and 85 pixels from the top of the original canvas. Every frame uses that same offset. A separate tight crop on each frame would need its own offset.</p>
   <p>To check frame 024, read its top-left source rectangle from the JSON file. Copy the 510 × 622 region from the atlas, leave out the gutter, and paste it at (433, 85) on a transparent 1376 × 768 canvas. Compare against <code>frames/frame_024.png</code>. We ran this check on all 48 frames, comparing the complete alpha channel and the image composited on black and white.</p>
   <p><a href="dragon-48-preview.webp">Open a smaller preview of the complete atlas</a> to check the frame order. The download uses transparent gutters. Engines that use linear filtering or mipmaps may need copied edge pixels or more separation. Choose those settings for the target game before committing to the one-page layout. The JSON lists frame durations in milliseconds and top-left pixel coordinates.</p>
-  <h2>Try another animation</h2>
+  <p><a href="../godot-character-facing/">Run the same dragon animation in Godot</a> to see how a character can keep its facing direction when the arrow key is released. The project includes its own sprite sheet.</p>
+<h2>Try another animation</h2>
   <p><a href="https://www.framesprite.com/character?utm_source=fs261203am_gh_atlas&amp;utm_medium=organic_resource&amp;utm_campaign=atlas03">Create a sequence from your own character in FrameSprite</a>. Once you have your PNGs, measure their common crop and enter the dimensions in the <a href="https://www.framesprite.com/tools/sprite-sheet-size-calculator">sprite sheet size calculator</a>.</p>
   <p><small>Measured by the FrameSprite team using the public bone dragon Fly sequence.</small></p>
 </main>
