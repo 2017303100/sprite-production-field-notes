@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Preview a character at 32, 64 and 96 pixels before animating it. Compare color and silhouette on two backgrounds, use your own image, or download the transparent bell-ringer frog.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/sprite-readable-at-game-size/">
+<meta property="og:type" content="website"><meta property="og:title" content="Can you still see the bell at 32 pixels?">
+<meta property="og:image" content="https://2017303100.github.io/sprite-production-field-notes/sprite-readable-at-game-size/bell-size-card.png">
+<meta property="og:description" content="A free sprite readability test with a transparent character reference. Try the same three sizes on your own art.">
+<title>Sprite Readability Test at 32, 64 and 96 Pixels | FrameSprite</title>
+<style>
+:root{color-scheme:light;font-family:Inter,Arial,sans-serif;background:#f5f4e9;color:#202a23}
+*{box-sizing:border-box}body{margin:0}main,header,footer{width:min(1020px,100%);margin:auto;padding:20px clamp(18px,5vw,52px)}
+header{border-bottom:1px solid #a1a798}header a,footer a{color:#284e39}a{color:#195236;text-underline-offset:.15em}
+.intro{display:grid;grid-template-columns:1fr minmax(180px,32%);gap:22px;align-items:center;padding:14px 0 24px}
+.intro img{width:100%;max-height:250px;object-fit:contain}h1,h2{font-family:Georgia,serif;line-height:1.08}h1{font-size:clamp(36px,6vw,64px);margin:10px 0 15px;max-width:14ch}
+h2{font-size:clamp(25px,4vw,37px);margin:32px 0 13px}p,li{font-size:17px;line-height:1.54}p{max-width:70ch}
+fieldset{padding:12px 14px 16px;border:1px solid #9da396;border-radius:8px;margin:0}legend{font-weight:700}fieldset label{margin-right:17px;display:inline-block;padding:6px 0}
+.control{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:13px 0 18px}button,input::file-selector-button{font:inherit;color:#23372b;background:#f7f8ef;border:1px solid #747f71;border-radius:5px;padding:7px 11px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ce5f1e;outline-offset:3px}.tray{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.well{padding:12px 5px;display:grid;place-items:center;min-height:150px;border-radius:7px;background:#e0e4d5;overflow:hidden}
+.tray.dark .well{background:#253633}.tray.dark .size{color:#ebf0dc}.size{font-family:ui-monospace,monospace;font-size:13px}
+canvas{display:block;background:transparent}.status{font-size:14px;color:#4b574e;min-height:1.4em}.guide{padding:0 2px;border-top:1px solid #abb0a2}
+.call{display:inline-block;padding:10px 16px;border-radius:5px;background:#214833;color:white;font-weight:700;margin:0 12px 5px 0}
+@media(max-width:570px){.intro{grid-template-columns:1fr 30%;gap:5px}.intro img{max-height:160px}.well{min-height:142px}.tray{gap:4px}.intro p{grid-column:1/-1}input[type=file]{max-width:100%}}
+</style></head><body>
+<header><a href="../">Sprite Production Field Notes</a></header>
+<main><section class="intro"><div><h1>Can you still see the bell at 32 pixels?</h1><p>Before animating a character, shrink its reference to the size players will see. Look for the prop that explains the action. Here the frog holds a brass bell away from its body.</p></div><img src="bell-ringer.png" width="1254" height="1254" alt="Original frog character holding a brass bell beside its navy vest"></section>
+<h2>Preview at game size</h2>
+<p>Each square fits the entire source canvas into the displayed size, including transparent margins. Use 100% browser zoom to compare logical pixels. Try another image locally if you have one.</p>
+<fieldset><legend>Preview settings</legend><label><input type="checkbox" id="sil"> Silhouette</label><label><input type="checkbox" id="dark"> Dark backdrop</label></fieldset>
+<div class="control"><label for="pick">Your character</label><input id="pick" type="file" accept="image/png,image/jpeg,image/webp"><button type="button" id="reset">Restore the frog</button></div>
+<div class="tray" id="tray" aria-label="Three sizes of the same sprite"><div class="well"><canvas width="32" height="32" aria-label="32-pixel character preview"></canvas><span class="size">32 × 32</span></div><div class="well"><canvas width="64" height="64" aria-label="64-pixel character preview"></canvas><span class="size">64 × 64</span></div><div class="well"><canvas width="96" height="96" aria-label="96-pixel character preview"></canvas><span class="size">96 × 96</span></div></div>
+<p id="status" class="status" aria-live="polite"></p><noscript><p>To compare without JavaScript, <a href="bell-size-card.png">open the side-by-side reference card</a>.</p></noscript>
+<div class="guide"><h2>What to check before the first animation</h2><ol><li><b>Look for empty space between the body and the prop.</b> Turn on Silhouette. If the prop becomes a lump on the torso, change the pose or move the hand before adding detail.</li><li><b>Try both backgrounds.</b> Compare the orange boots and the bell outline against each. Where a contour disappears, try a small change to the art or the level backdrop.</li><li><b>Test at the size your game uses.</b> A missing highlight is usually fine. Losing the outline that distinguishes a bell from a fist can change what a player thinks the character is doing.</li></ol>
+<h2>Animate the same reference</h2><p>Download the transparent PNG, open the FrameSprite character workspace, and select the image. For a short motion study, try a single bell ring with both feet planted. Inspect the moment the bell swings closest to the body at your target size.</p>
+<p><a class="call" href="bell-ringer.png" download>Download the frog PNG</a><a href="https://www.framesprite.com/character?utm_source=fs261203am_gh_frog&amp;utm_medium=organic_resource&amp;utm_campaign=read03">Open the FrameSprite character workspace</a></p>
+<p class="status">The bell-ringer is an original AI-generated reference prepared by FrameSprite. Your chosen file stays in your browser during this preview. The workspace opens separately.</p></div>
+</main><footer><a href="../">More game art practice files</a></footer>
+<script src="preview.js" defer></script></body></html>
