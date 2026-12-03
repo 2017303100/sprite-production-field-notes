@@ -38,6 +38,11 @@
 <h2>Compare two files that appear identical on dark blue</h2>
 <p>Choose the transparent example. It contains a 14 × 14 opaque core and two 14-pixel soft edge rows in a 24 × 24 canvas. The expected report is 352 clear, 28 partial and 196 opaque pixels. Choose the baked example. On dark blue the pictures match. The baked example still shows its dark blue square on the light backdrop and reports 576 opaque pixels. This example tests decoded pixel coverage and does not measure the blend settings of your game engine.</p>
 <p>If the preview changes with the background but the edge still has a fringe, inspect the partial-alpha edge pixels and your engine’s blend settings. Keep the transparent PNG beside a reference background used only for review.</p>
+<section id="dragon-alpha" lang="zh-CN" aria-labelledby="alpha-cn-title">
+<h2 id="alpha-cn-title">中文样例：同一张骨龙图，为什么会量出两个宽度？</h2>
+<p>在 <a href="https://cn.framesprite.com/guides/dragon?utm_source=fs261203cn_gh_alpha&amp;utm_medium=organic_resource&amp;utm_campaign=cn_frames03">帧灵国内站下载骨龙透明 PNG</a>，把第 1 帧拖入上面的文件选择框。这张 360 × 360 图有 4,631 个半透明像素。工具可以显示它们在深浅两种底色上的表现。</p>
+<p>如果用一条矩形边框量龙的宽度，先决定翼尖的半透明边缘算不算。把所有透明度大于 0 的像素算进去，第 1 帧是 240 × 209；只算透明度至少为 128 的像素，是 234 × 203。第 5 帧按这两个标准分别是 215 × 149 和 209 × 144。交付给程序时带上阈值，别人才能量出同一个结果。</p>
+</section>
 <p>After verifying the file, you can pack it with other frames. <a href="https://www.framesprite.com/tools/sprite-sheet?utm_source=sprite_production_field_notes&amp;utm_medium=referral&amp;utm_campaign=sprite_alpha_background_check">Open the FrameSprite sprite sheet maker</a></p>
 <h2>Technical references</h2>
 <ul><li>PNG defines alpha independently from the color samples. <a href="https://www.w3.org/TR/png-3/#6AlphaRepresentation">PNG specification</a></li>
