@@ -264,3 +264,5 @@ https://2017303100.github.io/sprite-production-field-notes/sprite-animation-cost
 https://2017303100.github.io/sprite-production-field-notes/sprite-animation-cost/zh/
 https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/
 https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/zh/
+https://2017303100.github.io/sprite-production-field-notes/landing-cue/
+https://2017303100.github.io/sprite-production-field-notes/landing-cue/zh/
