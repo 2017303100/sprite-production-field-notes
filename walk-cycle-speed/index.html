@@ -4,10 +4,16 @@
 <style>*{box-sizing:border-box}body{margin:auto;max-width:970px;padding:24px;background:#f8f5ed;color:#162f2c;font:17px/1.58 system-ui,sans-serif}nav,.pair{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}a{color:#056056;text-underline-offset:4px}h1{font-size:clamp(31px,5vw,54px);line-height:1.09;letter-spacing:-.035em;margin:42px 0 16px}h2{line-height:1.2;margin-top:32px}section{padding:24px;background:#133433;color:#fff;border-radius:16px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px}label{font-size:14px}input{display:block;width:100%;padding:10px;font:600 19px monospace;border:1px solid #bad6c8;border-radius:5px}canvas{display:block;width:100%;margin:15px auto}output{display:block;color:#a1f1c5;font-size:21px;font-weight:700;margin-top:18px}button,.cta{display:inline-block;padding:10px 14px;font:600 16px system-ui;background:#b9f9ad;color:#112c27;border:0;border-radius:6px;cursor:pointer;text-decoration:none}.cta{background:#07594a;color:white;margin:12px 0}button+button{background:#e3ede6}small{display:block}p{max-width:75ch}@media(max-width:520px){body{padding:15px}section{padding:14px}form{grid-template-columns:1fr 1fr}output{font-size:18px}}</style>
 <nav><a href="../">FrameSprite / Field Notes</a><a id="language" href="zh/">中文</a></nav>
 <h1>Walk cycle speed calculator: fix foot sliding in 2D sprites</h1><p>If a planted heel moves 8 pixels backward across 2 frame intervals at 12 fps, move the sprite forward at <b>48 pixels per second</b>. At 36 px/s the foot slides 2 pixels backward before it lifts.</p>
-<section><form id="controls"><label>Start X · px<input type="number" required min="0" max="1000000" step="any" value="38"></label><label>End X · px<input type="number" required min="0" max="1000000" step="any" value="30"></label><label>Intervals<input type="number" required min="1" max="1000000" step="1" value="2"></label><label>Frames/s<input type="number" required min="0.01" max="1000000" step="any" value="12"></label><label>Speed · px/s<input type="number" required min="-1000000" max="1000000" step="any" value="36"></label></form>
+<section><form id="controls"><label>Start X · px<input type="number" required min="0" max="1000000" step="any" value="38"></label><label>End X · px<input type="number" required min="0" max="1000000" step="any" value="30"></label><label>Intervals<input type="number" required min="1" max="1000000" step="1" value="2"></label><label>Frames/s<input type="number" required min="0.01" max="1000000" step="any" value="12"></label><label>Speed · px/s<input type="number" required step="any" value="36"></label></form>
 <output aria-live="polite"></output><canvas width="840" height="212" aria-label="Current foot displacement above and corrected contact below"></canvas>
 <div class="pair"><button id="match">Match speed</button><button id="reset">Reset example</button><button id="play">Pause</button></div>
-<p><small>The dashed line is a fixed floor mark. The top boot shows drift and the bottom boot stays planted. Playback is slowed and distance is magnified for inspection.</small></p></section>
+<p><small>The dashed line is a fixed floor mark. The top boot shows drift and the bottom boot stays planted. Playback is slowed and distance is magnified for inspection.</small></p><details id="experiment"><summary>Test a middle pose or export your results</summary>
+<p>For a contact lasting at least two intervals, check a pose between your endpoints. Use the same canvas origin throughout.</p>
+<div class="pair"><label>Intervals since start<input id="step" type="number" min="1" max="1" value="1" required></label>
+<label>Measured X · px<input id="measured" type="number" min="0" max="1000000" step="any" value="31" required></label></div>
+<p id="residual" aria-live="polite"></p>
+<div class="pair"><button id="download">Download test (.csv)</button><button id="share">Copy this example</button></div>
+<p id="notice" role="status" style="overflow-wrap:anywhere"></p></details></section>
 <a class="cta" href="https://www.framesprite.com/character?utm_source=fs261205am_lab_en&amp;utm_medium=referral&amp;utm_campaign=fs261205am">Make a side-view walk in FrameSprite →</a>
 <small>Coming soon: image and animation sequence generation will each start at 5 credits (about $0.06 on the $59.99 / 5,000-credit plan). Check the current quote before generating. <a href="https://www.framesprite.com/pricing">Pricing</a></small>
 <h2>Which frames do I measure?</h2><p>Pick a side view with a fixed camera. Restore trimmed frames to their original canvas and align the pivots. Track the same point while it touches the floor. Frames 2, 3 and 4 give two intervals. Stop when the heel lifts or switches to a toe roll.</p>
@@ -21,8 +27,33 @@ const source=new URLSearchParams(location.search).get('from');
 if(['blogger','linkedin','substack','facebook','hashnode','youtube'].includes(source)){
  const a=q('.cta'),u=new URL(a.href);u.searchParams.set('utm_source','fs261205am_'+source+'_lab_en');a.href=u;q('#language').href+='?from='+source;
 }
-function update(){
- const valid=form.checkValidity();q('#match').disabled=!valid;q('canvas').hidden=!valid;
+const fields=[...form.elements,q('#step'),q('#measured')];
+const params=new URLSearchParams(location.search), keys=['x0','x1','n','fps','speed','i','x'];
+if(keys.every(k=>params.has(k)&&/^-?\d{1,12}(?:\.\d{1,12})?$/.test(params.get(k)))){
+ fields.forEach((el,i)=>el.value=params.get(keys[i]));q('#experiment').open=true;
+}
+function inspect(){
+ const [a,b,n,f,v,i,x]=fields.map(e=>e.valueAsNumber);
+ q('#step').max=n-1;q('#notice').textContent='';
+ const ok=fields.every(e=>e.checkValidity());
+ q('#download').disabled=q('#share').disabled=!ok;
+ if(!ok){q('#residual').textContent='Choose a whole interval strictly between start and end. Check all values.';return}
+ const expected=a+(b-a)*i/n, error=x-expected;
+ q('#residual').textContent='At matched speed, expected X = '+fmt(expected)+' px · measured minus expected = '+fmt(error)+' px. Negative means left of target.';
+ q('#download').onclick=()=>{
+  const rows=[[0,a],[i,x],[n,b]].map(([j,p])=>[j,j/f,p,p+j*v/f-a,p+j*speed/f-a].map(fmt).join(','));
+  const file=new Blob([['interval,seconds,local_x_px,drift_current_px,drift_matched_px',...rows].join('\r\n')],{type:'text/csv'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(file);link.download='walk-contact.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)
+ };
+ q('#share').onclick=async()=>{
+  const url=new URL(location.pathname,location.origin);fields.forEach((el,j)=>url.searchParams.set(keys[j],String(el.valueAsNumber)));
+  try{await navigator.clipboard.writeText(url.href);q('#notice').textContent='Example link copied.'}
+  catch{q('#notice').textContent=url.href}
+ }
+}
+q('#step').oninput=q('#measured').oninput=inspect;
+function update(){inspect();
+ const valid=form.checkValidity();q('#match').disabled=!valid;q('canvas').style.display=valid?'block':'none';q('canvas').hidden=!valid;
  if(!valid){q('output').textContent='Enter valid positions, positive fps and whole intervals.';return}
  const [a,b,n,f,v]=Array.from(form.elements,e=>e.valueAsNumber);
  speed=(a-b)*f/n;drift=v*n/f+b-a;
@@ -36,5 +67,5 @@ function draw(){
 }
 function step(t){if(!playing)return;phase=Math.min(1,((t-last)%2300)/1550);draw();requestAnimationFrame(step)}
 function toggle(){q('#play').textContent=playing?'Pause':'Play';if(playing)requestAnimationFrame(step)}
-form.oninput=update;form.onsubmit=e=>e.preventDefault();q('#play').onclick=()=>{playing=!playing;toggle()};q('#reset').onclick=()=>{form.reset();update()};q('#match').onclick=()=>{form.elements[4].value=speed;update()};update();toggle()
+form.oninput=update;form.onsubmit=e=>e.preventDefault();q('#play').onclick=()=>{playing=!playing;toggle()};q('#reset').onclick=()=>{form.reset();q("#step").value=1;q("#measured").value=31;update()};q('#match').onclick=()=>{form.elements[4].value=speed;update()};update();toggle()
 </script></html>
