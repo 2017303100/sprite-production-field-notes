@@ -94,6 +94,14 @@ update();
 <button type="button">Play</button>
 <input type="range" min="1" max="6" value="1" step="1" aria-label="Walk frame">
 <output>1 / 6</output></div>
+<section id="loop">
+<h3>Why does my sprite pause once per loop?</h3>
+<label><input type="checkbox" style="width:20px;height:20px" id="hold-first"> Repeat pose 1 at the end</label>
+<p>Press Play above. Toggle the extra pose and watch the feet. At 6 fps a single pose lasts about 167 ms. Playing 6 → 1 → 1 → 2 holds the first pose for 333 ms across the seam.</p>
+<p>Check a copy of the clip at the same frame rate. If removing the duplicate fixes the hitch, keep the shorter loop. Preserve deliberate pauses and check any events tied to the last frame.</p>
+<a href="loop-timing.png" download>Download the timing chart (PNG)</a>
+</section>
+
 <p><a href="https://www.youtube.com/watch?v=xsS6I6zIxLo">Watch the 84-second walkthrough with all eight directions</a></p>
 
 <script>
@@ -103,6 +111,18 @@ update();
   const button=controls.querySelector('button');
   const counter=controls.querySelector('output');
   const poses=document.querySelectorAll('.pose');
+  const hold=document.querySelector('#hold-first');
+  let extra=false;
+  function advance(){
+    const frame=Number(slider.value);
+    if(hold.checked && frame===1 && extra){
+      extra=false;
+      return;
+    }
+    extra=frame===6;
+    showFrame(frame%6+1);
+  }
+  hold.onchange=()=>{extra=false};
   let timer=null;
   function showFrame(frame){
     slider.value=frame;
@@ -117,9 +137,9 @@ update();
   button.onclick=()=>{
     if(timer!==null) return stop();
     button.textContent='Pause';
-    timer=setInterval(()=>showFrame(Number(slider.value)%6+1),1000/6);
+    timer=setInterval(advance,1000/6);
   };
-  slider.oninput=()=>{stop();showFrame(Number(slider.value))};
+  slider.oninput=()=>{extra=false;stop();showFrame(Number(slider.value))};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   controls.hidden=false;
 })();

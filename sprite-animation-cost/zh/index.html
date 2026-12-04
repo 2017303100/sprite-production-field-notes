@@ -83,6 +83,14 @@ update();
 <button type="button">播放</button>
 <input type="range" min="1" max="6" value="1" step="1" aria-label="行走帧序号">
 <output>1 / 6</output></div>
+<section id="loop">
+<h3>为什么每走一圈就顿一下？</h3>
+<label><input type="checkbox" style="width:20px;height:20px" id="hold-first"> 在末尾再放一次首帧</label>
+<p>点上方播放，来回切换选项，观察脚底。每秒 6 帧时，单帧约 167 毫秒。接缝出现 6 → 1 → 1 → 2 时，首帧会连续停留约 333 毫秒。</p>
+<p>复制一份动作，保持帧率，去掉末尾副本对照播放。确认停顿消失后，再核对末帧绑定的事件。刻意设计的停顿可以保留。</p>
+<a href="loop-timing.png" download>下载循环接缝对照图（PNG）</a>
+</section>
+
 
 <script>
 (()=>{
@@ -91,6 +99,18 @@ update();
   const button=controls.querySelector('button');
   const counter=controls.querySelector('output');
   const poses=document.querySelectorAll('.pose');
+  const hold=document.querySelector('#hold-first');
+  let extra=false;
+  function advance(){
+    const frame=Number(slider.value);
+    if(hold.checked && frame===1 && extra){
+      extra=false;
+      return;
+    }
+    extra=frame===6;
+    showFrame(frame%6+1);
+  }
+  hold.onchange=()=>{extra=false};
   let timer=null;
   function showFrame(frame){
     slider.value=frame;
@@ -105,9 +125,9 @@ update();
   button.onclick=()=>{
     if(timer!==null) return stop();
     button.textContent='暂停';
-    timer=setInterval(()=>showFrame(Number(slider.value)%6+1),1000/6);
+    timer=setInterval(advance,1000/6);
   };
-  slider.oninput=()=>{stop();showFrame(Number(slider.value))};
+  slider.oninput=()=>{extra=false;stop();showFrame(Number(slider.value))};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   controls.hidden=false;
 })();
