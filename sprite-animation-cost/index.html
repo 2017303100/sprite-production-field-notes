@@ -78,6 +78,10 @@ update();
 <p><a id="original-size" href="https://www.framesprite.com/tools/sprite-sheet-size-calculator?fw=64&amp;fh=64&amp;frames=48&amp;columns=6&amp;gap=0&amp;pot=0&amp;mip=0&amp;utm_source=fs261204ten_grid_en&amp;utm_medium=organic_resource&amp;utm_campaign=fs261204ten">Original artwork</a> · <a id="full-size" href="https://www.framesprite.com/tools/sprite-sheet-size-calculator?fw=64&amp;fh=64&amp;frames=48&amp;columns=6&amp;gap=0&amp;pot=0&amp;mip=0&amp;utm_source=fs261204ten_grid_en&amp;utm_medium=organic_resource&amp;utm_campaign=fs261204ten">Full eight-row sheet</a></p>
 </div>
 <p>With all three pairs mirrored, six frames per direction takes 30 original frames. An importer that expects eight rows still needs 48 cells. At 64 × 64 pixels per cell with no gaps, that’s 384 × 320 for the source and 384 × 512 for delivery.</p>
+<details id="texture"><summary><strong>Why can 30 and 48 frames use the same texture memory?</strong></summary>
+<p>Set six frames per direction and select all three mirror pairs. Open both size links above. Leave the gutter at zero and mipmaps off. With four bytes per pixel in RGBA8888, the five-row sheet takes 480 KiB and the eight-row sheet takes 768 KiB.</p>
+<p>Turn on “Estimate with power-of-two canvas” in both calculators. Padding each dimension up to a power of two gives both sheets a 512 × 512 canvas. Multiply by four to get 1,048,576 bytes, or 1 MiB. The calculator displays 1.00 MB.</p>
+<p>Use the padded estimate only if your import pipeline pads the texture. An engine that supports non-power-of-two textures and runtime flipping can keep the smaller five-row sheet. Measure compressed PNG download size separately.</p></details>
 <p>These are artwork counts. Check the workspace quote for multi-direction pricing.</p>
 
 <h3 id="mirror">Can you spot the backward F?</h3>
