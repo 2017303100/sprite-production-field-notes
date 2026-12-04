@@ -47,7 +47,10 @@
 <h2>Technical references</h2>
 <ul><li>PNG defines alpha independently from the color samples. <a href="https://www.w3.org/TR/png-3/#6AlphaRepresentation">PNG specification</a></li>
 <li>Canvas exposes decoded pixel channels as image data. <a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData">Canvas getImageData</a></li></ul>
-</article>
+
+<aside id="flight-budget" lang="zh-CN"><h2>翅膀边缘少了几像素，要再生成一次吗？</h2>
+<p>先把透明度阈值从 128 调到 1。如果边缘重新出现，说明原图保留了半透明像素，可以先调整导出设置。只有在原图就缺少翼尖时，才需要考虑扩大留白再做动作。</p>
+<a href="../sprite-animation-cost/zh/">用已有角色图试算动作费用 · 帧灵新价预告，每项约 0.25 元起（按旗舰版折算）</a></aside></article>
 </main>
 <script>
 const result = document.querySelector('#result');

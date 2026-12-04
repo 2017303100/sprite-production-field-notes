@@ -14,7 +14,10 @@
 <h2>Choose a pose for the next action</h2><p>Check that both feet, wings and carried items are visible. A tighter crop may still be a good reference if it clearly shows the gesture you want. When a complete silhouette sits too close to an edge, add transparent canvas or review the motion-padding option in FrameSprite. Added canvas cannot restore artwork cut off in the source.</p><p><a class="cta" href="https://www.framesprite.com/character?utm_source=fs261202five01_gh_clearance&amp;utm_medium=organic_resource&amp;utm_campaign=five01">Animate a full-body reference in FrameSprite</a></p>
 <h2>Reproduce the comparison</h2><ol><li>Open the original 1024 × 512 sheet and crop each cell at 256 × 256 without scaling.</li><li>Within each cell, find the greatest horizontal coordinate with alpha at least 128. Number coordinates starting at zero.</li><li>Subtract that coordinate from 255. Pose 2 ends at x = 252 and pose 4 at x = 220. The figures describe this source drawing only. Generated motion and framing still need a visual check.</li></ol>
 <p><a href="https://www.framesprite.com/guides/spritesheet-example.webp">Original transparent sheet</a> · <a href="https://www.framesprite.com/research/sprite-animation-benchmark">FrameSprite export benchmark</a> · <a href="https://www.framesprite.com/guides/ai-sprite-generator-from-image">Reference preparation workflow</a></p>
-<small>FrameSprite Workflow Team · Measurements recorded 2 December 2026</small></main>
+<small>FrameSprite Workflow Team · Measurements recorded 2 December 2026</small>
+<aside id="flight-budget"><h2>What if the new pose clips?</h2>
+<p>Try a wider canvas around the same drawing first. If you keep the artwork, leave the new-image box unchecked and count only the motion runs you still need.</p>
+<a href="../sprite-animation-cost/">Estimate the cost of reusing your drawing</a></aside></main>
 <script>
 const field=document.getElementById('file'), result=document.getElementById('result');
 let revision=0;
