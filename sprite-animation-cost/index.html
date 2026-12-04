@@ -15,7 +15,7 @@
 <label>Extra motion runs in total<input type="number" min="0" max="999" value="0" id="extra"></label>
 <output aria-live="polite">From 15 credits · ≈ US$0.18</output>
 <small>Estimated at the upcoming minimum for each run. Production costs US$59.99 for 5,000 credits. This is the allocated credit cost. Higher settings can cost more. Check the current quote in the workspace.</small></main>
-<a class="cta" href="https://www.framesprite.com/character?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=fs261204ten_gh_en">Open the character workspace</a>　<a href="https://www.framesprite.com/pricing">Current prices</a>
+<a class="cta" href="https://www.framesprite.com/character?utm_source=fs261204ten_gh_en&amp;utm_medium=referral&amp;utm_campaign=fs261204ten_gh_en">Open the character workspace</a>　<a href="https://www.framesprite.com/pricing">Current prices</a>
 <h2>One drawing, three actions</h2>
 <p>For idle, takeoff and flight, reuse the same side view. Start with flight and inspect the frame where the wings stretch furthest. If a wing touches the edge, add space around the drawing before attempting the other motions.</p>
 <p>One new image plus three motion runs starts at 20 credits (about US$0.24). Retrying flight once brings the minimum to 25 credits (about US$0.30). Changing the export format on an existing result costs no extra credits.</p>
@@ -42,6 +42,15 @@ function update(){
  const credits=5*(Number(art.checked)+motions.valueAsNumber+extra.valueAsNumber);
  const money=(credits*59.99/5000).toFixed(2);
  output.textContent="From "+credits+" credits · ≈ US$"+money;
+}
+const channel=new URLSearchParams(location.search).get('from');
+if(['youtube','facebook','linkedin','substack','tiktok','blogger'].includes(channel)){
+ const link=document.querySelector('.cta');
+ const target=new URL(link.href);
+ const source='fs261204ten_'+channel+'_calc_'+document.documentElement.lang.slice(0,2);
+ target.searchParams.set('utm_source',source);
+ target.searchParams.set('utm_campaign',source);
+ link.href=target.href;
 }
 document.addEventListener('input',update);
 update();
