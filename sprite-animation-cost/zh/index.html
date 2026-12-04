@@ -52,6 +52,10 @@ update();
 <label>每个方向的帧数<input type="number" id="cycle" value="6" min="1" max="120" required></label>
 <p id="layout" aria-live="polite">独立制作 8 组，共 48 帧。完整八行图集为 48 格。</p>
 </fieldset>
+<div id="sheet-links">
+<p>每格 64 像素，间距为零。修改帧数或镜像选项后，可直接对比两种尺寸。</p>
+<p><a id="original-size" href="https://cn.framesprite.com/tools/sprite-sheet-size-calculator?fw=64&amp;fh=64&amp;frames=48&amp;columns=6&amp;gap=0&amp;pot=0&amp;mip=0&amp;utm_source=fs261204ten_grid_zh&amp;utm_medium=organic_resource&amp;utm_campaign=fs261204ten">原稿尺寸</a> · <a id="full-size" href="https://cn.framesprite.com/tools/sprite-sheet-size-calculator?fw=64&amp;fh=64&amp;frames=48&amp;columns=6&amp;gap=0&amp;pot=0&amp;mip=0&amp;utm_source=fs261204ten_grid_zh&amp;utm_medium=organic_resource&amp;utm_campaign=fs261204ten">完整八行图集</a></p>
+</div>
 <p>三对都能镜像时，只需制作 5 组、30 帧。若引擎要求完整八行，仍要补齐为 48 格。以每格 64 × 64 像素、无间距为例，原稿可排成 384 × 320，交付图为 384 × 512。</p>
 <p>这里统计美术素材量。多方向功能的实际计费请查看工作台报价。</p>
 
@@ -60,19 +64,37 @@ update();
 <img width="384" height="512" loading="lazy" style="width:min(100%,384px);height:auto;image-rendering:pixelated" src="../courier.png" alt="八方向像素信使，每行六帧">
 <p><a href="../FrameSprite-Courier.zip" download>下载三张练习图和方向表（ZIP）</a></p>
 <p>示例由代码绘制。每格 64 像素，间距为零，每行按每秒 6 帧单独播放。行序为上、下、右上、右、右下、左上、左、左下。</p>
+<p><a href="https://cn.framesprite.com/character?utm_source=fs261204ten_courier_zh&amp;utm_medium=organic_resource&amp;utm_campaign=fs261204ten" id="animate-courier">到帧灵工作台试做自己的行走动作</a></p>
 <a href="#motions">返回生成预算</a>
 </article>
 <style>#directions fieldset{min-width:0;border:1px solid #63968a;border-radius:12px;padding:16px}#directions legend{padding:0 6px;color:#ffcf81}#layout{color:#adf7cd;font-weight:bold}</style>
 <script>
 const cycle=document.querySelector('#cycle');
 const layout=document.querySelector('#layout');
+const workspace=new URL(document.querySelector('.cta').href);
+workspace.searchParams.set('utm_source',workspace.searchParams.get('utm_source')+'_walk');
+document.querySelector('#animate-courier').href=workspace.href;
+const sheetLinks=document.querySelector('#sheet-links');
+function setExport(id, rowCount, frameCount, label){
+  const link=document.querySelector(id);
+  const target=new URL(link.href);
+  target.searchParams.set('columns',frameCount);
+  target.searchParams.set('frames',rowCount*frameCount);
+  const ref=new URL(document.querySelector('.cta').href).searchParams.get('utm_source');
+  target.searchParams.set('utm_source',ref+'_grid');
+  link.href=target.href;
+  link.textContent=label+' · '+frameCount*64+' × '+rowCount*64+' px';
+}
 function updateLayout(){
+  sheetLinks.hidden=!cycle.validity.valid;
   if(!cycle.validity.valid){
     layout.textContent="每个方向请输入 1 至 120 的整数帧数。";
     return;
   }
   const rows=8-document.querySelectorAll('[data-pair]:checked').length;
   const frames=cycle.valueAsNumber;
+  setExport('#original-size',rows,frames,"原稿尺寸");
+  setExport('#full-size',8,frames,"完整图集");
   layout.textContent="独立制作 "+rows+" 组，共 "+rows*frames+" 帧。完整八行图集为 "+8*frames+" 格。";
 }
 document.querySelector('#directions').addEventListener('input',updateLayout);
