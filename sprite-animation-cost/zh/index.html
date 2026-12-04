@@ -7,7 +7,17 @@
 <meta name="description" content="帧灵新价预告。按已有角色图、生成新图、动作数量和重试次数，试算序列帧积分与人民币折算金额。">
 <style>
 *{box-sizing:border-box}body{background:#102124;color:#fcf6e9;font:18px/1.55 system-ui;margin:auto;max-width:960px;padding:24px}a{color:#91e9c1}nav,section,label{display:flex;justify-content:space-between;align-items:center;gap:16px}h1{font-size:clamp(34px,5vw,62px);line-height:1.12;margin:22px 0}header{margin:48px 0 28px;color:#ffcf81;font-weight:bold}article{max-width:610px}img{width:29%;object-fit:contain}main{background:#f5f3e7;color:#102124;padding:clamp(16px,4vw,36px);border-radius:18px;margin:20px 0}label{padding:11px 0;border-bottom:1px solid #c2c8bc}input{font:inherit;width:86px;padding:8px;accent-color:#166753}input[type=checkbox]{height:25px;width:25px}output{display:block;font-size:clamp(25px,4vw,38px);font-weight:bold;margin:25px 0 6px}.cta{display:inline-block;background:#adf7cd;color:#102124;font-weight:bold;padding:12px 18px;text-decoration:none;border-radius:8px}small{display:block;margin:16px 0}@media(max-width:620px){section{display:block}img{width:138px;display:block;margin:auto}header{margin:25px 0 0}}
-</style><nav><a href="https://2017303100.github.io/sprite-production-field-notes/">FrameSprite / 制作手记</a><a href="../">English</a></nav>
+
+    #mirror{scroll-margin-top:30px}
+    .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;max-width:460px;margin:auto}
+    .pair figure{margin:0;background:#12272a;color:#fff7de;border-radius:12px;padding:8px 0}
+    .pose{width:100%;aspect-ratio:1;background:url('../courier.png') 0 calc(300% / 7) / 600% 800% no-repeat;image-rendering:pixelated}
+    .raw{transform:scaleX(-1)}
+    .fixed{background-position-y:calc(600% / 7)}
+    #scrubber{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px auto}
+    #scrubber input{min-width:110px;flex:1;padding:0;max-width:240px;height:44px}
+    #scrubber button{font:inherit;background:#165948;color:white;padding:9px 16px;border-radius:12px;border:none;cursor:pointer}
+    #scrubber[hidden]{display:none}</style><nav><a href="https://2017303100.github.io/sprite-production-field-notes/">FrameSprite / 制作手记</a><a href="../">English</a></nav>
 <section><article><header>即将上线 · 帧灵新价预告</header><h1>一张角色图做几组动作，要多少积分？</h1>
 <p>图片生成、序列帧生成即将各 5 积分起，按旗舰版折算每项约 0.25 元起。已有角色图可以直接做动作。</p></article><img src="https://2017303100.github.io/sprite-production-field-notes/48-frame-atlas/dragon-48-preview.webp" alt="骨龙飞行动作示意"></section>
 <main><label>先生成一张角色图<input type="checkbox" id="art"></label>
@@ -59,7 +69,46 @@ update();
 <p>三对都能镜像时，只需制作 5 组、30 帧。若引擎要求完整八行，仍要补齐为 48 格。以每格 64 × 64 像素、无间距为例，原稿可排成 384 × 320，交付图为 384 × 512。</p>
 <p>这里统计美术素材量。多方向功能的实际计费请查看工作台报价。</p>
 
-<h3>找一找，哪个 F 反了？</h3>
+<h3 id="mirror">找一找，哪个 F 反了？</h3>
+<p>拖动滑块逐帧看。左边直接翻转，右边只修正了字母。对照两边脚底的位置。</p>
+<div class="pair">
+<figure><div class="pose raw" aria-hidden="true"></div><figcaption>直接翻转</figcaption></figure>
+<figure><div class="pose fixed" aria-hidden="true"></div><figcaption>修正字母</figcaption></figure>
+</div>
+<div id="scrubber" hidden>
+<button type="button">播放</button>
+<input type="range" min="1" max="6" value="1" step="1" aria-label="行走帧序号">
+<output>1 / 6</output></div>
+
+<script>
+(()=>{
+  const controls=document.querySelector('#scrubber');
+  const slider=controls.querySelector('input');
+  const button=controls.querySelector('button');
+  const counter=controls.querySelector('output');
+  const poses=document.querySelectorAll('.pose');
+  let timer=null;
+  function showFrame(frame){
+    slider.value=frame;
+    counter.textContent=frame+' / 6';
+    for(const pose of poses) pose.style.backgroundPositionX=(frame-1)*20+'%';
+  }
+  function stop(){
+    clearInterval(timer);
+    timer=null;
+    button.textContent='播放';
+  }
+  button.onclick=()=>{
+    if(timer!==null) return stop();
+    button.textContent='暂停';
+    timer=setInterval(()=>showFrame(Number(slider.value)%6+1),1000/6);
+  };
+  slider.oninput=()=>{stop();showFrame(Number(slider.value))};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  controls.hidden=false;
+})();
+</script>
+
 <p>对照 flipped.png 的第 4 行和第 7 行。小信使转向左边，包上的字母也反了。打开 courier.png，检查改正字母后轮廓有没有变化。</p>
 <img width="384" height="512" loading="lazy" style="width:min(100%,384px);height:auto;image-rendering:pixelated" src="../courier.png" alt="八方向像素信使，每行六帧">
 <p><a href="../FrameSprite-Courier.zip" download>下载三张练习图和方向表（ZIP）</a></p>
