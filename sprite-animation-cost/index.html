@@ -63,6 +63,10 @@ update();
 <label>Frames per direction<input type="number" id="cycle" value="6" min="1" max="120" required></label>
 <p id="layout" aria-live="polite">Draw 8 cycles, 48 source frames. A full eight-row sheet has 48 cells.</p>
 </fieldset>
+<div id="sheet-links">
+<p>Compare two exports at 64 px per cell with zero spacing. The links follow your settings above.</p>
+<p><a id="original-size" href="https://www.framesprite.com/tools/sprite-sheet-size-calculator?fw=64&amp;fh=64&amp;frames=48&amp;columns=6&amp;gap=0&amp;pot=0&amp;mip=0&amp;utm_source=fs261204ten_grid_en&amp;utm_medium=organic_resource&amp;utm_campaign=fs261204ten">Original artwork</a> · <a id="full-size" href="https://www.framesprite.com/tools/sprite-sheet-size-calculator?fw=64&amp;fh=64&amp;frames=48&amp;columns=6&amp;gap=0&amp;pot=0&amp;mip=0&amp;utm_source=fs261204ten_grid_en&amp;utm_medium=organic_resource&amp;utm_campaign=fs261204ten">Full eight-row sheet</a></p>
+</div>
 <p>With all three pairs mirrored, six frames per direction takes 30 original frames. An importer that expects eight rows still needs 48 cells. At 64 × 64 pixels per cell with no gaps, that’s 384 × 320 for the source and 384 × 512 for delivery.</p>
 <p>These are artwork counts. Check the workspace quote for multi-direction pricing.</p>
 
@@ -71,19 +75,37 @@ update();
 <img width="384" height="512" loading="lazy" style="width:min(100%,384px);height:auto;image-rendering:pixelated" src="courier.png" alt="Pixel courier in eight directions, six frames in each row">
 <p><a href="FrameSprite-Courier.zip" download>Download the three practice sheets and row map (ZIP)</a></p>
 <p>This hand-coded example uses 64 px cells. Slice with zero spacing, then play each row separately at 6 fps. The row order is N, S, NE, E, SE, NW, W, SW.</p>
+<p><a href="https://www.framesprite.com/character?utm_source=fs261204ten_courier_en&amp;utm_medium=organic_resource&amp;utm_campaign=fs261204ten" id="animate-courier">Try a walk with your own character in FrameSprite</a></p>
 <a href="#motions">Back to the generation estimate</a>
 </article>
 <style>#directions fieldset{min-width:0;border:1px solid #63968a;border-radius:12px;padding:16px}#directions legend{padding:0 6px;color:#ffcf81}#layout{color:#adf7cd;font-weight:bold}</style>
 <script>
 const cycle=document.querySelector('#cycle');
 const layout=document.querySelector('#layout');
+const workspace=new URL(document.querySelector('.cta').href);
+workspace.searchParams.set('utm_source',workspace.searchParams.get('utm_source')+'_walk');
+document.querySelector('#animate-courier').href=workspace.href;
+const sheetLinks=document.querySelector('#sheet-links');
+function setExport(id, rowCount, frameCount, label){
+  const link=document.querySelector(id);
+  const target=new URL(link.href);
+  target.searchParams.set('columns',frameCount);
+  target.searchParams.set('frames',rowCount*frameCount);
+  const ref=new URL(document.querySelector('.cta').href).searchParams.get('utm_source');
+  target.searchParams.set('utm_source',ref+'_grid');
+  link.href=target.href;
+  link.textContent=label+' · '+frameCount*64+' × '+rowCount*64+' px';
+}
 function updateLayout(){
+  sheetLinks.hidden=!cycle.validity.valid;
   if(!cycle.validity.valid){
     layout.textContent="Enter a whole number from 1 to 120.";
     return;
   }
   const rows=8-document.querySelectorAll('[data-pair]:checked').length;
   const frames=cycle.valueAsNumber;
+  setExport('#original-size',rows,frames,"Original artwork");
+  setExport('#full-size',8,frames,"Full sheet");
   layout.textContent="Draw "+rows+" cycles, "+rows*frames+" source frames. A full eight-row sheet has "+8*frames+" cells.";
 }
 document.querySelector('#directions').addEventListener('input',updateLayout);
