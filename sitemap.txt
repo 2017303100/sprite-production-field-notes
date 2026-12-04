@@ -260,3 +260,5 @@ https://2017303100.github.io/sprite-production-field-notes/reference-pose-cleara
 https://2017303100.github.io/sprite-production-field-notes/48-frame-atlas/
 https://2017303100.github.io/sprite-production-field-notes/sprite-readable-at-game-size/
 https://2017303100.github.io/sprite-production-field-notes/godot-character-facing/
+https://2017303100.github.io/sprite-production-field-notes/sprite-animation-cost/
+https://2017303100.github.io/sprite-production-field-notes/sprite-animation-cost/zh/
