@@ -262,3 +262,5 @@ https://2017303100.github.io/sprite-production-field-notes/sprite-readable-at-ga
 https://2017303100.github.io/sprite-production-field-notes/godot-character-facing/
 https://2017303100.github.io/sprite-production-field-notes/sprite-animation-cost/
 https://2017303100.github.io/sprite-production-field-notes/sprite-animation-cost/zh/
+https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/
+https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/zh/
