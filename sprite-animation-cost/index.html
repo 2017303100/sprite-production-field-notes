@@ -14,7 +14,7 @@
 <label>Number of motions<input type="number" min="1" max="999" value="3" id="motions"></label>
 <label>Extra motion runs in total<input type="number" min="0" max="999" value="0" id="extra"></label>
 <output aria-live="polite">From 15 credits · ≈ US$0.18</output>
-<small>Estimated at the upcoming minimum for each run. Production costs US$59.99 for 5,000 credits. This is the allocated credit cost. Higher settings can cost more. Check the current quote in the workspace.</small></main>
+<small>Estimated at the upcoming minimum for each run. Production costs US$59.99 for 5,000 credits. This is the allocated credit cost. Higher settings can cost more. Check the current quote in the workspace.</small></main><p><a href="#directions">Plan an eight-direction walk cycle</a></p>
 <a class="cta" href="https://www.framesprite.com/character?utm_source=fs261204ten_gh_en&amp;utm_medium=referral&amp;utm_campaign=fs261204ten_gh_en">Open the character workspace</a>　<a href="https://www.framesprite.com/pricing">Current prices</a>
 <h2>One drawing, three actions</h2>
 <p>For idle, takeoff and flight, reuse the same side view. Start with flight and inspect the frame where the wings stretch furthest. If a wing touches the edge, add space around the drawing before attempting the other motions.</p>
@@ -32,7 +32,7 @@
 </video></section>
 <style>@media(max-width:620px){#flight-budget video{width:100%!important}}</style>
 <script>
-const [art,motions,extra]=document.querySelectorAll('input');
+const [art,motions,extra]=document.querySelectorAll('main input');
 const output=document.querySelector('output');
 function update(){
  if(![motions,extra].every(input=>input.value!==''&&input.validity.valid)){
@@ -54,4 +54,33 @@ if(['youtube','facebook','linkedin','substack','tiktok','blogger'].includes(chan
 }
 document.addEventListener('input',update);
 update();
-</script></html>
+</script>
+<article id="directions">
+<h2>Plan an eight-direction walk cycle</h2>
+<p>Six frames per direction gives 48 frames for a full walk. Keep north and south separate. Check each remaining pair for mirrored lettering, a shoulder patch, a one-sided bag or a light source that switches sides.</p>
+<fieldset><legend>Select the pairs that can share flipped frames</legend>
+<label>NW ↔ NE<input type="checkbox" data-pair></label><label>W ↔ E<input type="checkbox" data-pair></label><label>SW ↔ SE<input type="checkbox" data-pair></label>
+<label>Frames per direction<input type="number" id="cycle" value="6" min="1" max="120" required></label>
+<p id="layout" aria-live="polite">Draw 8 cycles, 48 source frames. A full eight-row sheet has 48 cells.</p>
+</fieldset>
+<p>With all three pairs mirrored, six frames per direction takes 30 original frames. An importer that expects eight rows still needs 48 cells. At 64 × 64 pixels per cell with no gaps, that’s 384 × 320 for the source and 384 × 512 for delivery.</p>
+<p>These are artwork counts. Check the workspace quote for multi-direction pricing.</p>
+<a href="#motions">Back to the generation estimate</a>
+</article>
+<style>#directions fieldset{min-width:0;border:1px solid #63968a;border-radius:12px;padding:16px}#directions legend{padding:0 6px;color:#ffcf81}#layout{color:#adf7cd;font-weight:bold}</style>
+<script>
+const cycle=document.querySelector('#cycle');
+const layout=document.querySelector('#layout');
+function updateLayout(){
+  if(!cycle.validity.valid){
+    layout.textContent="Enter a whole number from 1 to 120.";
+    return;
+  }
+  const rows=8-document.querySelectorAll('[data-pair]:checked').length;
+  const frames=cycle.valueAsNumber;
+  layout.textContent="Draw "+rows+" cycles, "+rows*frames+" source frames. A full eight-row sheet has "+8*frames+" cells.";
+}
+document.querySelector('#directions').addEventListener('input',updateLayout);
+updateLayout();
+</script>
+</html>
