@@ -44,7 +44,7 @@ function update(){
  output.textContent="From "+credits+" credits · ≈ US$"+money;
 }
 const channel=new URLSearchParams(location.search).get('from');
-if(['youtube','facebook','linkedin','substack','tiktok','blogger'].includes(channel)){
+if(['youtube','facebook','linkedin','substack','tiktok','blogger','ytwalk','liwalk','fbwalk','subwalk'].includes(channel)){
  const link=document.querySelector('.cta');
  const target=new URL(link.href);
  const source='fs261204ten_'+channel+'_calc_'+document.documentElement.lang.slice(0,2);
@@ -65,6 +65,12 @@ update();
 </fieldset>
 <p>With all three pairs mirrored, six frames per direction takes 30 original frames. An importer that expects eight rows still needs 48 cells. At 64 × 64 pixels per cell with no gaps, that’s 384 × 320 for the source and 384 × 512 for delivery.</p>
 <p>These are artwork counts. Check the workspace quote for multi-direction pricing.</p>
+
+<h3>Can you spot the backward F?</h3>
+<p>Compare rows four and seven of flipped.png. The courier turns left and the letter on the bag turns backwards. In courier.png only the lettering changes. The silhouette stays identical.</p>
+<img width="384" height="512" loading="lazy" style="width:min(100%,384px);height:auto;image-rendering:pixelated" src="courier.png" alt="Pixel courier in eight directions, six frames in each row">
+<p><a href="FrameSprite-Courier.zip" download>Download the three practice sheets and row map (ZIP)</a></p>
+<p>This hand-coded example uses 64 px cells. Slice with zero spacing, then play each row separately at 6 fps. The row order is N, S, NE, E, SE, NW, W, SW.</p>
 <a href="#motions">Back to the generation estimate</a>
 </article>
 <style>#directions fieldset{min-width:0;border:1px solid #63968a;border-radius:12px;padding:16px}#directions legend{padding:0 6px;color:#ffcf81}#layout{color:#adf7cd;font-weight:bold}</style>

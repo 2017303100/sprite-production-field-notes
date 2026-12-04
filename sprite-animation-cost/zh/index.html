@@ -33,7 +33,7 @@ function update(){
  output.textContent=""+credits+" 积分起 · 约 ¥"+money;
 }
 const channel=new URLSearchParams(location.search).get('from');
-if(['youtube','facebook','linkedin','substack','tiktok','blogger'].includes(channel)){
+if(['youtube','facebook','linkedin','substack','tiktok','blogger','ytwalk','liwalk','fbwalk','subwalk'].includes(channel)){
  const link=document.querySelector('.cta');
  const target=new URL(link.href);
  const source='fs261204ten_'+channel+'_calc_'+document.documentElement.lang.slice(0,2);
@@ -54,6 +54,12 @@ update();
 </fieldset>
 <p>三对都能镜像时，只需制作 5 组、30 帧。若引擎要求完整八行，仍要补齐为 48 格。以每格 64 × 64 像素、无间距为例，原稿可排成 384 × 320，交付图为 384 × 512。</p>
 <p>这里统计美术素材量。多方向功能的实际计费请查看工作台报价。</p>
+
+<h3>找一找，哪个 F 反了？</h3>
+<p>对照 flipped.png 的第 4 行和第 7 行。小信使转向左边，包上的字母也反了。打开 courier.png，检查改正字母后轮廓有没有变化。</p>
+<img width="384" height="512" loading="lazy" style="width:min(100%,384px);height:auto;image-rendering:pixelated" src="../courier.png" alt="八方向像素信使，每行六帧">
+<p><a href="../FrameSprite-Courier.zip" download>下载三张练习图和方向表（ZIP）</a></p>
+<p>示例由代码绘制。每格 64 像素，间距为零，每行按每秒 6 帧单独播放。行序为上、下、右上、右、右下、左上、左、左下。</p>
 <a href="#motions">返回生成预算</a>
 </article>
 <style>#directions fieldset{min-width:0;border:1px solid #63968a;border-radius:12px;padding:16px}#directions legend{padding:0 6px;color:#ffcf81}#layout{color:#adf7cd;font-weight:bold}</style>
