@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角色走路脚底打滑？用接地帧计算移动速度 | 帧灵</title><meta name="description" content="输入两帧的脚底位置、播放帧率和角色移速，计算接地期间的滑动距离，用动态对照检查走路动画。">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/zh/"><link rel="alternate" hreflang="en" href="https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/"><link rel="alternate" hreflang="zh" href="https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/zh/"><link rel="alternate" hreflang="x-default" href="https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/">
+<style>*{box-sizing:border-box}body{margin:auto;max-width:970px;padding:24px;background:#f8f5ed;color:#162f2c;font:17px/1.58 system-ui,sans-serif}nav,.pair{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}a{color:#056056;text-underline-offset:4px}h1{font-size:clamp(31px,5vw,54px);line-height:1.09;letter-spacing:-.035em;margin:42px 0 16px}h2{line-height:1.2;margin-top:32px}section{padding:24px;background:#133433;color:#fff;border-radius:16px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px}label{font-size:14px}input{display:block;width:100%;padding:10px;font:600 19px monospace;border:1px solid #bad6c8;border-radius:5px}canvas{display:block;width:100%;margin:15px auto}output{display:block;color:#a1f1c5;font-size:21px;font-weight:700;margin-top:18px}button,.cta{display:inline-block;padding:10px 14px;font:600 16px system-ui;background:#b9f9ad;color:#112c27;border:0;border-radius:6px;cursor:pointer;text-decoration:none}.cta{background:#07594a;color:white;margin:12px 0}button+button{background:#e3ede6}small{display:block}p{max-width:75ch}@media(max-width:520px){body{padding:15px}section{padding:14px}form{grid-template-columns:1fr 1fr}output{font-size:18px}}</style>
+<nav><a href="../../">FrameSprite / Field Notes</a><a id="language" href="../">English</a></nav>
+<h1>角色走路脚底打滑？用接地帧计算移动速度</h1><p>脚跟接地时，如果经过 2 个帧间隔向后移动 8 像素，播放速度为每秒 12 帧，角色应向前移动 <b>48 像素/秒</b>。若只走 36 像素/秒，抬脚前就会往后滑 2 像素。</p>
+<section><form id="controls"><label>起点 X · 像素<input type="number" required min="0" max="1000000" step="any" value="38"></label><label>终点 X · 像素<input type="number" required min="0" max="1000000" step="any" value="30"></label><label>帧间隔数<input type="number" required min="1" max="1000000" step="1" value="2"></label><label>帧率<input type="number" required min="0.01" max="1000000" step="any" value="12"></label><label>移速 · 像素/秒<input type="number" required min="-1000000" max="1000000" step="any" value="36"></label></form>
+<output aria-live="polite"></output><canvas width="840" height="212" aria-label="上方为当前脚底位移，下方为校正后接地位置"></canvas>
+<div class="pair"><button id="match">匹配移速</button><button id="reset">恢复示例</button><button id="play">暂停</button></div>
+<p><small>虚线是固定的地面标记。上排显示滑动，下排显示校正后的脚。为方便观察，动画放慢播放并放大了位移。</small></p></section>
+<a class="cta" href="https://cn.framesprite.com/character?utm_source=fs261205am_lab_zh&amp;utm_medium=referral&amp;utm_campaign=fs261205am">去帧灵角色工作台制作侧面走路动作 →</a>
+<small>新价预告：图片生成、序列帧生成即将各 5 积分起，按旗舰版 199.99 元含 4,000 积分折算，每项约 0.25 元起。提交前请核对当前报价。 <a href="https://cn.framesprite.com/pricing">价格说明</a></small>
+<h2>究竟量哪两帧？</h2><p>选固定镜头的侧视动作。先把裁切过的帧放回原画布，对齐锚点。在同一只脚持续接地时，追踪同一个点。第 2、3、4 帧之间只有两个间隔。脚跟离地、改用脚尖支撑时就停止测量。</p>
+<h2>怎么用这个结果？</h2><p>移速 =（起点 X − 终点 X）× 帧率 ÷ 帧间隔数，向右为正。所有输入统一使用原图像素。每个游戏单位对应 32 个原图像素时，48 像素/秒相当于 1.5 单位/秒。各帧停留时长不同时，直接用位移除以实际经过的秒数。</p>
+<p>首尾滑动为零也要检查中间帧。例如中间位置从 34 变成 31，脚在中途仍会后滑 3 像素。逐段检查接地位置，再决定是否要改移动逻辑。</p>
+<a href="../../sprite-animation-cost/zh/#directions">下一步：检查八方向排帧</a>
+<script>
+const q=s=>document.querySelector(s), form=q('form'), c=q('canvas').getContext('2d'),fmt=x=>Number(x.toFixed(4));
+let drift=0,speed=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,phase=1,last=0;
+const source=new URLSearchParams(location.search).get('from');
+if(['blogger','linkedin','substack','facebook','hashnode','youtube'].includes(source)){
+ const a=q('.cta'),u=new URL(a.href);u.searchParams.set('utm_source','fs261205am_'+source+'_lab_zh');a.href=u;q('#language').href+='?from='+source;
+}
+function update(){
+ const valid=form.checkValidity();q('#match').disabled=!valid;q('canvas').hidden=!valid;
+ if(!valid){q('output').textContent='请检查位置，帧率须为正数，间隔须为正整数。';return}
+ const [a,b,n,f,v]=Array.from(form.elements,e=>e.valueAsNumber);
+ speed=(a-b)*f/n;drift=v*n/f+b-a;
+ q('output').textContent='目标 '+fmt(speed)+' px/s · 滑动 '+fmt(drift)+' px';draw()
+}
+function draw(){
+ c.clearRect(0,0,840,212);c.font='bold 30px system-ui';c.fillStyle='white';c.fillText('当前',6,67);c.fillText('校正',6,170);
+ c.fillStyle='#a4b9ac';for(let y=0;y<210;y+=16)c.fillRect(466,y,3,8);
+ for(let i=0;i<2;i++){let y=82+i*102,x=466+(i?0:Math.max(-210,Math.min(210,drift*45))*phase);
+ c.fillStyle='#728d87';c.fillRect(200,y,610,3);c.fillStyle=i?'#b9f9ad':'#ffb678';c.fillRect(x,y-51,34,50);c.fillRect(x,y-25,67,25);c.fillRect(x,y-17,80,17);c.fillStyle='#132b28';c.fillRect(x+5,y-13,8,8)}
+}
+function step(t){if(!playing)return;phase=Math.min(1,((t-last)%2300)/1550);draw();requestAnimationFrame(step)}
+function toggle(){q('#play').textContent=playing?'暂停':'播放';if(playing)requestAnimationFrame(step)}
+form.oninput=update;form.onsubmit=e=>e.preventDefault();q('#play').onclick=()=>{playing=!playing;toggle()};q('#reset').onclick=()=>{form.reset();update()};q('#match').onclick=()=>{form.elements[4].value=speed;update()};update();toggle()
+</script></html>
