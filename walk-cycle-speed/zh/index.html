@@ -16,6 +16,11 @@
 <p id="notice" role="status" style="overflow-wrap:anywhere"></p></details></section>
 <a class="cta" href="https://cn.framesprite.com/character?utm_source=fs261205am_lab_zh&amp;utm_medium=referral&amp;utm_campaign=fs261205am">去帧灵角色工作台制作侧面走路动作 →</a>
 <small>新价预告：图片生成、序列帧生成即将各 5 积分起，按旗舰版 199.99 元含 4,000 积分折算，每项约 0.25 元起。提交前请核对当前报价。 <a href="https://cn.framesprite.com/pricing">价格说明</a></small>
+<article id="one-image"><h2>怎样用一张角色图生成侧面走路循环？</h2>
+<p>准备一张侧面全身图，鞋底下方留一点空白。到角色工作台上传这张图，选择走路动作，再根据人物朝向调整下面的描述。</p>
+<blockquote style="margin:1em 0;padding:1em;border-left:4px solid #54c9a9">角色朝画面右侧原地行走。镜头固定，腰带扣保持在画面中央附近，完整露出鞋底。手臂和对侧腿一起向前，最后回到起始步态，保持侧身。</blockquote>
+<a href="https://cn.framesprite.com/character?utm_source=fs261205eve_walk_zh&amp;utm_medium=referral&amp;utm_campaign=fs261205eve">把动作描述带到帧灵角色工作台 →</a>
+<p>导出透明 PNG 后，把最后两帧接到开头两帧前面播放。右脚跟连续两次落在同一位置，可能是首尾重复。两张姿势相同时，先临时跳过一张试看。如果头也跟着跳，用同尺寸的两帧打开 <a href="../../blink-test/zh/#compare">像素对比工具</a>，再决定要不要调速。</p></article>
 <h2>究竟量哪两帧？</h2><p>选固定镜头的侧视动作。先把裁切过的帧放回原画布，对齐锚点。在同一只脚持续接地时，追踪同一个点。第 2、3、4 帧之间只有两个间隔。脚跟离地、改用脚尖支撑时就停止测量。</p>
 <h2>怎么用这个结果？</h2><p>移速 =（起点 X − 终点 X）× 帧率 ÷ 帧间隔数，向右为正。所有输入统一使用原图像素。每个游戏单位对应 32 个原图像素时，48 像素/秒相当于 1.5 单位/秒。各帧停留时长不同时，直接用位移除以实际经过的秒数。</p>
 <p>首尾滑动为零也要检查中间帧。例如中间位置从 34 变成 31，脚在中途仍会后滑 3 像素。逐段检查接地位置，再决定是否要改移动逻辑。</p>
