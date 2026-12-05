@@ -16,6 +16,8 @@
 <h2>Test a subtle field and an unmistakable edit</h2>
 <p>Prepare one pair with a small brightness shift across a large background and one pair with a strong change at the dot. Confirm that the chosen thresholds produce the two intended review outcomes. Record both values with the asset so another team can reproduce the decision at the same resolution.</p>
 <p>FrameSprite’s <a href="https://www.framesprite.com/guides/pixelmatch-game-art-separate-pixel-threshold-from-whole-icon-change-budget?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=sprite-review-per-pixel-and-region-gates" rel="nofollow">technical guide and test fixture</a> uses separate small and large per-pixel differences to show why the color threshold alone never expresses a permitted count for the full icon.</p>
+<h2>What should stay still during a blink?</h2>
+<p>Run the <a href="blink-test/#example">32 × 32 blink comparison</a> and watch the hair above the eyes. The blink alone changes 12 pixels, all on the eyelids. With the head shifted one pixel, 41 of the 91 changed pixels sit above the eyes. For a portrait that should hold its pose, mark those top 15 rows as a protected region. You can now catch the head movement even if your overall change budget allows 91 pixels.</p>
 <p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
 </body>
 </html>
