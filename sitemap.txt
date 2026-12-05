@@ -266,3 +266,5 @@ https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/
 https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/zh/
 https://2017303100.github.io/sprite-production-field-notes/landing-cue/
 https://2017303100.github.io/sprite-production-field-notes/landing-cue/zh/
+https://2017303100.github.io/sprite-production-field-notes/blink-test/
+https://2017303100.github.io/sprite-production-field-notes/blink-test/zh/
