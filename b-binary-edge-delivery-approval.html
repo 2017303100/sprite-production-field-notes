@@ -14,6 +14,7 @@
 <h2>Mark both sides of the intended cutoff</h2>
 <p>Use similar-color edge pixels with opacity values on opposite sides of the project’s threshold. Export the binary derivative and inspect which samples remain. Make the original and derived preview backgrounds the same so the edge difference is easy to see. Keep the fully invisible and fully covered controls too, but do not rely on them to check the cutoff.</p>
 <p>The FrameSprite <a href="https://www.framesprite.com/guides/wxpython-sprite-review-alpha-to-mask-flattens-half-coverage?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-binary-edge-delivery-approval" rel="nofollow">technical guide and test fixture</a> documents a wxPython conversion that makes alpha 127 and 128 land on opposite sides of a mask at threshold 128. Preserve the original partial coverage and name the generated binary derivative explicitly. On export, reject the wrong format for the receiving platform and compare the original source digest to its baseline so repeated mask generation never overwrites the master.</p>
+<p>Before reducing a portrait to a hard mask, <a href="blink-test/">compare two equal-size PNG frames</a> to locate moving edges. A changed pixel can also mean a color change, so verify the alpha values separately.</p>
 <p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
 </body>
 </html>
