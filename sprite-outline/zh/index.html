@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>为什么角色的细边换到白底就消失了？ | FrameSprite</title><meta name="description" content="同一副像素眼镜，分别放在深浅背景上。拖动灰度和不透明度，检查细边还看不看得见。">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/sprite-outline/zh/"><link rel="alternate" hreflang="en" href="https://2017303100.github.io/sprite-production-field-notes/sprite-outline/"><link rel="alternate" hreflang="zh-CN" href="https://2017303100.github.io/sprite-production-field-notes/sprite-outline/zh/">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5vw 60px;max-width:960px;background:#101921;color:#eef5ff;font:17px/1.55 system-ui}nav{display:flex;justify-content:space-between}a{color:#8ee8ce}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.035em}section{display:flex;gap:14px;flex-wrap:wrap}figure,label{margin:0;flex:1;min-width:125px}canvas{width:100%;aspect-ratio:2;object-fit:contain;image-rendering:pixelated;background:#243444;border-radius:12px}figcaption{font-size:15px}button,.cta{display:inline-block;color:#12242c;background:#95eed1;border:0;border-radius:7px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer}button{background:#d6e1ef;font-size:15px;margin:5px 4px 5px 0}input{display:block;width:100%;margin:6px 0}output{display:block;margin:14px 0;color:#ffd274}details{margin:18px 0}summary{cursor:pointer}small{display:block;margin-top:16px;color:#bdcadd}blockquote{margin:16px 0;border-left:3px solid #95eed1;padding:10px 20px}
+</style></head><body>
+<nav><a href="../../">FrameSprite · Field Notes</a><a href="../">English</a></nav>
+<h1>为什么角色的细边换到白底就消失了？</h1><p>同一副像素眼镜，分别放在深浅背景上。拖动灰度和不透明度，检查细边还看不看得见。</p>
+<section><figure><canvas width="32" height="16"></canvas><figcaption>深色场景 · RGB 24</figcaption></figure><figure><canvas width="32" height="16"></canvas><figcaption>浅色场景 · RGB 248</figcaption></figure></section>
+<section><label>镜框灰度 <b id="grayValue"></b><input id="gray" type="range" min="0" max="255" value="248"></label><label>不透明度 <b id="alphaValue"></b><input id="alpha" type="range" min="0" max="100" value="100"></label></section>
+<button id="match">浅色镜框</button><button id="soft">半透明镜框</button><button id="solid">实心灰框</button>
+<output aria-live="polite"></output>
+<h2>怎么看这两个数</h2>
+<p>读数是镜框合成后与背景的灰度差，范围为 0–255。灰度 248、不透明度 100% 时，浅底上的镜框完全消失，但像素仍然不透明。选“实心灰框”，两边灰度差都变成 112。</p>
+<p>示例在灰度通道中直接混合，四舍五入取整。游戏里的灯光、线性混合和纹理过滤都会影响结果。请用游戏里的实际尺寸再看一眼。</p>
+<h2>重新生成头像前，先做一次对照</h2>
+<p>固定一张 PNG，只替换背景。两种背景都看不到镜框，先检查透明通道。如果只在转头时断开， <a href="../../blink-test/zh/">对比相邻两帧</a>，找出缺口第一次出现的位置。</p>
+<a class="cta" href="https://cn.framesprite.com/character?utm_source=fs261205eve_rim_zh&amp;utm_medium=referral&amp;utm_campaign=fs261205eve">打开帧灵角色工作台 →</a>
+<small>新价格即将上线：图片和序列帧各 5 积分起，按旗舰版 199.99 元含 4000 积分折算，约 0.25 元/次起。现价以工作台为准。</small>
+<script>
+const gray=document.getElementById('gray');
+const alpha=document.getElementById('alpha');
+const canvases=document.querySelectorAll('canvas');
+function preview(){
+  const opacity=Number(alpha.value)/100;
+  document.getElementById('grayValue').textContent=gray.value;
+  document.getElementById('alphaValue').textContent=alpha.value+'%';
+  const gaps=[24,248].map((bg,i)=>{
+    const ctx=canvases[i].getContext('2d');
+    const value=Math.round(Number(gray.value)*opacity+bg*(1-opacity));
+    ctx.fillStyle='rgb('+[bg,bg,bg].join(',')+')';
+    ctx.fillRect(0,0,32,16);
+    ctx.fillStyle='rgb('+[value,value,value].join(',')+')';
+    for(const x of [4,18]){
+      ctx.fillRect(x,4,10,1);
+      ctx.fillRect(x,11,10,1);
+      ctx.fillRect(x,5,1,6);
+      ctx.fillRect(x+9,5,1,6);
+    }
+    ctx.fillRect(14,6,4,1);
+    ctx.fillRect(1,5,3,1);
+    ctx.fillRect(28,5,3,1);
+    return Math.abs(value-bg);
+  });
+  document.querySelector('output').textContent='灰度差 · 深底 / 浅底  '+gaps.join(' / ');
+}
+for(const [id,g,a] of [['match',248,100],['soft',136,25],['solid',136,100]]){
+  document.getElementById(id).onclick=()=>{gray.value=g;alpha.value=a;preview()};
+}
+gray.oninput=alpha.oninput=preview;
+preview();
+</script></body></html>

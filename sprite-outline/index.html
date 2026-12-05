@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why do thin sprite outlines vanish on white? | FrameSprite</title><meta name="description" content="Preview a one-pixel glasses rim on dark and light scenes. Adjust gray and opacity independently.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/sprite-outline/"><link rel="alternate" hreflang="en" href="https://2017303100.github.io/sprite-production-field-notes/sprite-outline/"><link rel="alternate" hreflang="zh-CN" href="https://2017303100.github.io/sprite-production-field-notes/sprite-outline/zh/">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5vw 60px;max-width:960px;background:#101921;color:#eef5ff;font:17px/1.55 system-ui}nav{display:flex;justify-content:space-between}a{color:#8ee8ce}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.035em}section{display:flex;gap:14px;flex-wrap:wrap}figure,label{margin:0;flex:1;min-width:125px}canvas{width:100%;aspect-ratio:2;object-fit:contain;image-rendering:pixelated;background:#243444;border-radius:12px}figcaption{font-size:15px}button,.cta{display:inline-block;color:#12242c;background:#95eed1;border:0;border-radius:7px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer}button{background:#d6e1ef;font-size:15px;margin:5px 4px 5px 0}input{display:block;width:100%;margin:6px 0}output{display:block;margin:14px 0;color:#ffd274}details{margin:18px 0}summary{cursor:pointer}small{display:block;margin-top:16px;color:#bdcadd}blockquote{margin:16px 0;border-left:3px solid #95eed1;padding:10px 20px}
+</style></head><body>
+<nav><a href="../">FrameSprite · Field Notes</a><a href="zh/">中文</a></nav>
+<h1>Why do thin sprite outlines vanish on white?</h1><p>Preview a one-pixel glasses rim on dark and light scenes. Adjust gray and opacity independently.</p>
+<section><figure><canvas width="32" height="16"></canvas><figcaption>Dark scene · RGB 24</figcaption></figure><figure><canvas width="32" height="16"></canvas><figcaption>Light scene · RGB 248</figcaption></figure></section>
+<section><label>Rim gray <b id="grayValue"></b><input id="gray" type="range" min="0" max="255" value="248"></label><label>Opacity <b id="alphaValue"></b><input id="alpha" type="range" min="0" max="100" value="100"></label></section>
+<button id="match">Light rim</button><button id="soft">Faint rim</button><button id="solid">Solid gray</button>
+<output aria-live="polite"></output>
+<h2>Read the two numbers</h2>
+<p>The numbers show how far the rendered rim is from each background on a 0–255 gray scale. At gray 248 and 100% opacity the rim in the light scene disappears completely against 248. Its pixels are still opaque. Choose Solid gray to put both gaps at 112.</p>
+<p>This example blends grayscale channel values directly, rounding the result to the nearest integer. Real game lighting, linear blending and texture filtering can change the result. Test the actual portrait at its in-game size.</p>
+<h2>Before you regenerate a portrait</h2>
+<p>Keep one PNG fixed and switch the background. If the glasses vanish on both, inspect the alpha channel. If the rim breaks only when the head turns, <a href="../blink-test/">compare the two adjacent poses</a> to find where the gap appears.</p>
+<a class="cta" href="https://www.framesprite.com/character?utm_source=fs261205eve_rim_en&amp;utm_medium=referral&amp;utm_campaign=fs261205eve">Animate a portrait in FrameSprite →</a>
+<small>Coming soon: images and animation sequences will each start at 5 credits (about US$0.06 each on the $59.99 / 5,000-credit Production pack). Check today’s quote before generating.</small>
+<script>
+const gray=document.getElementById('gray');
+const alpha=document.getElementById('alpha');
+const canvases=document.querySelectorAll('canvas');
+function preview(){
+  const opacity=Number(alpha.value)/100;
+  document.getElementById('grayValue').textContent=gray.value;
+  document.getElementById('alphaValue').textContent=alpha.value+'%';
+  const gaps=[24,248].map((bg,i)=>{
+    const ctx=canvases[i].getContext('2d');
+    const value=Math.round(Number(gray.value)*opacity+bg*(1-opacity));
+    ctx.fillStyle='rgb('+[bg,bg,bg].join(',')+')';
+    ctx.fillRect(0,0,32,16);
+    ctx.fillStyle='rgb('+[value,value,value].join(',')+')';
+    for(const x of [4,18]){
+      ctx.fillRect(x,4,10,1);
+      ctx.fillRect(x,11,10,1);
+      ctx.fillRect(x,5,1,6);
+      ctx.fillRect(x+9,5,1,6);
+    }
+    ctx.fillRect(14,6,4,1);
+    ctx.fillRect(1,5,3,1);
+    ctx.fillRect(28,5,3,1);
+    return Math.abs(value-bg);
+  });
+  document.querySelector('output').textContent='Gray difference · dark / light  '+gaps.join(' / ');
+}
+for(const [id,g,a] of [['match',248,100],['soft',136,25],['solid',136,100]]){
+  document.getElementById(id).onclick=()=>{gray.value=g;alpha.value=a;preview()};
+}
+gray.oninput=alpha.oninput=preview;
+preview();
+</script></body></html>
