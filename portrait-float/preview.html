@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portrait float · 头像浮动练习 | FrameSprite</title>
+<style>
+body{background:#101820;color:#eff9ff;max-width:720px;padding:22px;margin:auto;font:17px/1.6 system-ui}canvas{image-rendering:pixelated;width:100%;background:#253948}#pose{display:block;width:min(100%,240px);margin:auto}button,a{display:inline-block;font:inherit;padding:8px 12px;margin:5px 2px;background:#a5f7d6;color:#112529;border:0;border-radius:6px;cursor:pointer}input{width:100%;margin:8px 0}h1{line-height:1.2}small{display:block}output{color:#ffda84}label{display:block}#grid{margin-top:14px}
+</style>
+<h1>One image, eight frames<br><span lang="zh-CN">一张图，八帧浮动</span></h1>
+<p>Choose a transparent PNG. The entire image moves up and down. Its pose stays fixed. All processing runs in this tab.</p>
+<p lang="zh-CN">选一张透明 PNG，整张图上下浮动，姿势保持原样。文件在当前页面本地处理。</p>
+<canvas id="pose" width="40" height="40" aria-label="Current frame · 当前帧"></canvas>
+<button id="play">Play · 播放</button><button id="step">Next · 下一帧</button><button id="reset">Sample · 示例</button>
+<output id="status" aria-live="polite"></output>
+<label>PNG · 1–512 px per side / 每边 1 至 512 像素<input id="file" type="file" accept="image/png"></label>
+<small id="size"></small><canvas id="grid" width="160" height="80" aria-label="4 by 2 atlas · 四列两行"></canvas>
+<button id="save">Save sheet · 保存图集</button><button id="single">Save current PNG · 保存当前帧</button>
+<p>Read left to right, then down. Import as four columns and two rows. Use 8 fps and keep the same center pivot. There are four pixels of padding per side before motion.</p>
+<p lang="zh-CN">从左到右、从上到下切成四列两行，每秒 8 帧，各帧中心锚点一致。移动前每边留 4 像素空白。</p>
+<script>
+const get=id=>document.getElementById(id);
+const pose=get('pose'),grid=get('grid'),statusLine=get('status');
+const offsets=[0,-1,-2,-1,0,1,2,1];
+let index=0,interval=null,version=0,ready=false;
+function display(){
+  const w=pose.width,h=pose.height,ctx=pose.getContext('2d');
+  ctx.clearRect(0,0,w,h);
+  ctx.drawImage(grid,index%4*w,Math.floor(index/4)*h,w,h,0,0,w,h);
+}
+function stop(){
+  clearInterval(interval);
+  interval=null;
+  get('play').textContent='Play · 播放';
+}
+function describe(){
+  statusLine.textContent=(index+1)+'/8 · Δy '+offsets[index]+' px';
+}
+function install(image){
+  const w=image.naturalWidth+8,h=image.naturalHeight+8;
+  pose.width=w;pose.height=h;grid.width=4*w;grid.height=2*h;
+  const ctx=grid.getContext('2d');
+  offsets.forEach((dy,i)=>ctx.drawImage(image,i%4*w+4,Math.floor(i/4)*h+4+dy));
+  index=0;
+  get('size').textContent='Cell · 单格 '+w+' × '+h+' px / Sheet · 图集 '+grid.width+' × '+grid.height+' px';
+  display();
+  describe();
+  ready=true;
+}
+async function load(file){
+  stop();
+  const turn=++version;
+  ready=false;
+  statusLine.textContent='Loading · 载入中';
+  const image=new Image();
+  try {
+    if(file && file.type!=='image/png') throw Error();
+    image.src=file?URL.createObjectURL(file):'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA9ElEQVR4Ae3BoU7DUBSA4f+e3BeYmZ5EISHzhOJnaVJ1+wJ7jL7AppYMW08XfNNJ1GR1TR+hQEIT0uyWtRSO4fv4p81wgdf4oWGE682z4RuCMoPHJrht+LRczBgjL2tacVYYzhCUWTyWixl/QVBmmVBe1gxlmZBLIrq26x19BGUWj7ys+eCSiN8kKBOUWQaYr/a0qjSka77a06rSkEsIygRllgGqNKRPlYYMJSizjLRd7/jKJRFjWEZyScQULB5xVhjeuSRq+IE4Kww9BGWGM+5fnho8spsr+gTHEz6Hu0dDh6BMUGYZKDiemJKgTFAmKBOUvQEdjjJ8fY+kFgAAAABJRU5ErkJggg==';
+    await image.decode();
+    if(turn!==version)return;
+    if(Math.max(image.naturalWidth,image.naturalHeight)>512)throw Error();
+    install(image);
+  }catch{
+    if(turn===version)statusLine.textContent='Choose a PNG up to 512 px or reset · 请选择 512 像素以内的 PNG 或点示例恢复';
+  }finally{
+    if(file && image.src.startsWith('blob:'))URL.revokeObjectURL(image.src);
+  }
+}
+function next(){
+  index=(index+1)%8;
+  display();
+}
+get('play').onclick=()=>{
+  if(!ready)return;
+  if(interval!==null){stop();describe();return}
+  statusLine.textContent='8 fps · 1 s';
+  get('play').textContent='Pause · 暂停';
+  interval=setInterval(next,125);
+};
+get('step').onclick=()=>{if(ready){stop();next();describe()}};
+get('file').onchange=e=>{if(e.target.files.length)load(e.target.files[0])};
+get('reset').onclick=()=>{get('file').value='';load()};
+function save(canvas,name){
+  if(!ready)return;
+  stop();describe();
+  const link=document.createElement('a');
+  link.href=canvas.toDataURL('image/png');
+  link.download=name+'.png';
+  link.click();
+}
+get('save').onclick=()=>save(grid,'sheet');
+get('single').onclick=()=>save(pose,'float_0'+index);
+load();
+</script></html>
