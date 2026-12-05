@@ -7,13 +7,16 @@
 </style></head><body>
 <nav><a href="../../">FrameSprite · Field Notes</a><a href="../">English</a></nav>
 <h1>像素角色眨眼时，哪里跟着动了？</h1><p>在浏览器本地叠加两张透明 PNG，用像素差异图检查眨眼时头发、衣领和轮廓是否移位。</p>
-<section><figure><canvas></canvas><figcaption>睁眼</figcaption></figure><figure><canvas></canvas><figcaption>闭眼</figcaption></figure><figure><canvas></canvas><figcaption>半透明叠加</figcaption></figure><figure><canvas></canvas><figcaption>变化像素</figcaption></figure></section>
+<section id="example"><figure><canvas></canvas><figcaption>睁眼</figcaption></figure><figure><canvas></canvas><figcaption>闭眼</figcaption></figure><figure><canvas></canvas><figcaption>半透明叠加</figcaption></figure><figure><canvas></canvas><figcaption>变化像素</figcaption></figure></section>
 <output aria-live="polite"></output>
 <button id="steady">只动眼皮</button><button id="shift">头部右移 1 像素</button>
-<details><summary>用自己的两帧在本地对比</summary>
+<details id="compare"><summary>用自己的两帧在本地对比</summary>
 <p>选择两张同尺寸 PNG，最大 2048 × 2048。图片只在当前标签页处理。</p>
 <section><label>第一帧<input type="file" accept="image/png"></label><label>第二帧<input type="file" accept="image/png"></label></section></details>
 <p>金色标出透明度或可见颜色变化，忽略全透明像素的颜色。头发边缘亮起、衣领没亮，先看头部有没有动。衣领也亮了，先核对裁剪原点。</p>
+<h2>为什么只偏一像素，变化却多了 79 个？</h2>
+<p>示例头像为 32 × 32 像素。点“只动眼皮”，每只眼睛少了两行，每行 3 像素，两眼共变 12 个像素。点“头部右移 1 像素”，变化数升到 91。头发两侧同时露出新的边界。只看最上面 15 行，变化数就从 0 升到 41。底部 8 行的衣领和衣服始终没动。</p>
+<p>可以把不该动的区域单独圈出来检查。每张角色图的轮廓都不同，91 只适用于这个示例。如果差异图没变，镜框却在浅色场景消失，可以<a href="../../sprite-outline/zh/#example">换两种底色检查镜框对比度</a>。</p>
 <h2>做一张会眨眼的对话头像</h2>
 <blockquote>平视镜头，轻眨一次眼。嘴角、刘海、双肩保持原位，镜头固定。</blockquote>
 <p>上传角色图，试用上方动作描述，导出透明序列帧。先对比睁眼和闭眼，再对比眨眼前后两张睁眼图，检查复位时有没有偏移。</p>
