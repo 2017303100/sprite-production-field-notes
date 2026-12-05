@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>像素角色眨眼时，哪里跟着动了？ | FrameSprite</title><meta name="description" content="在浏览器本地叠加两张透明 PNG，用像素差异图检查眨眼时头发、衣领和轮廓是否移位。">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/blink-test/zh/"><link rel="alternate" hreflang="en" href="https://2017303100.github.io/sprite-production-field-notes/blink-test/"><link rel="alternate" hreflang="zh-CN" href="https://2017303100.github.io/sprite-production-field-notes/blink-test/zh/">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5vw 60px;max-width:960px;background:#101921;color:#eef5ff;font:17px/1.55 system-ui}nav{display:flex;justify-content:space-between}a{color:#8ee8ce}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.035em}section{display:flex;gap:14px;flex-wrap:wrap}figure,label{margin:0;flex:1;min-width:125px}canvas{width:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;background:#243444;border-radius:12px}figcaption{font-size:15px}button,.cta{display:inline-block;color:#12242c;background:#95eed1;border:0;border-radius:7px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer}button{background:#d6e1ef;font-size:15px;margin:5px 4px 5px 0}input{display:block;width:100%;margin:6px 0}output{display:block;margin:14px 0;color:#ffd274}details{margin:18px 0}summary{cursor:pointer}small{display:block;margin-top:16px;color:#bdcadd}blockquote{margin:16px 0;border-left:3px solid #95eed1;padding:10px 20px}
+</style></head><body>
+<nav><a href="../../">FrameSprite · Field Notes</a><a href="../">English</a></nav>
+<h1>像素角色眨眼时，哪里跟着动了？</h1><p>在浏览器本地叠加两张透明 PNG，用像素差异图检查眨眼时头发、衣领和轮廓是否移位。</p>
+<section><figure><canvas></canvas><figcaption>睁眼</figcaption></figure><figure><canvas></canvas><figcaption>闭眼</figcaption></figure><figure><canvas></canvas><figcaption>半透明叠加</figcaption></figure><figure><canvas></canvas><figcaption>变化像素</figcaption></figure></section>
+<output aria-live="polite"></output>
+<button id="steady">只动眼皮</button><button id="shift">头部右移 1 像素</button>
+<details><summary>用自己的两帧在本地对比</summary>
+<p>选择两张同尺寸 PNG，最大 2048 × 2048。图片只在当前标签页处理。</p>
+<section><label>第一帧<input type="file" accept="image/png"></label><label>第二帧<input type="file" accept="image/png"></label></section></details>
+<p>金色标出透明度或可见颜色变化，忽略全透明像素的颜色。头发边缘亮起、衣领没亮，先看头部有没有动。衣领也亮了，先核对裁剪原点。</p>
+<h2>做一张会眨眼的对话头像</h2>
+<blockquote>平视镜头，轻眨一次眼。嘴角、刘海、双肩保持原位，镜头固定。</blockquote>
+<p>上传角色图，试用上方动作描述，导出透明序列帧。先对比睁眼和闭眼，再对比眨眼前后两张睁眼图，检查复位时有没有偏移。</p>
+<a class="cta" href="https://cn.framesprite.com/character?utm_source=fs261205eve_blink_zh&amp;utm_medium=referral&amp;utm_campaign=fs261205eve">打开帧灵角色工作台 →</a>
+<small>新价格即将上线：图片和序列帧各 5 积分起，按旗舰版 199.99 元含 4000 积分折算，约 0.25 元/次起。现价以工作台为准。</small>
+<script>
+const panels = Array.from(document.querySelectorAll('canvas'), c => c.getContext('2d'));
+const statusLine = document.querySelector('output');
+const files = Array.from(document.querySelectorAll('input'));
+let revision = 0;
+function resize(w,h) {
+  for (const ctx of panels) {
+    ctx.canvas.width = w;
+    ctx.canvas.height = h;
+  }
+}
+function compare() {
+  const [a,b,overlay,map] = panels;
+  const {width:w,height:h} = a.canvas;
+  overlay.drawImage(a.canvas,0,0);
+  overlay.globalAlpha = 0.5;
+  overlay.drawImage(b.canvas,0,0);
+  const x = a.getImageData(0,0,w,h).data;
+  const y = b.getImageData(0,0,w,h).data;
+  const diff = map.createImageData(w,h);
+  let count = 0;
+  for (let i=0;i<x.length;i+=4) {
+    if (x[i+3]===y[i+3] && (!x[i+3] || (x[i]===y[i] && x[i+1]===y[i+1] && x[i+2]===y[i+2]))) continue;
+    diff.data.set([255,196,74,255],i);
+    count++;
+  }
+  map.putImageData(diff,0,0);
+  statusLine.textContent = w+' × '+h+' · '+count+' / '+w*h+' 个像素有变化';
+}
+function example(offset) {
+  revision++;
+  files.forEach(f => f.value='');
+  resize(32,32);
+  panels.slice(0,2).forEach((ctx,index)=>{
+    function block(color,x,y,w,h) {
+      ctx.fillStyle=color;
+      ctx.fillRect(x,y,w,h);
+    }
+    block('#46bca4',5,24,22,8);
+    block('#fff2cc',12,24,8,3);
+    ctx.translate(index*offset,0);
+    block('#994737',6,5,20,17);
+    block('#ffd397',8,10,16,14);
+    block('#d26748',9,3,14,6);
+    block('#d26748',6,7,13,5);
+    for(const x of [11,19]) block('#15263a',x,index?17:15,3,index?1:3);
+    block('#994737',14,20,4,1);
+    ctx.resetTransform();
+  });
+  compare();
+}
+document.getElementById('steady').onclick=()=>example(0);
+document.getElementById('shift').onclick=()=>example(1);
+async function loadPair(){
+  const ticket=++revision;
+  const pair=files.map(f=>f.files[0]);
+  statusLine.textContent='选齐两张 PNG 后更新预览。';
+  if(!pair.every(Boolean)) return;
+  try {
+    const [a,b]=await Promise.all(pair.map(async file=>{
+      if(file.type!=='image/png') throw Error();
+      const image=new Image();
+      image.src=URL.createObjectURL(file);
+      try {await image.decode();return image} finally {URL.revokeObjectURL(image.src)}
+    }));
+    if(ticket!==revision) return;
+    if(a.width!==b.width || a.height!==b.height || Math.max(a.width,a.height)>2048) throw Error();
+    resize(a.width,a.height);
+    panels[0].drawImage(a,0,0);
+    panels[1].drawImage(b,0,0);
+    compare();
+  } catch {
+    if(ticket===revision) statusLine.textContent='预览未更新，请选用同尺寸 PNG，最大 2048 × 2048。';
+  }
+}
+files.forEach(f=>f.onchange=loadPair);
+example(0);
+</script></body></html>
