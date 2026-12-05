@@ -7,13 +7,16 @@
 </style></head><body>
 <nav><a href="../../">FrameSprite · Field Notes</a><a href="../">English</a></nav>
 <h1>为什么角色的细边换到白底就消失了？</h1><p>同一副像素眼镜，分别放在深浅背景上。拖动灰度和不透明度，检查细边还看不看得见。</p>
-<section><figure><canvas width="32" height="16"></canvas><figcaption>深色场景 · RGB 24</figcaption></figure><figure><canvas width="32" height="16"></canvas><figcaption>浅色场景 · RGB 248</figcaption></figure></section>
+<section id="example"><figure><canvas width="32" height="16"></canvas><figcaption>深色场景 · RGB 24</figcaption></figure><figure><canvas width="32" height="16"></canvas><figcaption>浅色场景 · RGB 248</figcaption></figure></section>
 <section><label>镜框灰度 <b id="grayValue"></b><input id="gray" type="range" min="0" max="255" value="248"></label><label>不透明度 <b id="alphaValue"></b><input id="alpha" type="range" min="0" max="100" value="100"></label></section>
 <button id="match">浅色镜框</button><button id="soft">半透明镜框</button><button id="solid">实心灰框</button>
 <output aria-live="polite"></output>
 <h2>怎么看这两个数</h2>
 <p>读数是镜框合成后与背景的灰度差，范围为 0–255。灰度 248、不透明度 100% 时，浅底上的镜框完全消失，但像素仍然不透明。选“实心灰框”，两边灰度差都变成 112。</p>
 <p>示例在灰度通道中直接混合，四舍五入取整。游戏里的灯光、线性混合和纹理过滤都会影响结果。请用游戏里的实际尺寸再看一眼。</p>
+<h2>怎么区分颜色太浅和透明度太低？</h2>
+<p>先选“实心灰框”，再选“半透明镜框”。两次镜框灰度都是 136，不透明度从 100% 降到 25%。在灰度 24 的深底上，合成值为 136 × 0.25 + 24 × 0.75 = 52。在灰度 248 的浅底上，合成值为 220。两侧灰度差都从 112 降到 28。</p>
+<p>如果细线在两种背景上同时变淡，先查不透明度。如果只在一种底色上看不清，保持不透明度固定，调整镜框灰度，观察哪一侧先恢复可见。</p>
 <h2>重新生成头像前，先做一次对照</h2>
 <p>固定一张 PNG，只替换背景。两种背景都看不到镜框，先检查透明通道。如果只在转头时断开， <a href="../../blink-test/zh/">对比相邻两帧</a>，找出缺口第一次出现的位置。</p>
 <a class="cta" href="https://cn.framesprite.com/character?utm_source=fs261205eve_rim_zh&amp;utm_medium=referral&amp;utm_campaign=fs261205eve">打开帧灵角色工作台 →</a>
