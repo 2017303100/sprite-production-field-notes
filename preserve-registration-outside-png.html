@@ -16,6 +16,8 @@
 <h2>Compare behavior after the optimization</h2>
 <p>Load the original and stripped versions using the intended manifest. Plot the foot anchor against a static floor marker. Both deliveries should place the artwork the same way. Also load the stripped file without the manifest and expect a clear failure where the anchor is required instead of silently assuming the image center.</p>
 <p>FrameSprite’s <a href="https://www.framesprite.com/guides/optipng-game-art-preserve-transparency-while-removing-optipng-metadata?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261128&amp;utm_content=preserve-registration-outside-png" rel="nofollow">technical guide and test fixture</a> measures a lossless OptiPNG output that retains indexed transparency while removing text and other metadata. The sidecar control tests the game behavior that a pixel comparison alone misses.</p>
+<h2>Do the frames jump before import?</h2>
+<p>Use the <a href="blink-test/#compare">local two-PNG overlay</a> on equal-size original and optimized frames. A difference along opposite edges of the silhouette suggests a translation within the canvas. If the decoded images match but the character jumps in the game, compare the importer’s pivot and the manifest anchor next. The overlay only checks the pixels.</p>
 <p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Illustrative examples are labeled in the text.</em></p></article></main>
 </body>
 </html>
