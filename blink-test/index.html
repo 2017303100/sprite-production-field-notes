@@ -7,13 +7,16 @@
 </style></head><body>
 <nav><a href="../">FrameSprite · Field Notes</a><a href="zh/">中文</a></nav>
 <h1>Sprite blink test: what moved besides the eyes?</h1><p>Compare two transparent PNG frames locally. Find stray movement with a 50% overlay and a pixel difference map.</p>
-<section><figure><canvas></canvas><figcaption>Open eyes</figcaption></figure><figure><canvas></canvas><figcaption>Closed eyes</figcaption></figure><figure><canvas></canvas><figcaption>50% overlay</figcaption></figure><figure><canvas></canvas><figcaption>Changed pixels</figcaption></figure></section>
+<section id="example"><figure><canvas></canvas><figcaption>Open eyes</figcaption></figure><figure><canvas></canvas><figcaption>Closed eyes</figcaption></figure><figure><canvas></canvas><figcaption>50% overlay</figcaption></figure><figure><canvas></canvas><figcaption>Changed pixels</figcaption></figure></section>
 <output aria-live="polite"></output>
 <button id="steady">Blink only</button><button id="shift">Move the head 1 px</button>
-<details><summary>Compare your own PNGs locally</summary>
+<details id="compare"><summary>Compare your own PNGs locally</summary>
 <p>Choose two equal-size PNGs up to 2048 × 2048. Images stay in this tab.</p>
 <section><label>First frame<input type="file" accept="image/png"></label><label>Second frame<input type="file" accept="image/png"></label></section></details>
 <p>Gold marks any change in alpha or visible RGB. Fully transparent colors are ignored. A thin ring around the hair with a still collar suggests head motion. If the collar moves too, check the crop origin before regenerating.</p>
+<h2>Why does a one-pixel shift change 79 more pixels?</h2>
+<p>In this 32 × 32 example, Blink only removes two rows of three pixels from each eye. That changes 12 pixels. Select Move the head 1 px and the count rises to 91 as both sides of the hair move. In the top 15 rows alone, the count goes from 0 to 41. The bottom eight rows stay identical in both tests.</p>
+<p>Use a region that should stay still as your reference. The exact counts depend on the drawing. If the frames match but the glasses disappear on a pale scene, <a href="../sprite-outline/#example">check the rim against two backgrounds</a>.</p>
 <h2>Try a dialogue portrait</h2>
 <blockquote>Face the camera and blink once. Keep the mouth, fringe and shoulders still. No camera movement.</blockquote>
 <p>Upload your portrait, use the prompt above and export transparent frames. Compare the open and closed poses here. Then compare two open poses to catch a shift during recovery.</p>
