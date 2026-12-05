@@ -17,6 +17,14 @@
 <h2>怎么区分颜色太浅和透明度太低？</h2>
 <p>先选“实心灰框”，再选“半透明镜框”。两次镜框灰度都是 136，不透明度从 100% 降到 25%。在灰度 24 的深底上，合成值为 136 × 0.25 + 24 × 0.75 = 52。在灰度 248 的浅底上，合成值为 220。两侧灰度差都从 112 降到 28。</p>
 <p>如果细线在两种背景上同时变淡，先查不透明度。如果只在一种底色上看不清，保持不透明度固定，调整镜框灰度，观察哪一侧先恢复可见。</p>
+<article id="white-fringe">
+<h2>透明 PNG 为什么还有一圈白边？</h2>
+<p>在黑色轮廓上取一个半透明边缘像素。如果它混入白底，灰度已经变成 128，再以 50% 不透明度叠到灰度 24 的底色上，结果是 76。干净的黑边在相同条件下应该是 12。</p>
+<section><figure><div style="height:70px;background:linear-gradient(to right,#000 40%,rgb(12,12,12) 40% 60%,#181818 60%)"></div><figcaption>干净黑边 · 12</figcaption></figure><figure><div style="height:70px;background:linear-gradient(to right,#000 40%,rgb(76,76,76) 40% 60%,#181818 60%)"></div><figcaption>混入白底 · 76</figcaption></figure></section>
+<p>把上方不透明度调成 50%，分别把镜框灰度设为 0 和 128。上方显示的是与背景的绝对差值，所以深底读数分别是 12 和 52。</p>
+<p>整张图都没有透明像素时，先回到抠图步骤。如果只有软边泛白，对照原画确认后再修正受污染的边缘颜色。如果导入引擎之后才出现白边，先检查混合方式和纹理过滤。</p>
+
+</article>
 <h2>重新生成头像前，先做一次对照</h2>
 <p>固定一张 PNG，只替换背景。两种背景都看不到镜框，先检查透明通道。如果只在转头时断开， <a href="../../blink-test/zh/">对比相邻两帧</a>，找出缺口第一次出现的位置。</p>
 <a class="cta" href="https://cn.framesprite.com/character?utm_source=fs261205eve_rim_zh&amp;utm_medium=referral&amp;utm_campaign=fs261205eve">打开帧灵角色工作台 →</a>
