@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprite blink test: what moved besides the eyes? | FrameSprite</title><meta name="description" content="Compare two transparent PNG frames locally. Find stray movement with a 50% overlay and a pixel difference map.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/blink-test/"><link rel="alternate" hreflang="en" href="https://2017303100.github.io/sprite-production-field-notes/blink-test/"><link rel="alternate" hreflang="zh-CN" href="https://2017303100.github.io/sprite-production-field-notes/blink-test/zh/">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5vw 60px;max-width:960px;background:#101921;color:#eef5ff;font:17px/1.55 system-ui}nav{display:flex;justify-content:space-between}a{color:#8ee8ce}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.035em}section{display:flex;gap:14px;flex-wrap:wrap}figure,label{margin:0;flex:1;min-width:125px}canvas{width:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;background:#243444;border-radius:12px}figcaption{font-size:15px}button,.cta{display:inline-block;color:#12242c;background:#95eed1;border:0;border-radius:7px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer}button{background:#d6e1ef;font-size:15px;margin:5px 4px 5px 0}input{display:block;width:100%;margin:6px 0}output{display:block;margin:14px 0;color:#ffd274}details{margin:18px 0}summary{cursor:pointer}small{display:block;margin-top:16px;color:#bdcadd}blockquote{margin:16px 0;border-left:3px solid #95eed1;padding:10px 20px}
+</style></head><body>
+<nav><a href="../">FrameSprite · Field Notes</a><a href="zh/">中文</a></nav>
+<h1>Sprite blink test: what moved besides the eyes?</h1><p>Compare two transparent PNG frames locally. Find stray movement with a 50% overlay and a pixel difference map.</p>
+<section><figure><canvas></canvas><figcaption>Open eyes</figcaption></figure><figure><canvas></canvas><figcaption>Closed eyes</figcaption></figure><figure><canvas></canvas><figcaption>50% overlay</figcaption></figure><figure><canvas></canvas><figcaption>Changed pixels</figcaption></figure></section>
+<output aria-live="polite"></output>
+<button id="steady">Blink only</button><button id="shift">Move the head 1 px</button>
+<details><summary>Compare your own PNGs locally</summary>
+<p>Choose two equal-size PNGs up to 2048 × 2048. Images stay in this tab.</p>
+<section><label>First frame<input type="file" accept="image/png"></label><label>Second frame<input type="file" accept="image/png"></label></section></details>
+<p>Gold marks any change in alpha or visible RGB. Fully transparent colors are ignored. A thin ring around the hair with a still collar suggests head motion. If the collar moves too, check the crop origin before regenerating.</p>
+<h2>Try a dialogue portrait</h2>
+<blockquote>Face the camera and blink once. Keep the mouth, fringe and shoulders still. No camera movement.</blockquote>
+<p>Upload your portrait, use the prompt above and export transparent frames. Compare the open and closed poses here. Then compare two open poses to catch a shift during recovery.</p>
+<a class="cta" href="https://www.framesprite.com/character?utm_source=fs261205eve_blink_en&amp;utm_medium=referral&amp;utm_campaign=fs261205eve">Animate a portrait in FrameSprite →</a>
+<small>Coming soon: images and animation sequences will each start at 5 credits (about US$0.06 each on the $59.99 / 5,000-credit Production pack). Check today’s quote before generating.</small>
+<script>
+const panels = Array.from(document.querySelectorAll('canvas'), c => c.getContext('2d'));
+const statusLine = document.querySelector('output');
+const files = Array.from(document.querySelectorAll('input'));
+let revision = 0;
+function resize(w,h) {
+  for (const ctx of panels) {
+    ctx.canvas.width = w;
+    ctx.canvas.height = h;
+  }
+}
+function compare() {
+  const [a,b,overlay,map] = panels;
+  const {width:w,height:h} = a.canvas;
+  overlay.drawImage(a.canvas,0,0);
+  overlay.globalAlpha = 0.5;
+  overlay.drawImage(b.canvas,0,0);
+  const x = a.getImageData(0,0,w,h).data;
+  const y = b.getImageData(0,0,w,h).data;
+  const diff = map.createImageData(w,h);
+  let count = 0;
+  for (let i=0;i<x.length;i+=4) {
+    if (x[i+3]===y[i+3] && (!x[i+3] || (x[i]===y[i] && x[i+1]===y[i+1] && x[i+2]===y[i+2]))) continue;
+    diff.data.set([255,196,74,255],i);
+    count++;
+  }
+  map.putImageData(diff,0,0);
+  statusLine.textContent = w+' × '+h+' · '+count+' / '+w*h+' pixels changed';
+}
+function example(offset) {
+  revision++;
+  files.forEach(f => f.value='');
+  resize(32,32);
+  panels.slice(0,2).forEach((ctx,index)=>{
+    function block(color,x,y,w,h) {
+      ctx.fillStyle=color;
+      ctx.fillRect(x,y,w,h);
+    }
+    block('#46bca4',5,24,22,8);
+    block('#fff2cc',12,24,8,3);
+    ctx.translate(index*offset,0);
+    block('#994737',6,5,20,17);
+    block('#ffd397',8,10,16,14);
+    block('#d26748',9,3,14,6);
+    block('#d26748',6,7,13,5);
+    for(const x of [11,19]) block('#15263a',x,index?17:15,3,index?1:3);
+    block('#994737',14,20,4,1);
+    ctx.resetTransform();
+  });
+  compare();
+}
+document.getElementById('steady').onclick=()=>example(0);
+document.getElementById('shift').onclick=()=>example(1);
+async function loadPair(){
+  const ticket=++revision;
+  const pair=files.map(f=>f.files[0]);
+  statusLine.textContent='Select both PNGs to replace the preview.';
+  if(!pair.every(Boolean)) return;
+  try {
+    const [a,b]=await Promise.all(pair.map(async file=>{
+      if(file.type!=='image/png') throw Error();
+      const image=new Image();
+      image.src=URL.createObjectURL(file);
+      try {await image.decode();return image} finally {URL.revokeObjectURL(image.src)}
+    }));
+    if(ticket!==revision) return;
+    if(a.width!==b.width || a.height!==b.height || Math.max(a.width,a.height)>2048) throw Error();
+    resize(a.width,a.height);
+    panels[0].drawImage(a,0,0);
+    panels[1].drawImage(b,0,0);
+    compare();
+  } catch {
+    if(ticket===revision) statusLine.textContent='Preview unchanged. Use matching PNGs up to 2048 × 2048.';
+  }
+}
+files.forEach(f=>f.onchange=loadPair);
+example(0);
+</script></body></html>
