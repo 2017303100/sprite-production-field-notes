@@ -14,6 +14,8 @@
 <h2>Add a second drawing after the recolor</h2>
 <p>Begin with two pixels on the badge that have different fractional opacity. Recolor both by running the actual GPU pass and read back the bytes. The color should change and the two alpha values should survive independently. Immediately draw a different icon into a region where the new coverage is supposed to change. Check that its alpha is written normally.</p>
 <p>The FrameSprite <a href="https://www.framesprite.com/guides/moderngl-game-art-replace-ui-colors-without-clearing-destination-alpha?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-alpha-preserving-recolor-and-state-reset" rel="nofollow">technical guide and test fixture</a> describes the ModernGL framebuffer channel mask used to preserve alpha in a native control. Restore the intended mask after the recolor, including when the pass is skipped or returns early. A small two-stage regression catches both possible failures: loss of coverage in the first pass and unintended retention of coverage in the second.</p>
+<h2>Check readability after the alpha test</h2>
+<p>Open the <a href="sprite-outline/#example">grayscale outline experiment</a> and switch from Light rim to Solid gray. Both presets keep opacity at 100%. The rim’s gray difference against the light scene rises from 0 to 112. A team badge can pass an alpha check and still need a different color for one menu theme.</p>
 <p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
 </body>
 </html>
