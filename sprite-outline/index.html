@@ -17,6 +17,14 @@
 <h2>Is the rim too light or too transparent?</h2>
 <p>Switch from Solid gray to Faint rim. Both use gray 136. Reducing opacity from 100% to 25% gives 136 × 0.25 + 24 × 0.75 = 52 on the dark background and 220 on the light one. Both gray differences drop from 112 to 28.</p>
 <p>If the line fades on both backgrounds, check its opacity. If it vanishes on only one, hold opacity steady and move the rim gray slider to see when it reappears.</p>
+<article id="white-fringe">
+<h2>Why does my transparent PNG have a white fringe?</h2>
+<p>Sample a partly transparent pixel on a black outline. If its gray value is already 128 from a white backdrop and you apply 50% opacity again over gray 24, the result is 76. The intended black edge at the same opacity would be 12.</p>
+<section><figure><div style="height:70px;background:linear-gradient(to right,#000 40%,rgb(12,12,12) 40% 60%,#181818 60%)"></div><figcaption>Clean black · 12</figcaption></figure><figure><div style="height:70px;background:linear-gradient(to right,#000 40%,rgb(76,76,76) 40% 60%,#181818 60%)"></div><figcaption>White mixed in · 76</figcaption></figure></section>
+<p>To reproduce it, set opacity to 50% above and compare gray 0 with gray 128. The viewer reports the absolute gap from the background, so the dark side reads 12 and 52.</p>
+<p>If your PNG has no transparent pixels at all, go back to the cutout. If only the soft edge is pale, compare against the original artwork before replacing contaminated edge colors. If it looks clean until import, check the renderer’s alpha convention and texture filtering first.</p>
+<p><a href="https://www.framesprite.com/guides/transparent-sprite-sheet-maker?utm_source=fs261205eve_matte_guide&amp;utm_medium=referral&amp;utm_campaign=fs261205eve">Check a transparent sprite sheet before engine import</a></p>
+</article>
 <h2>Before you regenerate a portrait</h2>
 <p>Keep one PNG fixed and switch the background. If the glasses vanish on both, inspect the alpha channel. If the rim breaks only when the head turns, <a href="../blink-test/">compare the two adjacent poses</a> to find where the gap appears.</p>
 <a class="cta" href="https://www.framesprite.com/character?utm_source=fs261205eve_rim_en&amp;utm_medium=referral&amp;utm_campaign=fs261205eve">Animate a portrait in FrameSprite →</a>
