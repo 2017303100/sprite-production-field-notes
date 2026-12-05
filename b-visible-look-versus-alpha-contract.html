@@ -14,6 +14,7 @@
 <h2>Keep two review views</h2>
 <p>Composite the candidates over the same opaque shade for the visible comparison. Independently compare their masks, or sample coverage in places where an exact boundary matters. Create a pair whose colors differ only where alpha is zero and another pair where coverage changes while the RGB pixels remain identical. The first pair should pass the appearance rule. The second needs a cutout review even if the tool&#x27;s raw fingerprint remains constant.</p>
 <p>The FrameSprite <a href="https://www.framesprite.com/guides/imagehash-game-art-invisible-rgb-can-change-imagehash-review?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=guides524_editorial_20261129&amp;utm_content=b-visible-look-versus-alpha-contract" rel="nofollow">technical guide and test fixture</a> reproduces those two failure modes. If the game uses a multiply effect or renders over both light and dark backgrounds, add a representative backdrop to the appearance check. Preserve the original delivered RGBA independently from the QA composite, so approval cannot flatten away the very alpha channel that the importer needs.</p>
+<p>Try a counterexample in the <a href="sprite-outline/">outline contrast viewer</a>. A fully opaque line on a matching background has zero visible gray difference. Switch to the faint rim to see how partial alpha behaves on both backgrounds.</p>
 <p><em>Prepared by the FrameSprite Workflow Team with AI assistance. Examples are illustrative unless attributed to a linked fixture.</em></p></article></main>
 </body>
 </html>
