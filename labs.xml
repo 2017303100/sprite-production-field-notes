@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Sprite Production Field Notes | Practical animation labs</title>
+    <link>https://2017303100.github.io/sprite-production-field-notes/</link>
+    <description>Hands-on animation checks, sample sheets and Godot exercises in English and Chinese.</description>
+    <item>
+      <title>一张 PNG 做出 8 帧浮动动画</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/portrait-float/zh/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/portrait-float/zh/</guid>
+      <description>下载 8 张透明 PNG、四列两行的图集和离线预览工具。换上自己的角色图，制作一秒浮动循环。</description>
+    </item>
+    <item>
+      <title>One PNG to 8 sprite frames</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/portrait-float/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/portrait-float/</guid>
+      <description>Download a transparent sprite sheet, eight PNGs and a local animation preview. Swap in your own drawing to make a one-second loop.</description>
+    </item>
+    <item>
+      <title>为什么角色的细边换到白底就消失了？</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/sprite-outline/zh/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/sprite-outline/zh/</guid>
+      <description>同一副像素眼镜，分别放在深浅背景上。拖动灰度和不透明度，检查细边还看不看得见。</description>
+    </item>
+    <item>
+      <title>Why do thin sprite outlines vanish on white?</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/sprite-outline/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/sprite-outline/</guid>
+      <description>Preview a one-pixel glasses rim on dark and light scenes. Adjust gray and opacity independently.</description>
+    </item>
+    <item>
+      <title>像素角色眨眼时，哪里跟着动了？</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/blink-test/zh/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/blink-test/zh/</guid>
+      <description>在浏览器本地叠加两张透明 PNG，用像素差异图检查眨眼时头发、衣领和轮廓是否移位。</description>
+    </item>
+    <item>
+      <title>Sprite blink test: what moved besides the eyes?</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/blink-test/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/blink-test/</guid>
+      <description>Compare two transparent PNG frames locally. Find stray movement with a 50% overlay and a pixel difference map.</description>
+    </item>
+    <item>
+      <title>跳跃落地音效为什么慢半拍？六帧动作同步练习</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/landing-cue/zh/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/landing-cue/zh/</guid>
+      <description>同样的六张图、同样的 600 毫秒，为什么触地时刻会变？试听两种节奏，把落地声音对齐到游戏时钟。</description>
+    </item>
+    <item>
+      <title>Why is my landing sound late? A six-pose jump timing test</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/landing-cue/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/landing-cue/</guid>
+      <description>Hear and see how changing six pose durations moves a landing from 500 to 460 ms, then snap the sound to your game clock.</description>
+    </item>
+    <item>
+      <title>角色走路脚底打滑？用接地帧计算移动速度</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/zh/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/zh/</guid>
+      <description>输入两帧的脚底位置、播放帧率和角色移速，计算接地期间的滑动距离，用动态对照检查走路动画。</description>
+    </item>
+    <item>
+      <title>Walk cycle speed calculator: fix foot sliding in 2D sprites</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/walk-cycle-speed/</guid>
+      <description>Measure a planted foot in two sprite frames. Calculate movement speed, compare ground drift and copy a test for your 2D game.</description>
+    </item>
+    <item>
+      <title>一张角色图做几组动作，要多少积分？</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/sprite-animation-cost/zh/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/sprite-animation-cost/zh/</guid>
+      <description>帧灵新价预告。按已有角色图、生成新图、动作数量和重试次数，试算序列帧积分与人民币折算金额。</description>
+    </item>
+    <item>
+      <title>How much does it cost to animate one sprite?</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/sprite-animation-cost/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/sprite-animation-cost/</guid>
+      <description>Plan sprite animation credits for your own art, a generated image and extra motion takes. Preview upcoming FrameSprite pricing.</description>
+    </item>
+    <item>
+      <title>Keep your sprite facing the way it stopped.</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/godot-character-facing/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/godot-character-facing/</guid>
+      <description>Use one 48-frame flight sheet for both directions. Download a tested Godot 4 project and check what the dragon does when you release the right arrow.</description>
+    </item>
+    <item>
+      <title>Can you still see the bell at 32 pixels?</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/sprite-readable-at-game-size/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/sprite-readable-at-game-size/</guid>
+      <description>Preview a character at 32, 64 and 96 pixels before animating it. Compare color and silhouette on two backgrounds, use your own image, or download the transparent bell-ringer frog.</description>
+    </item>
+    <item>
+      <title>Can 48 dragon frames fit on one 4096 px texture?</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/48-frame-atlas/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/48-frame-atlas/</guid>
+      <description>Try a sprite sheet packing example with 48 real PNG frames. Compare 1 and 2 px gutters, download the atlas and rectangles, and check the original frame positions.</description>
+    </item>
+    <item>
+      <title>How much room does my sprite have to move?</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/reference-pose-clearance/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/reference-pose-clearance/</guid>
+      <description>Measure the transparent space around a game character before animating it. Compare two dragon poses and check the four edges of your own PNG locally.</description>
+    </item>
+    <item>
+      <title>Fly a dragon behind an arch</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/dragon-arch-layer-order/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/dragon-arch-layer-order/</guid>
+      <description>Pause a real 48-frame flying dragon and swap its order with a transparent stone arch. Compare the same pose in front of and behind a foreground object.</description>
+    </item>
+    <item>
+      <title>Rainpost Courier.</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/courier-jump-starter/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/courier-jump-starter/</guid>
+      <description>Download a free full-body transparent PNG, copy an in-place jump prompt and check three visual landmarks in your own game sprite animation.</description>
+    </item>
+    <item>
+      <title>Which hand holds the lamp?</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/signal-bot-direction/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/signal-bot-direction/</guid>
+      <description>Download a front-facing robot sprite, copy a lamp-raising motion prompt and see how character right maps to screen left.</description>
+    </item>
+    <item>
+      <title>48 frames, two flight rhythms.</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/dragon-flight-timing/</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/dragon-flight-timing/</guid>
+      <description>Scrub 48 transparent bone-dragon frames on one clock. Compare the FrameSprite export's original timing against a fixed 12 FPS sprite loop, then try the Godot project.</description>
+    </item>
+    <item>
+      <title>Why a 48-frame dragon flies faster at 12 FPS</title>
+      <link>https://2017303100.github.io/sprite-production-field-notes/godot-bone-dragon-timing.html</link>
+      <guid>https://2017303100.github.io/sprite-production-field-notes/godot-bone-dragon-timing.html</guid>
+      <description>Download a Godot 4 sprite timing exercise. Play the same 48 transparent PNGs with the exported frame delays and with a fixed 12 FPS to see what changes.</description>
+    </item>
+  </channel>
+</rss>
