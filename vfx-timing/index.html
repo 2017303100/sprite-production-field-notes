@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VFX timing: let feedback arrive before the hit | Sprite Production Field Notes</title><meta name="description" content="Compare warning, selected VFX cue and hit timing with four video-derived previews. Adjust FPS and delay, then test an asset-free Godot 4 gate.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/vfx-timing/">
+<link rel="alternate" hreflang="en" href="https://2017303100.github.io/sprite-production-field-notes/vfx-timing/">
+<link rel="alternate" hreflang="zh-CN" href="https://2017303100.github.io/sprite-production-field-notes/vfx-timing/zh/">
+<link rel="stylesheet" href="style.css"><script defer src="manifest.js"></script><script defer src="timing.js"></script><script defer src="lab.js"></script></head>
+<body data-asset-base=""><a class="skip" href="#lab">Skip to the experiment</a>
+<header><a href="https://2017303100.github.io/sprite-production-field-notes/">Sprite Production Field Notes</a><a href="zh/" lang="zh-CN">中文</a></header>
+<main><div class="intro"><div><h1>Let feedback arrive before the hit</h1><p class="lead">Choose the first readable feedback frame, then compare a fixed hit deadline with a feedback-first gate.</p></div><aside><a class="primary" href="https://www.framesprite.com/tools/effects-library?utm_source=fs261206win_timing_en&amp;utm_medium=referral&amp;utm_campaign=fs261206win">Browse the free effects library</a><p>Sign in for free export. Account frame limits apply. These four demos are not confirmed library listings.</p></aside></div>
+<section id="lab" aria-label="Interactive VFX timing experiment">
+<div class="controls"><label for="effect">Video-to-frame demo<select id="effect"><option value="portal">Portal</option><option value="burst">Burst</option><option value="flame">Flame</option><option value="aura">Aura</option></select></label>
+<label for="gap">Warning to requested hit <output id="gap-value" for="gap">80 ms</output><input id="gap" type="range" min="0" max="2000" step="10" value="80"></label>
+<label for="fps">Playback frame rate <output id="fps-value" for="fps">24 FPS</output><input id="fps" type="range" min="6" max="60" step="1" value="24"></label>
+<label for="cue">Feedback frame (first = 1)<input id="cue" type="number" min="1" max="107" step="1" value="9"></label></div>
+<div class="buttons"><button id="play" disabled>Run comparison</button><button id="stop" disabled>Stop</button><label class="inline"><input id="loop" type="checkbox">Loop with a 500 ms rest</label><button id="preset">Try an early hit</button></div>
+<p id="announce" role="status">Loading preview. Nothing autoplays.</p>
+<img id="fallback" src="assets/portal-poster.webp" width="256" height="256" alt="Portal video-derived preview, frame 25.">
+<div class="compare"><figure><div class="stage-head"><h2 class="stage-title">Fixed hit deadline</h2><span id="current-state">Ready</span></div><canvas id="current" width="512" height="320" hidden aria-label="Current timing: hit deadline independent of feedback"></canvas><figcaption id="current-log" class="log">No callback recorded.</figcaption></figure>
+<figure><div class="stage-head"><h2 class="stage-title">Feedback first</h2><span id="guarded-state">Ready</span></div><canvas id="guarded" width="512" height="320" hidden aria-label="Guarded timing: hit waits for a later callback after feedback"></canvas><figcaption id="guarded-log" class="log">No callback recorded.</figcaption></figure></div>
+<div class="inspection"><label for="inspect">Inspect a still frame <output id="inspect-value" for="inspect">25 / 107</output><input id="inspect" type="range" min="1" max="107" step="1" value="25"></label><button id="use-frame">Set cue</button></div>
+<p class="small">Displayed frame <output id="frame-readout">25 / 107</output>. <span id="clip-duration">107 / 24 FPS = 4.458 s.</span></p><p id="nominal"></p>
+<p class="note">Both previews start at warning time zero. Only the hit rule changes; the right side delays damage rather than speeding up the art. The cue is your chosen marker, not an automatic visibility detector.</p>
+<noscript><p>Enable JavaScript for the comparison. The static preview, measurements and Godot source below remain readable without it.</p></noscript></section>
+<section class="article"><h2>What the comparison proves</h2><div class="columns"><div><p>At 12 FPS, frame 9 begins nominally at 666.7 ms: (9 − 1) ÷ 12. An 80 ms hit can precede that cue by 586.7 ms. Change FPS and the cue time moves even when the hit deadline stays fixed.</p><p>Inspect the frames and choose a readable pose. The default ninth frame is a demonstration marker, not a measured perceptual threshold. A faint pixel is not necessarily useful player feedback.</p></div><div><p>The guarded side explicitly draws the nominated cue pose when its time is crossed, even after a stall. Its hit waits until a later animation callback. The fixed-deadline side can skip that pose. The log records callback time, not physical screen presentation, collision correctness, reaction time or network latency.</p><p>For an authoritative multiplayer game, coordinate this policy with server hit rules; do not move damage timing independently on clients. Repeating a preview does not make its ending join its beginning.</p></div></div></section>
+<section class="article"><h2>Measured media, small previews</h2><div class="table-wrap"><table><caption>Decoded frame counts; durations = frames ÷ FPS. Measured 6 December 2026.</caption><thead><tr><th>Effect</th><th>Source: frames / FPS / duration</th><th>Preview: frames / FPS / duration</th><th>128 px atlas download</th></tr></thead><tbody><tr><th scope="row">Portal</th><td>107 / 24 / 4.458 s</td><td>107 / 24 / 4.458 s</td><td>611.5 KiB</td></tr><tr><th scope="row">Burst</th><td>107 / 24 / 4.458 s</td><td>72 / 24 / 3.000 s</td><td>109.1 KiB</td></tr><tr><th scope="row">Flame</th><td>107 / 24 / 4.458 s</td><td>107 / 24 / 4.458 s</td><td>401.9 KiB</td></tr><tr><th scope="row">Aura</th><td>107 / 24 / 4.458 s</td><td>107 / 24 / 4.458 s</td><td>414.5 KiB</td></tr></tbody></table></div>
+<details><summary>Provenance and preview limits</summary><p>Original files decode at 640 × 640. No generation price is inferred for these demonstrations; the winter starting rate applies only to the stated 480p without Enhance / 1K image conditions.</p><p>All four previews derive from the authorized round2 videos. Portal, flame and aura retain all 107 frames, with alpha estimated from the black background (max RGB, threshold 12), then a fixed crop per clip. Burst uses the existing H3 72-frame derivative: 66 source frames plus a six-frame onset and tail fade. It is not the same-named procedural amber-flare library sample.</p><p>Frames are resized into 128 × 128 cells and compressed as lossy WebP with alpha. Dark details, edges and colour may change; these are timing previews, not final compositing or export-quality tests. No original video is included. Selected previews load on demand; all four atlases total 1.50 MiB.</p><p><a href="assets/manifest.json">Frame counts, processing notes and preview hashes</a></p></details></section>
+<section class="article"><h2>Try the asset-free Godot gate</h2><p>The example emits feedback, then permits one hit on a later update. It contains no video, sprite frames or product-generated character. Run it in Godot 4 with:</p><pre>godot --headless --path godot --script res://tests.gd</pre>
+<div class="links"><a class="primary" href="godot-timing-no-art.zip" download>Download Godot example (no art)</a><a href="godot-test-results.txt">Read the actual engine log</a></div>
+<details><summary>Copy the GDScript timing gate</summary><pre><code>extends RefCounted
+## Asset-free game-time scheduler. All frame numbers here are zero-based.
+## Call advance(delta) ONCE from your chosen _process OR _physics_process.
+## In the cue handler select a visible feedback pose in your own renderer.
+## The hit handler is allowed only on a later update. This is event ordering,
+## not confirmation that a monitor has physically presented the frame.
+signal feedback_due(frame: int, elapsed_ms: float)
+signal hit_due(elapsed_ms: float)
+
+var elapsed := 0.0
+var fps := 24.0
+var frame_count := 107
+var cue_frame := 8
+var hit_gap := 0.08
+var active := false
+var cue_sent := false
+var hit_sent := false
+var cue_update := -1
+var update_id := 0
+
+func start(p_frames: int, p_fps: float, p_cue: int, p_gap_ms: float) -&gt; bool:
+	if p_frames &lt; 1 or not is_finite(p_fps) or p_fps &lt;= 0.0 or p_cue &lt; 0 or p_cue &gt;= p_frames or not is_finite(p_gap_ms) or p_gap_ms &lt; 0.0:
+		return false
+	frame_count = p_frames
+	fps = p_fps
+	cue_frame = p_cue
+	hit_gap = p_gap_ms / 1000.0
+	elapsed = 0.0
+	update_id = 0
+	cue_update = -1
+	cue_sent = false
+	hit_sent = false
+	active = true
+	return true
+
+func cancel() -&gt; void:
+	active = false
+
+func advance(delta: float) -&gt; void:
+	if not active or not is_finite(delta) or delta &lt; 0.0:
+		return
+	elapsed += delta
+	update_id += 1
+	var frame := mini(frame_count - 1, int(floor(elapsed * fps + 0.0000001)))
+	# Cue and hit cannot occur in the same update, including a stalled frame.
+	if not cue_sent and frame &gt;= cue_frame:
+		cue_sent = true
+		cue_update = update_id
+		feedback_due.emit(cue_frame, elapsed * 1000.0)
+	if active and not hit_sent and cue_sent and update_id &gt; cue_update and elapsed &gt;= hit_gap:
+		hit_sent = true
+		active = false
+		hit_due.emit(elapsed * 1000.0)
+</code></pre></details>
+<details><summary>Connect it to your own game</summary><p>Create the gate once; connect feedback_due to selecting a readable pose in your own renderer, and hit_due to the authoritative hit decision. Call start(107, 24.0, 8, 80.0) for frame 9 (code is zero-based), then advance(delta) once per chosen process update. Cancel when the attack is interrupted. Restart explicitly for every new attack or loop.</p><p>Use either _process(delta) or _physics_process(delta), not both. Delta-driven game time follows the caller’s pause/time-scale policy. This gate does not run an animation, verify rendering, handle collisions, or synchronize audio. If a cue callback changes the attack, cancel the gate. For strict visual sequencing, select and hold the intended pose before enabling the hit on a later rendered update.</p></details>
+<details><summary>Test scope and official references</summary><p>Godot 4.7.2 headless: 54 checks passed. Synthetic delta cases cover 30/60/120 Hz updates and 6/12/24/60 FPS, a 900 ms stall, cancellation and invalid settings. A separate native process-frame run recorded cue at 338.5 ms and hit at 345.4 ms (wall-clock offsets rounded). These figures describe one local run, not a performance promise. No engine artwork was rendered.</p><p>The browser model has Node checks and static resource checks; it has not been opened or visually tested in a browser, per the local-only, no-browser instruction. Browser presentation, mobile interaction and assistive-technology behavior were not measured by these checks.</p><p>Godot documents monotonic tick clocks for precise elapsed measurement. SceneTree documents process_frame and physics_frame ordering; neither is a physical display-present acknowledgment. <a href="https://docs.godotengine.org/en/4.7/classes/class_time.html">Time</a>, <a href="https://docs.godotengine.org/en/4.7/classes/class_scenetree.html">SceneTree</a>.</p></details></section>
+<section class="article"><h2>Choose an available effect</h2><p>Browse available effects and sign in for free transparent-frame or sprite-sheet export. Your account determines the frame limit; the four timing demos above are not promised downloads from that library.</p><a class="primary" href="https://www.framesprite.com/tools/effects-library?utm_source=fs261206win_timing_en&amp;utm_medium=referral&amp;utm_campaign=fs261206win">Open the free effects library</a>
+<details><summary>Winter Sale generation option</summary><p>On the Production pack, 1K images and 480p videos with Enhance off start at about $0.06 each. This is the international winter offer checked 6 December 2026; current workspace pricing applies.</p><a href="https://www.framesprite.com/character?utm_source=fs261206win_timing_en&amp;utm_medium=referral&amp;utm_campaign=fs261206win">View Winter Sale in the workspace</a></details></section>
+<p><a href="../vfx-green-screen-alpha/">Inspect green-screen removal, alpha and edge limits</a></p></main><footer>Video-to-frame timing experiment. Updated 6 December 2026.</footer></body></html>

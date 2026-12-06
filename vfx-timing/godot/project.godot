@@ -1,0 +1,6 @@
+; Asset-free Godot 4 timing fixture. No source media is included.
+config_version=5
+[application]
+config/name="VFX timing gate (no art)"
+[rendering]
+renderer/rendering_method="gl_compatibility"
