@@ -31,10 +31,10 @@ footer{padding:18px 0 40px;margin-top:42px;border-top:1px solid var(--line);font
 <div class="actions"><a class="primary" href="FrameSprite-Godot-Flight-Controls.zip" download>Download the Godot project</a><a id="workspace" class="secondary" href="https://www.framesprite.com/character?utm_source=fs261203am_resource_facing&amp;utm_medium=organic_resource&amp;utm_campaign=facing03">Animate your own character</a></div>
 <section class="flight-preview" aria-labelledby="flight-title">
 <h2 id="flight-title">Park the dragon between the flags</h2>
-<p>Fly right to the two gold markers and let go. Can the dragon stop there facing right? This browser preview uses the downloadable project’s actual 48 poses and frame timings.</p>
+<p>Fly right to the two gold markers and let go. Can the dragon stop there facing right? This browser preview uses the downloadable project��s actual 48 poses and frame timings.</p>
 <canvas id="flight" class="flight-stage" tabindex="0" width="960" height="340" aria-label="Flying dragon practice. Start the preview, use the left and right arrow keys or the movement buttons, then release to stop.">Use the downloadable Godot project to play the scene.</canvas>
 <div class="flight-controls"><button id="play" type="button" disabled>Start preview</button><button id="left" type="button" disabled>Fly left</button><button id="right" type="button" disabled>Fly right</button><button id="reset" type="button" disabled>Reset</button><label><input id="bug" type="checkbox"> Recreate the release bug</label></div>
-<p class="flight-status" id="state" aria-live="polite">Loading the sprite sheet…</p><noscript><p>The keyboard preview requires JavaScript. The Godot download above works independently.</p></noscript>
+<p class="flight-status" id="state" aria-live="polite">Loading the sprite sheet��</p><noscript><p>The keyboard preview requires JavaScript. The Godot download above works independently.</p></noscript>
 </section>
 <figure><img src="frame-23.webp" width="960" height="440" alt="Godot capture after the right arrow was released. The dragon still faces right at X 758, animation frame 23."><figcaption>Recorded in Godot 4.7.2. This is the same position and pose used to compare the two versions.</figcaption></figure>
 <h2>Run the test</h2>
@@ -47,7 +47,8 @@ if axis != 0.0:
     sprite.flip_h = axis &gt; 0.0
 move_and_slide()</code></pre>
 <p>For artwork drawn facing right, use <code>axis &lt; 0.0</code> inside the same guard. Mirroring also reverses lettering and which hand holds an item, so check your source drawing first.</p>
-<p>The download includes the controller, runnable scene, and one 8 × 6 sheet made from FrameSprite’s 48 transparent flight frames. No plugins or account are required to run it.</p>
+<p>The download includes the controller, runnable scene, and one 8 �� 6 sheet made from FrameSprite��s 48 transparent flight frames. No plugins or account are required to run it.</p>
 <p><a href="../48-frame-atlas/">See how the 48 source frames fit on a 4096-pixel atlas</a> and download their measured rectangles and timings.</p>
-<footer>Adapted from the team’s flight-controller test. Engine reference · <a href="https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html">Godot AnimatedSprite2D</a> · <a href="../">Sprite production field notes</a></footer>
+<footer>Adapted from the team��s flight-controller test. Engine reference �� <a href="https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html">Godot AnimatedSprite2D</a> �� <a href="../">Sprite production field notes</a></footer>
+<p>Attack cuts off when you move? <a href="../godot-attack-animation/">Run the attack-to-idle handoff lab</a> �� <a href="../godot-attack-animation/zh/">���İ�</a>.</p>
 </main><script src="flight-timing.js" defer></script><script src="flight-preview.js" defer></script></body></html>

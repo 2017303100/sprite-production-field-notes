@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godot attack animation: finish before idle | Sprite Production Field Notes</title><meta name="description" content="Fix interrupted Godot AnimatedSprite2D attacks with a non-looping clip, a guarded controller, and a downloadable project with reproducible checks.">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/"><link rel="alternate" hreflang="en" href="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/"><link rel="alternate" hreflang="zh-CN" href="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/zh/"><link rel="alternate" hreflang="x-default" href="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/">
+<link rel="stylesheet" href="../publication.css"><style>pre{overflow:auto;background:#090d16;padding:1.1rem;border:1px solid #343a4b;border-radius:6px;font:14px/1.6 Consolas,monospace}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}table{border-collapse:collapse;width:100%;font-size:.94rem}td,th{padding:.65rem;text-align:left;border:1px solid #343a4b}img{max-width:100%;height:auto}figure{margin:1.5rem 0}figcaption,.meta{color:#b6bdd2;font-size:.9rem}.download{display:inline-block;background:#b9d7ff;color:#111522;padding:.7rem 1rem;border-radius:5px;font-weight:700}nav{margin:1rem 0}</style>
+<meta property="og:type" content="article"><meta property="og:title" content="Godot attack animation: finish before idle"><meta property="og:description" content="Fix interrupted Godot AnimatedSprite2D attacks with a non-looping clip, a guarded controller, and a downloadable project with reproducible checks."><meta property="og:url" content="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/"><meta property="og:image" content="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/capture.png">
+</head><body><header><a href="../">Sprite Production Field Notes</a></header><main><nav aria-label="Language"><a href="zh/" lang="zh-CN">���İ�</a></nav><article><p class="meta">Godot 4 �� Tested in 4.7.2 �� 6 December 2026 �� FrameSprite Workflow Team</p>
+<h1>Finish a Godot attack animation before returning to idle</h1>
+<p>Does your attack show one pose, then disappear when you hold a movement key? Give the attack temporary ownership of your AnimatedSprite2D. Keep the latest movement input, prevent other clips from replacing the attack, and return to run or idle when its non-looping animation finishes.</p>
+<p><a class="download" href="attack-animation-lab.zip" download>Download the runnable Godot lab</a> �� <a href="test-results.txt">Read the actual test output</a></p>
+<p>This original diagnostic fixture uses simple geometric poses generated in code. It has no external assets, plugins or account requirement. It is a playback test, not a customer project or a FrameSprite-generated character.</p>
+<figure><img src="capture.png" width="900" height="520" alt="Godot lab showing attack pose 3 of 4, attack lock true, and zero completed attacks"><figcaption>Captured from the included project in Godot 4.7.2: the third attack pose still owns the sprite.</figcaption></figure>
+<h2>The two problems this lab separates</h2>
+<p>In a <a href="https://forum.godotengine.org/t/player-walk-animation-keeps-cutting-of-attack-animation/59707">May 2024 Godot Forum question</a>, movement and direction changes cut off the attack. In a separate <a href="https://forum.godotengine.org/t/animation-finished-signal-not-working/85336">October 2024 question</a>, an attack configured to loop prevented the expected completion signal. These are documented community questions, not reports about this lab.</p>
+<table><thead><tr><th>What you see</th><th>Check first</th></tr></thead><tbody>
+<tr><td>Attack changes immediately to run or idle</td><td>Another branch calls play() on the same sprite before the attack ends.</td></tr>
+<tr><td>Attack repeats and the lock never clears</td><td>The attack animation is looping.</td></tr>
+<tr><td>The pose freezes and no completion arrives</td><td>Check pause(), speed_scale = 0, the scene pause state, and whether frames exist.</td></tr>
+<tr><td>The last pose remains visible</td><td>A non-looping clip pauses at completion; the handler must choose the next clip.</td></tr>
+</tbody></table>
+<h2>Run the example in under a minute</h2>
+<ol><li>Extract the ZIP. Import <code>project/project.godot</code> in Godot Project Manager, then press F5.</li><li>Hold Right. Tap Space or Enter. The robot stops traveling while all four attack poses play. The clip uses 8 FPS, so one attack lasts approximately 0.5 seconds.</li><li>Keep Right held: the completed attack returns to run. Attack again and release Right before it finishes: it returns to idle.</li><li>Tap attack again during an attack. This example ignores that press; it does not queue a combo or restart the action.</li></ol>
+<h2>Let one branch choose the clip</h2>
+<p>The downloadable <a href="project/controller.gd">controller.gd</a> connects the signal once in <code>_ready()</code>:</p>
+<pre><code>sprite.animation_finished.connect(_on_animation_finished)</code></pre>
+<p>Its physics step passes the current axis and a just-pressed attack into the function below. The early return protects both the attack clip and the facing direction. The latest axis is stored before that return, so the finish handler can choose the right next clip.</p>
+<pre><code>func step(axis: float, attack_pressed: bool, delta: float) -&gt; void:
+	requested_axis = axis
+	if attack_pressed and not attacking:
+		attacking = true
+		sprite.play(&amp;&quot;attack&quot;)
+	if attacking:
+		return
+	if axis != 0.0:
+		sprite.flip_h = axis &lt; 0.0
+	position.x = clampf(position.x + axis * 180.0 * delta, 120.0, 780.0)
+	play_locomotion()
+
+func play_locomotion() -&gt; void:
+	var next: StringName = &amp;&quot;run&quot; if requested_axis != 0.0 else &amp;&quot;idle&quot;
+	sprite.play(next)
+
+func _on_animation_finished() -&gt; void:
+	if sprite.animation == &amp;&quot;attack&quot; and attacking:
+		finished_count += 1
+		attacking = false
+		play_locomotion()</code></pre>
+<p>This is an excerpt from the running project; the complete controller also creates the sprite and status labels. For an existing CharacterBody2D, keep your collision and gravity code running as needed. Apply the attack guard to animation selection, and decide separately whether attacking should lock horizontal travel. This fixture deliberately freezes travel and facing, and supports ground movement only.</p>
+<h2>Configure the frames, then connect the signal</h2>
+<p>In an art-based scene, create animations named <code>idle</code>, <code>run</code> and <code>attack</code> in the SpriteFrames panel. Add your numbered PNGs in the correct order. Enable looping for idle and run; disable looping for attack. The lab builds the equivalent settings in <a href="project/fixture.gd">fixture.gd</a> with <code>set_animation_loop("attack", false)</code>. This compatibility method still works in the tested engine; Godot 4.7 also provides <code>set_animation_loop_mode()</code>.</p>
+<p><a href="https://docs.godotengine.org/en/4.7/classes/class_animatedsprite2d.html#class-animatedsprite2d-signal-animation-finished">Godot's completion-signal reference</a> states that looping animations do not emit this signal. AnimatedSprite2D's <code>animation_finished</code> has no animation-name argument, so this handler reads <code>sprite.animation</code>. An AnimationPlayer handler has a different signature; do not copy that parameter into this connection.</p>
+<p>Calling <code>play("run")</code> repeatedly with the same name does not by itself rewind the running clip. Changing the animation name resets the frame position. Look for competing names, explicit frame writes or <code>stop()</code> calls when diagnosing a restart. See the official <a href="https://docs.godotengine.org/en/4.7/classes/class_animatedsprite2d.html#class-animatedsprite2d-method-play">play() documentation</a>.</p>
+<h2>Reproduce the checks, including the failures</h2>
+<p>From the extracted ZIP directory, run this command with the Godot executable available as <code>godot</code>:</p>
+<pre><code>godot --headless --path project --script res://tests.gd</code></pre>
+<p>The included <a href="project/tests.gd">tests.gd</a> checks interruption, frozen travel and facing, repeated attack input, return to held movement, release during attack, and return to idle. Two negative controls deliberately enable attack looping and set playback speed to zero; both must stay locked without a completion signal. A final check verifies that repeated same-name play calls allow frames to advance. The run must end with <code>RESULT: PASS (0 failures)</code>. Timing checks use generous waits; run locally without a debugger pause.</p>
+<p>For your own controller, keep hit detection, damage timing, cancel windows and death interruption explicit. Finishing a visual attack is not proof that a hit landed. If a higher-priority state cancels the action, clear or replace the lock in that transition; this minimal example has no cancel state.</p>
+<h2>Replace the diagnostic poses with your character</h2>
+<p>Keep every pose on the same canvas with a stable origin, then replace only the textures in SpriteFrames. Start with <a href="../portrait-float/">the eight-frame import exercise</a> if frame slicing is new. Use <a href="../godot-character-facing/">the facing-direction exercise</a> to check mirrored art and <a href="../godot-bone-dragon-timing.html">the uneven frame-hold exercise</a> to preserve exported timing.</p>
+<p>When you need new source poses, <a href="https://www.framesprite.com/character?utm_source=fs261206day_godot_en&amp;utm_medium=referral&amp;utm_campaign=fs261206day">try one character action in FrameSprite</a>, then inspect the exported sequence before importing it. Asset generation does not configure this state logic for you.</p>
+<footer><p>Original reproducible fixture by the FrameSprite Workflow Team, prepared with AI assistance. Code and diagnostic art: <a href="project/LICENSE.txt">MIT license</a>. <a href="checksums.json">Download checksums</a>. Engine verification: <code>4.7.2.stable.official.ed1daf0bf</code>. Official API references and linked community questions checked on 6 December 2026.</p></footer></article></main></body></html>

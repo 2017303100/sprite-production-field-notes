@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godot �������������ꣿ����ź���״̬�л��̳� | Sprite Production Field Notes</title><meta name="description" content="�ÿ����ص� Godot ��Ŀ���ֹ�����������·���ǡ�ѭ����������źŲ����������⣬�������ű���������ٷ��ĵ���">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/zh/"><link rel="alternate" hreflang="en" href="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/"><link rel="alternate" hreflang="zh-CN" href="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/zh/"><link rel="alternate" hreflang="x-default" href="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/">
+<link rel="stylesheet" href="../../publication.css"><style>pre{overflow:auto;background:#090d16;padding:1.1rem;border:1px solid #343a4b;border-radius:6px;font:14px/1.6 Consolas,monospace}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}table{border-collapse:collapse;width:100%;font-size:.94rem}td,th{padding:.65rem;text-align:left;border:1px solid #343a4b}img{max-width:100%;height:auto}figure{margin:1.5rem 0}figcaption,.meta{color:#b6bdd2;font-size:.9rem}.download{display:inline-block;background:#b9d7ff;color:#111522;padding:.7rem 1rem;border-radius:5px;font-weight:700}nav{margin:1rem 0}</style>
+<meta property="og:type" content="article"><meta property="og:title" content="Godot �������������ꣿ����ź���״̬�л��̳�"><meta property="og:description" content="�ÿ����ص� Godot ��Ŀ���ֹ�����������·���ǡ�ѭ����������źŲ����������⣬�������ű���������ٷ��ĵ���"><meta property="og:url" content="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/zh/"><meta property="og:image" content="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/capture.png">
+</head><body><header><a href="../../">Sprite Production Field Notes</a></header><main><nav aria-label="Language"><a href="../" lang="en">English</a></nav><article><p class="meta">Godot 4 �� ʵ��汾 4.7.2 �� 2026 �� 12 �� 6 �� �� FrameSprite �������Ŷ�</p>
+<h1>Godot ��������û������лش�����</h1>
+<p>����ֻ����һ֡��һ��������ͱ��ܲ����ǣ��ù�����ʱ��ռ AnimatedSprite2D �Ķ���ѡ��Ȩ���������·������룬�����ڼ���ֹ������֧�л�Ƭ�Σ��Ȳ�ѭ���Ĺ������꣬�ٰ���ǰ����ص��ܲ��������</p>
+<p><a class="download" href="../attack-animation-lab.zip" download>���ؿ����е� Godot ��ϰ��Ŀ</a> �� <a href="../test-results.txt">�鿴ʵ�ʲ������</a></p>
+<p>��Ŀ�ô������ԭ�����ν�ɫ��ר����֤���������߼��������زġ�������˺š��������ʾ�������ǿͻ�������Ҳ����֡�����ɵĽ�ɫ��</p>
+<figure><img src="../capture.png" width="900" height="520" alt="Godot ʵ�⻭�棺������ 3 ֡���� 4 ֡��������Ϊ true������ɹ�������Ϊ 0"><figcaption>ֱ�Ӵ��渽��Ŀ�� Godot 4.7.2 ���л����ȡ�������� 3 ֡�Գ��ж���ѡ��Ȩ��</figcaption></figure>
+<h2>�ȷ������ֹ���</h2>
+<p><a href="https://forum.godotengine.org/t/player-walk-animation-keeps-cutting-of-attack-animation/59707">2024 �� 5 �µ� Godot ��������</a>�������ƶ���ת���Ϲ��������⣻��һ��<a href="https://forum.godotengine.org/t/animation-finished-signal-not-working/85336">2024 �� 10 �µ�����</a>�У���������ѭ��������Ԥ�ڵ�����ź�û�д���������������Դ���û����⣬���Ǳ���Ŀ��ʹ�÷�����</p>
+<table><thead><tr><th>����</th><th>�����Ų�</th></tr></thead><tbody>
+<tr><td>���������г��ܲ������</td><td>ͬһ�����������֧�ڹ�������ǰ������ play()��</td></tr>
+<tr><td>�����������ţ���һֱ���ͷ�</td><td>����Ƭ���Ƿ���ѭ����</td></tr>
+<tr><td>ͣ��һ֡��û������ź�</td><td>��� pause()��speed_scale = 0��������ͣ�Լ�Ƭ���Ƿ���֡��</td></tr>
+<tr><td>ͣ�����һ֡����</td><td>��ѭ��Ƭ����ɺ����ͣ��������ɻص���ѡ����һ��Ƭ�Ρ�</td></tr>
+</tbody></table>
+<h2>һ���Ӹ���</h2>
+<ol><li>��ѹ ZIP���� Godot ��Ŀ���������� <code>project/project.godot</code>���� F5 ���С�</li><li>��ס�ҷ�������ٵ㰴�ո��س�����ɫֹͣλ�ƣ�����������֡������8 FPS ��Լ�� 0.5 �롣</li><li>һֱ��ס�Ҽ������������ص��ܲ����ٴι������ڽ���ǰ�ɿ��Ҽ���������ص�������</li><li>�������ٴε㰴����������ʾ������������룬��ʵ�����л������������</li></ol>
+<h2>��ͬһ��������������ĸ�Ƭ��</h2>
+<p>���ذ��� <a href="../project/controller.gd">controller.gd</a> �� <code>_ready()</code> ��ֻ����һ���źţ�</p>
+<pre><code>sprite.animation_finished.connect(_on_animation_finished)</code></pre>
+<p>�������½�������͡��հ��¹�������������ĺ�������ǰ���ر�������Ƭ�κͳ������·��������ڷ���ǰ���棬���Խ����ص��ܾ�����һ�β����ܲ����Ǵ�����</p>
+<pre><code>func step(axis: float, attack_pressed: bool, delta: float) -&gt; void:
+	requested_axis = axis
+	if attack_pressed and not attacking:
+		attacking = true
+		sprite.play(&amp;&quot;attack&quot;)
+	if attacking:
+		return
+	if axis != 0.0:
+		sprite.flip_h = axis &lt; 0.0
+	position.x = clampf(position.x + axis * 180.0 * delta, 120.0, 780.0)
+	play_locomotion()
+
+func play_locomotion() -&gt; void:
+	var next: StringName = &amp;&quot;run&quot; if requested_axis != 0.0 else &amp;&quot;idle&quot;
+	sprite.play(next)
+
+func _on_animation_finished() -&gt; void:
+	if sprite.animation == &amp;&quot;attack&quot; and attacking:
+		finished_count += 1
+		attacking = false
+		play_locomotion()</code></pre>
+<p>���ǿ�������Ŀ�еĴ����ѡ�������ű������𴴽������״̬���֡��������� CharacterBody2D ʱ��Ӧ����Ϸ��Ҫ����������ײ���������ȱ�������ѡ���ٵ������������Ƿ�����ˮƽλ�ơ�����ϰ��ȷ������λ�ƺͳ��򣬽���ʾ�����ƶ���</p>
+<h2>������֡������������ź�</h2>
+<p>ʹ���Լ���ͼƬʱ���� SpriteFrames ��崴�� <code>idle</code>��<code>run</code>��<code>attack</code> ����Ƭ�Σ���˳������� PNG���������ܲ�����ѭ���������ر�ѭ����ʾ���� <a href="../project/fixture.gd">fixture.gd</a> ʹ�� <code>set_animation_loop("attack", false)</code> ����ͬ�������á�������ݷ�����ʵ��汾�Կ�ʹ�ã�Godot 4.7 Ҳ�ṩ <code>set_animation_loop_mode()</code>��</p>
+<p><a href="https://docs.godotengine.org/en/4.7/classes/class_animatedsprite2d.html#class-animatedsprite2d-signal-animation-finished">Godot �ٷ�����ź�˵��</a>��ȷָ����ѭ���������ᷢ�����źš�AnimatedSprite2D �� <code>animation_finished</code> ������������������˻ص���ȡ <code>sprite.animation</code>��AnimationPlayer �Ķ�Ӧ�ź�ǩ����ͬ����Ҫ�����Ĳ����հᵽ���</p>
+<p>��������ͬ�� <code>play("run")</code> �������������ڲ��ŵ�Ƭ��ÿ֡���㣻�л��������Ż�����֡λ�á�������������ʱ������Ƿ��о���Ƭ�Ρ���ʽ�޸�֡����� <code>stop()</code>���ɶ��չٷ� <a href="https://docs.godotengine.org/en/4.7/classes/class_animatedsprite2d.html#class-animatedsprite2d-method-play">play() ˵��</a>��</p>
+<h2>�Զ����֣�Ҳ��֤���϶���</h2>
+<p>�ڽ�ѹĿ¼������������轫���� Godot ��ִ���ļ�����Ϊ <code>godot</code>������������·���滻��</p>
+<pre><code>godot --headless --path project --script res://tests.gd</code></pre>
+<p><a href="../project/tests.gd">tests.gd</a> ��鹥�����ᱻ�ƶ����ظ��������ǡ�λ���볯���������ظ����벻�ᵹ����֡��������ָ��ܲ����������ɿ��ƶ����Լ��ָ��������������϶��շֱ�򿪹���ѭ�������ٶ���Ϊ�㣬���߶�Ӧ�ñ���������û����ɼ��������һ����֤�ظ�����ͬ�� play() ʱ֡�Ի��ƽ�����ȷ����� <code>RESULT: PASS (0 failures)</code> ��������������ʱ���������벻Ҫ�ڵ�������ͣ�ڼ��жϽ����</p>
+<p>��ʽ��Ϸ������ȷ�������м�⡢�˺�ʱ����ȡ�����ں�������ϡ����Ӿ��������ꡱ�����ڡ��������С������������ȼ�״̬ȡ��������Ӧ���Ǵ��л����������滻������������ϰû��ʵ��ȡ��״̬��</p>
+<h2>������Ľ�ɫ����֡</h2>
+<p>����ÿһ֡�����ߴ��ԭ��һ�£����滻 SpriteFrames �е��������״ε��������<a href="../../portrait-float/zh/">��֡������ϰ</a>����������ο�<a href="../../godot-character-facing/">��ɫ�������ϰ��Ӣ�ģ�</a>������֡ʱ���ο�<a href="../../godot-bone-dragon-timing.html">���ж���ʱ����ϰ��Ӣ�ģ�</a>��</p>
+<p>��Ҫ�µĶ����ز�ʱ������<a href="https://cn.framesprite.com/character?utm_source=fs261206day_godot_zh&amp;utm_medium=referral&amp;utm_campaign=fs261206day">��֡��Ϊһ����ɫ����һ�ֶ���</a>���������ȼ��֡���У��ٵ������档�����ز�֮�������������������״̬�л��߼���</p>
+<footer><p>FrameSprite �������Ŷ�ԭ��������Ŀ��ʹ�� AI ������д�����������ͼ�β��� <a href="../project/LICENSE.txt">MIT ����</a>��<a href="../checksums.json">�����ļ�У��ֵ</a>��ʵ�����棺<code>4.7.2.stable.official.ed1daf0bf</code>���ٷ� API ������������ 2026 �� 12 �� 6 �պ˶ԡ�</p></footer></article></main></body></html>
