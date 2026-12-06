@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SYNTHETIC hz=30.0 fps=6.0 cue_ms=1333.333 hit_ms=1366.667
+SYNTHETIC hz=30.0 fps=12.0 cue_ms=666.667 hit_ms=700.0
+SYNTHETIC hz=30.0 fps=24.0 cue_ms=333.333 hit_ms=366.667
+SYNTHETIC hz=30.0 fps=60.0 cue_ms=133.333 hit_ms=166.667
+SYNTHETIC hz=60.0 fps=6.0 cue_ms=1333.333 hit_ms=1350.0
+SYNTHETIC hz=60.0 fps=12.0 cue_ms=666.667 hit_ms=683.333
+SYNTHETIC hz=60.0 fps=24.0 cue_ms=333.333 hit_ms=350.0
+SYNTHETIC hz=60.0 fps=60.0 cue_ms=133.333 hit_ms=150.0
+SYNTHETIC hz=120.0 fps=6.0 cue_ms=1333.333 hit_ms=1341.667
+SYNTHETIC hz=120.0 fps=12.0 cue_ms=666.667 hit_ms=675.0
+SYNTHETIC hz=120.0 fps=24.0 cue_ms=333.333 hit_ms=341.667
+SYNTHETIC hz=120.0 fps=60.0 cue_ms=133.333 hit_ms=141.667
+NATIVE_CALLBACKS [["cue",338.474,338.499],["hit",345.344,345.366]]
+RESULT checks=54 failures=0

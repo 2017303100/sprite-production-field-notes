@@ -280,3 +280,5 @@ https://2017303100.github.io/sprite-production-field-notes/godot-pickup/
 https://2017303100.github.io/sprite-production-field-notes/godot-pickup/zh/
 https://2017303100.github.io/sprite-production-field-notes/vfx-green-screen-alpha/
 https://2017303100.github.io/sprite-production-field-notes/vfx-green-screen-alpha/zh/
+https://2017303100.github.io/sprite-production-field-notes/vfx-timing/
+https://2017303100.github.io/sprite-production-field-notes/vfx-timing/zh/
