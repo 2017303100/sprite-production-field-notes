@@ -1,0 +1,43 @@
+NATIVE GODOT ATTACK COMPARISON / Godot 引擎攻击对照录制
+
+This capture project uses byte-identical controller.gd and fixture.gd copies
+from the original tutorial project. Original ZIP is unchanged.
+controller.gd 与 fixture.gd 和原教程逐字节相同，原下载包不变。
+
+Engine: 4.7.2.stable.official.ed1daf0bf (Windows).
+Capture: native Godot Movie Maker offline rendering, not a live player recording.
+Only the input schedule is scripted; AnimatedSprite2D advances in the engine.
+输入按时间表自动提供；动画由 Godot 原生推进，不是网页或剪辑软件模拟帧。
+The view is in-place: movement delta is zero for framing. No travel comparison.
+为便于并排展示，移动 delta 为零，只比较动画选择，不比较位移。
+
+Reproduce from this directory / 在本目录复现:
+godot --path comparison-project --fixed-fps 60 --write-movie comparison-en.avi
+godot --path comparison-project --fixed-fps 60 --write-movie comparison-zh.avi -- --zh
+Add --output-dir=ABSOLUTE_DIRECTORY after -- to choose the JSON trace location.
+Chinese rendering uses a system CJK font, such as Microsoft YaHei or Noto Sans CJK SC.
+
+Convert to the published mobile MP4 / 转成手机 MP4:
+ffmpeg -i comparison-en.avi -an -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p,setpts=N/(30*TB)" -r 30 -c:v libx264 -preset slow -crf 18 -profile:v baseline -level 3.1 -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart attack-comparison-en.mp4
+
+Native capture: 360 frames at 60 FPS, 6 seconds, 540 x 960.
+Published replay: 360 frames at 30 FPS, 12 seconds, half speed, no audio.
+Burned-in times are ENGINE time; MP4 elapsed time is twice that number.
+录制 6 秒，引擎 60 FPS；成片半速 12 秒、30 FPS、无声。
+画面中的时间为引擎时间，MP4 进度时间为它的两倍。
+
+Frame schedule / 输入表:
+0: idle. 30: hold Right. 60: tap attack while holding Right.
+144: release Right and explicitly reset BOTH attack locks for a separate idle case.
+180: tap attack with no direction. 240-359: keep the result visible.
+第 144 帧显式重置两侧攻击锁，让待机覆盖测试成为独立案例。
+Completion counts are not reset: final fixed=2, broken=0.
+完成计数保留，最终修复侧 2 次，出错侧 0 次。
+
+broken_controller.gd deliberately omits the attack ownership guard. It selects
+locomotion every tick, so attack is overwritten on the tick after the press.
+broken_controller.gd 故意去掉保护，每次更新都选跑步/待机，下一次更新覆盖攻击。
+compare.gd checks the final counts and records every frame's state.
+
+Source and original geometric diagnostic art: MIT (comparison-project/LICENSE.txt).
+No generated customer assets, customer claims or live player interaction are implied.

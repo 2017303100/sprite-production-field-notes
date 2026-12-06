@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00.000 --> 00:01.000
+Same four poses and the same scripted input. Left: bug. Right: fixed.
+
+00:01.000 --> 00:02.000
+Right is held. Both controllers choose run.
+
+00:02.000 --> 00:03.000
+Attack is pressed. The left switches back to run on the next engine tick. The right plays all four attack poses.
+
+00:03.000 --> 00:04.800
+The right finishes once and returns to run. The left has no completed attack.
+
+00:04.800 --> 00:06.000
+Right is released. Both attack locks are explicitly reset for a separate idle test. Completion counts remain.
+
+00:06.000 --> 00:07.000
+Attack is pressed without movement. Idle overwrites the left attack; the right keeps playing attack.
+
+00:07.000 --> 00:08.000
+The right finishes and returns to idle. Completed attacks: left zero, right two.
+
+00:08.000 --> 00:12.000
+Protect attack playback until completion, then restore run or idle. Native Godot capture with scripted inputs; half-speed replay, no audio.
+
