@@ -272,3 +272,5 @@ https://2017303100.github.io/sprite-production-field-notes/sprite-outline/
 https://2017303100.github.io/sprite-production-field-notes/sprite-outline/zh/
 https://2017303100.github.io/sprite-production-field-notes/portrait-float/
 https://2017303100.github.io/sprite-production-field-notes/portrait-float/zh/
+https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/
+https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/zh/

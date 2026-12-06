@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Engine: 4.7.2-stable (official)
+PASS: movement and a second press cannot replace attack
+PASS: attack locks travel and facing
+PASS: second press does not rewind attack
+PASS: one finish signal hands back to held movement
+PASS: releasing movement cannot replace attack
+PASS: a new attack can finish into idle
+PASS: negative control: looping attack emits no finished signal
+PASS: negative control: speed zero cannot complete
+PASS: repeating play with the same name does not rewind the clip
+RESULT: PASS (0 failures)

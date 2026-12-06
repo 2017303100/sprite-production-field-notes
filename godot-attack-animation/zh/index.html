@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godot 攻击动画播不完？完成信号与状态切换教程 | Sprite Production Field Notes</title><meta name="description" content="用可下载的 Godot 项目复现攻击动画被走路覆盖、循环导致完成信号不触发的问题，附完整脚本、测试与官方文档。">
+<link rel="canonical" href="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/zh/"><link rel="alternate" hreflang="en" href="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/"><link rel="alternate" hreflang="zh-CN" href="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/zh/"><link rel="alternate" hreflang="x-default" href="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/">
+<link rel="stylesheet" href="../../publication.css"><style>pre{overflow:auto;background:#090d16;padding:1.1rem;border:1px solid #343a4b;border-radius:6px;font:14px/1.6 Consolas,monospace}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}table{border-collapse:collapse;width:100%;font-size:.94rem}td,th{padding:.65rem;text-align:left;border:1px solid #343a4b}img{max-width:100%;height:auto}figure{margin:1.5rem 0}figcaption,.meta{color:#b6bdd2;font-size:.9rem}.download{display:inline-block;background:#b9d7ff;color:#111522;padding:.7rem 1rem;border-radius:5px;font-weight:700}nav{margin:1rem 0}</style>
+<meta property="og:type" content="article"><meta property="og:title" content="Godot 攻击动画播不完？完成信号与状态切换教程"><meta property="og:description" content="用可下载的 Godot 项目复现攻击动画被走路覆盖、循环导致完成信号不触发的问题，附完整脚本、测试与官方文档。"><meta property="og:url" content="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/zh/"><meta property="og:image" content="https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/capture.png">
+</head><body><header><a href="../../">Sprite Production Field Notes</a></header><main><nav aria-label="Language"><a href="../" lang="en">English</a></nav><article><p class="meta">Godot 4 · 实测版本 4.7.2 · 2026 年 12 月 6 日 · FrameSprite 工作流团队</p>
+<h1>Godot 攻击动画没播完就切回待机？</h1>
+<p>攻击只闪过一帧，一按方向键就被跑步覆盖？让攻击暂时独占 AnimatedSprite2D 的动画选择权：保存最新方向输入，攻击期间阻止其他分支切换片段，等不循环的攻击播完，再按当前输入回到跑步或待机。</p>
+<p><a class="download" href="../attack-animation-lab.zip" download>下载可运行的 Godot 练习项目</a> · <a href="../test-results.txt">查看实际测试输出</a></p>
+<p>项目用代码绘制原创几何角色，专门验证动画播放逻辑。无需素材、插件或账号。这是诊断示例，不是客户案例，也不是帧灵生成的角色。</p>
+<figure><img src="../capture.png" width="900" height="520" alt="Godot 实测画面：攻击第 3 帧，共 4 帧；攻击锁为 true，已完成攻击次数为 0"><figcaption>直接从随附项目的 Godot 4.7.2 运行画面截取：攻击第 3 帧仍持有动画选择权。</figcaption></figure>
+<h2>先分清两种故障</h2>
+<p><a href="https://forum.godotengine.org/t/player-walk-animation-keeps-cutting-of-attack-animation/59707">2024 年 5 月的 Godot 社区提问</a>描述了移动和转向打断攻击的问题；另一则<a href="https://forum.godotengine.org/t/animation-finished-signal-not-working/85336">2024 年 10 月的提问</a>中，攻击开启循环，导致预期的完成信号没有触发。它们是有来源的用户问题，不是本项目的使用反馈。</p>
+<table><thead><tr><th>现象</th><th>优先排查</th></tr></thead><tbody>
+<tr><td>攻击马上切成跑步或待机</td><td>同一精灵的其他分支在攻击结束前调用了 play()。</td></tr>
+<tr><td>攻击反复播放，锁一直不释放</td><td>攻击片段是否开启循环。</td></tr>
+<tr><td>停在一帧，没有完成信号</td><td>检查 pause()、speed_scale = 0、场景暂停以及片段是否有帧。</td></tr>
+<tr><td>停在最后一帧不动</td><td>不循环片段完成后会暂停，需在完成回调中选择下一个片段。</td></tr>
+</tbody></table>
+<h2>一分钟复现</h2>
+<ol><li>解压 ZIP，在 Godot 项目管理器导入 <code>project/project.godot</code>，按 F5 运行。</li><li>按住右方向键，再点按空格或回车。角色停止位移，完整播放四帧攻击。8 FPS 下约需 0.5 秒。</li><li>一直按住右键，攻击结束回到跑步；再次攻击，在结束前松开右键，结束后回到待机。</li><li>攻击中再次点按攻击键。本示例忽略这次输入，不实现连招缓存或动作重启。</li></ol>
+<h2>由同一处代码决定播放哪个片段</h2>
+<p>下载包的 <a href="../project/controller.gd">controller.gd</a> 在 <code>_ready()</code> 中只连接一次信号：</p>
+<pre><code>sprite.animation_finished.connect(_on_animation_finished)</code></pre>
+<p>物理更新将方向轴和“刚按下攻击”传给下面的函数。提前返回保护攻击片段和朝向；最新方向输入在返回前保存，所以结束回调能决定下一段播放跑步还是待机。</p>
+<pre><code>func step(axis: float, attack_pressed: bool, delta: float) -&gt; void:
+	requested_axis = axis
+	if attack_pressed and not attacking:
+		attacking = true
+		sprite.play(&amp;&quot;attack&quot;)
+	if attacking:
+		return
+	if axis != 0.0:
+		sprite.flip_h = axis &lt; 0.0
+	position.x = clampf(position.x + axis * 180.0 * delta, 120.0, 780.0)
+	play_locomotion()
+
+func play_locomotion() -&gt; void:
+	var next: StringName = &amp;&quot;run&quot; if requested_axis != 0.0 else &amp;&quot;idle&quot;
+	sprite.play(next)
+
+func _on_animation_finished() -&gt; void:
+	if sprite.animation == &amp;&quot;attack&quot; and attacking:
+		finished_count += 1
+		attacking = false
+		play_locomotion()</code></pre>
+<p>这是可运行项目中的代码节选；完整脚本还负责创建精灵和状态文字。接入已有 CharacterBody2D 时，应按游戏需要继续运行碰撞和重力。先保护动画选择，再单独决定攻击是否锁定水平位移。本练习明确锁定了位移和朝向，仅演示地面移动。</p>
+<h2>先设置帧，再连接完成信号</h2>
+<p>使用自己的图片时，在 SpriteFrames 面板创建 <code>idle</code>、<code>run</code>、<code>attack</code> 三个片段，按顺序加入编号 PNG。待机、跑步开启循环，攻击关闭循环。示例的 <a href="../project/fixture.gd">fixture.gd</a> 使用 <code>set_animation_loop("attack", false)</code> 建立同样的配置。这个兼容方法在实测版本仍可使用；Godot 4.7 也提供 <code>set_animation_loop_mode()</code>。</p>
+<p><a href="https://docs.godotengine.org/en/4.7/classes/class_animatedsprite2d.html#class-animatedsprite2d-signal-animation-finished">Godot 官方完成信号说明</a>明确指出，循环动画不会发出该信号。AnimatedSprite2D 的 <code>animation_finished</code> 不带动画名参数，因此回调读取 <code>sprite.animation</code>。AnimationPlayer 的对应信号签名不同，不要把它的参数照搬到这里。</p>
+<p>反复调用同名 <code>play("run")</code> 本身不会让正在播放的片段每帧归零；切换动画名才会重置帧位置。遇到重启现象时，检查是否有竞争片段、显式修改帧或调用 <code>stop()</code>。可对照官方 <a href="https://docs.godotengine.org/en/4.7/classes/class_animatedsprite2d.html#class-animatedsprite2d-method-play">play() 说明</a>。</p>
+<h2>自动复现，也验证故障对照</h2>
+<p>在解压目录运行下列命令；需将本机 Godot 可执行文件配置为 <code>godot</code>，或用其完整路径替换：</p>
+<pre><code>godot --headless --path project --script res://tests.gd</code></pre>
+<p><a href="../project/tests.gd">tests.gd</a> 检查攻击不会被移动和重复按键覆盖、位移与朝向被锁定、重复输入不会倒回首帧、结束后恢复跑步、攻击中松开移动键以及恢复待机。两个故障对照分别打开攻击循环、将速度设为零，两者都应该保持锁定且没有完成计数。最后一项验证重复调用同名 play() 时帧仍会推进。正确结果以 <code>RESULT: PASS (0 failures)</code> 结束。测试留有时间余量，请不要在调试器暂停期间判断结果。</p>
+<p>正式游戏仍需明确处理命中检测、伤害时机、取消窗口和死亡打断。“视觉攻击播完”不等于“攻击命中”。若更高优先级状态取消攻击，应在那次切换中清理或替换攻击锁；本练习没有实现取消状态。</p>
+<h2>换成你的角色序列帧</h2>
+<p>保持每一帧画布尺寸和原点一致，再替换 SpriteFrames 中的纹理。首次导入可先做<a href="../../portrait-float/zh/">八帧导入练习</a>；朝向问题参考<a href="../../godot-character-facing/">角色最后朝向练习（英文）</a>，不等帧时长参考<a href="../../godot-bone-dragon-timing.html">飞行动画时间练习（英文）</a>。</p>
+<p>需要新的动作素材时，可以<a href="https://cn.framesprite.com/character?utm_source=fs261206day_godot_zh&amp;utm_medium=referral&amp;utm_campaign=fs261206day">用帧灵为一个角色尝试一种动作</a>，导出后先检查帧序列，再导入引擎。生成素材之后，仍需自行配置这里的状态切换逻辑。</p>
+<footer><p>FrameSprite 工作流团队原创复现项目，使用 AI 辅助编写。代码与诊断图形采用 <a href="../project/LICENSE.txt">MIT 许可</a>。<a href="../checksums.json">下载文件校验值</a>。实测引擎：<code>4.7.2.stable.official.ed1daf0bf</code>。官方 API 和社区问题于 2026 年 12 月 6 日核对。</p></footer></article></main></body></html>
