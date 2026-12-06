@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "clean_zip_extraction": true,
+  "source_hashes_match": true,
+  "runs": [
+    {
+      "operation": "--import",
+      "exit_code": 0
+    },
+    {
+      "operation": "test_runner.gd",
+      "exit_code": 0
+    },
+    {
+      "operation": "10",
+      "exit_code": 0
+    }
+  ],
+  "replay_engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "replay_at_utc": "2026-12-06T03:32:17Z",
+  "case_count": 10,
+  "observations_equal_recorded_run": true,
+  "interactive_scene_smoke": "Headless scene startup and 10 frames only; no user interaction or rendering-quality claim.",
+  "page_checks": "Both pages: one H1, ten result rows, reciprocal languages, valid JSON-LD and existing relative assets.",
+  "sitemap_checks": "XML parsed; both routes present in XML and text maps."
+}

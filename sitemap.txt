@@ -276,3 +276,5 @@ https://2017303100.github.io/sprite-production-field-notes/godot-attack-animatio
 https://2017303100.github.io/sprite-production-field-notes/godot-attack-animation/zh/
 https://2017303100.github.io/sprite-production-field-notes/frame-order/
 https://2017303100.github.io/sprite-production-field-notes/frame-order/en/
+https://2017303100.github.io/sprite-production-field-notes/godot-pickup/
+https://2017303100.github.io/sprite-production-field-notes/godot-pickup/zh/

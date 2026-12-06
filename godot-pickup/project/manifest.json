@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "source": "Constructed, authored coin and controller; no AI generation request.",
+  "recorded_engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "recorded_at_utc": "2026-12-06T03:28:25Z",
+  "files": {
+    "coin-strip.png": {
+      "bytes": 2453,
+      "sha256": "32697907713f094b6e1d003c112417c21bec8789dfe1783b63f95057ed7a1825"
+    },
+    "LICENSE.txt": {
+      "bytes": 1099,
+      "sha256": "bb6c8f6cc41cb12e6241c005b8168a8561e0863947a994341231776ea1c52908"
+    },
+    "main.gd": {
+      "bytes": 4472,
+      "sha256": "9235dd4f1772a906e28d8443ddf9bd33038ca9602c9cc71fbdd77b067b03f81c"
+    },
+    "main.tscn": {
+      "bytes": 270,
+      "sha256": "110536c1ee9f4a5a327e769c35c2b53abcf9ee29bca563336c126272dd892f1b"
+    },
+    "observed-results.json": {
+      "bytes": 14553,
+      "sha256": "4d25b2b5ef068a0c911cd825ebdb590fbc122e05cb0952fead901d4ff82dcfb1"
+    },
+    "pickup_controller.gd": {
+      "bytes": 5419,
+      "sha256": "fe5f55b2ffc4a8e5d7df74d8487bb6374b81ed5e46c56b8dba6e5432589dfe49"
+    },
+    "project.godot": {
+      "bytes": 328,
+      "sha256": "60507b3ab75bf7f030676d686f5027a7051884b28d823910a65952f156b30d6f"
+    },
+    "README.md": {
+      "bytes": 4999,
+      "sha256": "c61feac27c9da8058525102f7d229c16ffa2028f8128fecad390a7ee8790d6eb"
+    },
+    "suite.gd": {
+      "bytes": 6349,
+      "sha256": "a1bf4caa7d3fa2c6bf4553573332b7d248e395466e067514a91f208417935049"
+    },
+    "test_runner.gd": {
+      "bytes": 874,
+      "sha256": "883df04ec864818c6c6dbee37d56614f84bc07ad7471002143051f28b6e268e2"
+    }
+  },
+  "limits": "Constructed local coin test only. No FrameSprite generation, product export, collision, persistence, multiplayer or art-quality test."
+}
