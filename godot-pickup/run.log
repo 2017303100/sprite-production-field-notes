@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS duplicate_native_keys_guarded rewards=1 completions=1
+PASS negative_control_without_dedup rewards=2 completions=1
+PASS cancel_before_commit rewards=0 completions=0
+PASS cancel_after_commit_keeps_reward rewards=1 completions=0
+PASS cancel_reenter_rejects_old_callbacks rewards=1 completions=1
+PASS synchronous_reward_listener_reentry rewards=1 completions=1
+PASS completion_does_not_grant_reward rewards=0 completions=1
+PASS single_large_advance rewards=1 completions=1
+PASS loop_does_not_finish_or_reward_twice rewards=1 completions=0
+PASS distinct_items_remain_collectible rewards=2 completions=2
+PICKUP_RESULT PASS 10 cases; res://results.json

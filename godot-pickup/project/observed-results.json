@@ -1,0 +1,685 @@
+{
+	"case_count": 10,
+	"cases": [
+		{
+			"expected": {
+				"active": false,
+				"completions": 1,
+				"native_finished_signals": 1,
+				"reward_callback_calls": 2,
+				"rewards": 1,
+				"visual_frame": 5
+			},
+			"id": "duplicate_native_keys_guarded",
+			"observed": {
+				"active": false,
+				"cancellations": 0,
+				"claimed": {
+					"coin-A": 1
+				},
+				"completions": 1,
+				"events": [
+					{
+						"completions": 0,
+						"event": "begin",
+						"item": "coin-A",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_committed",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_rejected",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "native_animation_finished",
+						"item": "collect_1",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 1,
+						"event": "completed",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					}
+				],
+				"generation": 1,
+				"native_finished_signals": 1,
+				"rejected_events": 1,
+				"reward_callback_calls": 2,
+				"rewards": 1,
+				"visual_frame": 5
+			},
+			"passed": true,
+			"scope": "Two native method keys; one committed item; a native completion; real frame-property track."
+		},
+		{
+			"expected": {
+				"completions": 1,
+				"reward_callback_calls": 2,
+				"rewards": 2
+			},
+			"id": "negative_control_without_dedup",
+			"observed": {
+				"active": false,
+				"cancellations": 0,
+				"claimed": {},
+				"completions": 1,
+				"events": [
+					{
+						"completions": 0,
+						"event": "begin",
+						"item": "coin-A",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "unsafe_reward",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "unsafe_reward",
+						"item": "coin-A",
+						"rewards": 2,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "native_animation_finished",
+						"item": "collect_1",
+						"rewards": 2,
+						"token": 1
+					},
+					{
+						"completions": 1,
+						"event": "completed",
+						"item": "coin-A",
+						"rewards": 2,
+						"token": 1
+					}
+				],
+				"generation": 1,
+				"native_finished_signals": 1,
+				"rejected_events": 0,
+				"reward_callback_calls": 2,
+				"rewards": 2,
+				"visual_frame": 5
+			},
+			"passed": true,
+			"scope": "Intentional bad branch rewards both native method-key deliveries."
+		},
+		{
+			"expected": {
+				"active": false,
+				"cancellations": 1,
+				"completions": 0,
+				"native_finished_signals": 0,
+				"reward_callback_calls": 0,
+				"rewards": 0
+			},
+			"id": "cancel_before_commit",
+			"observed": {
+				"active": false,
+				"cancellations": 1,
+				"claimed": {},
+				"completions": 0,
+				"events": [
+					{
+						"completions": 0,
+						"event": "begin",
+						"item": "coin-A",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "cancel_user",
+						"item": "coin-A",
+						"rewards": 0,
+						"token": 1
+					}
+				],
+				"generation": 2,
+				"native_finished_signals": 0,
+				"rejected_events": 0,
+				"reward_callback_calls": 0,
+				"rewards": 0,
+				"visual_frame": 0
+			},
+			"passed": true,
+			"scope": "Actual AnimationPlayer.stop before the keys; stop is not counted as completion."
+		},
+		{
+			"expected": {
+				"active": false,
+				"completions": 0,
+				"native_finished_signals": 0,
+				"rewards": 1
+			},
+			"id": "cancel_after_commit_keeps_reward",
+			"observed": {
+				"active": false,
+				"cancellations": 1,
+				"claimed": {
+					"coin-A": 1
+				},
+				"completions": 0,
+				"events": [
+					{
+						"completions": 0,
+						"event": "begin",
+						"item": "coin-A",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_committed",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_rejected",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "cancel_user",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "start_rejected_claimed_item",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 2
+					}
+				],
+				"generation": 2,
+				"native_finished_signals": 0,
+				"rejected_events": 1,
+				"reward_callback_calls": 2,
+				"rewards": 1,
+				"visual_frame": 0
+			},
+			"passed": true,
+			"scope": "The declared policy keeps an already committed reward; replaying this item is rejected."
+		},
+		{
+			"expected": {
+				"active": false,
+				"completions": 1,
+				"native_finished_signals": 1,
+				"rejected_events": 3,
+				"reward_callback_calls": 3,
+				"rewards": 1
+			},
+			"id": "cancel_reenter_rejects_old_callbacks",
+			"observed": {
+				"active": false,
+				"cancellations": 1,
+				"claimed": {
+					"coin-new": 3
+				},
+				"completions": 1,
+				"events": [
+					{
+						"completions": 0,
+						"event": "begin",
+						"item": "coin-old",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "cancel_user",
+						"item": "coin-old",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "begin",
+						"item": "coin-new",
+						"rewards": 0,
+						"token": 3
+					},
+					{
+						"completions": 0,
+						"event": "reward_rejected",
+						"item": "coin-old",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "completion_rejected",
+						"item": "coin-old",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "native_animation_finished",
+						"item": "collect_3",
+						"rewards": 0,
+						"token": 3
+					},
+					{
+						"completions": 0,
+						"event": "reward_committed",
+						"item": "coin-new",
+						"rewards": 1,
+						"token": 3
+					},
+					{
+						"completions": 0,
+						"event": "reward_rejected",
+						"item": "coin-new",
+						"rewards": 1,
+						"token": 3
+					},
+					{
+						"completions": 1,
+						"event": "completed",
+						"item": "coin-new",
+						"rewards": 1,
+						"token": 3
+					}
+				],
+				"generation": 3,
+				"native_finished_signals": 1,
+				"rejected_events": 3,
+				"reward_callback_calls": 3,
+				"rewards": 1,
+				"visual_frame": 5
+			},
+			"passed": true,
+			"scope": "Two deliberately queued old deliveries are rejected after replacement; new coin completes natively."
+		},
+		{
+			"expected": {
+				"completions": 1,
+				"reward_callback_calls": 2,
+				"rewards": 1
+			},
+			"id": "synchronous_reward_listener_reentry",
+			"observed": {
+				"active": false,
+				"cancellations": 0,
+				"claimed": {
+					"coin-A": 1
+				},
+				"completions": 1,
+				"events": [
+					{
+						"completions": 0,
+						"event": "begin",
+						"item": "coin-A",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "native_animation_finished",
+						"item": "collect_1",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_committed",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "start_rejected_claimed_item",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_rejected",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 1,
+						"event": "completed",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					}
+				],
+				"generation": 1,
+				"native_finished_signals": 1,
+				"rejected_events": 1,
+				"reward_callback_calls": 2,
+				"rewards": 1,
+				"visual_frame": 5
+			},
+			"passed": true,
+			"scope": "A listener immediately tries the same item; the ledger was written before emit."
+		},
+		{
+			"expected": {
+				"completions": 1,
+				"native_finished_signals": 1,
+				"reward_callback_calls": 0,
+				"rewards": 0
+			},
+			"id": "completion_does_not_grant_reward",
+			"observed": {
+				"active": false,
+				"cancellations": 0,
+				"claimed": {},
+				"completions": 1,
+				"events": [
+					{
+						"completions": 0,
+						"event": "begin",
+						"item": "coin-no-key",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "native_animation_finished",
+						"item": "collect_1",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 1,
+						"event": "completed",
+						"item": "coin-no-key",
+						"rewards": 0,
+						"token": 1
+					}
+				],
+				"generation": 1,
+				"native_finished_signals": 1,
+				"rejected_events": 0,
+				"reward_callback_calls": 0,
+				"rewards": 0,
+				"visual_frame": 5
+			},
+			"passed": true,
+			"scope": "A native animation finish without a reward key cannot grant inventory."
+		},
+		{
+			"expected": {
+				"completions": 1,
+				"native_finished_signals": 1,
+				"reward_callback_calls": 2,
+				"rewards": 1
+			},
+			"id": "single_large_advance",
+			"observed": {
+				"active": false,
+				"cancellations": 0,
+				"claimed": {
+					"coin-A": 1
+				},
+				"completions": 1,
+				"events": [
+					{
+						"completions": 0,
+						"event": "begin",
+						"item": "coin-A",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "native_animation_finished",
+						"item": "collect_1",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_committed",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_rejected",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 1,
+						"event": "completed",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					}
+				],
+				"generation": 1,
+				"native_finished_signals": 1,
+				"rejected_events": 1,
+				"reward_callback_calls": 2,
+				"rewards": 1,
+				"visual_frame": 5
+			},
+			"passed": true,
+			"scope": "One deterministic native advance crosses both keys and the endpoint; deferred reward precedes accepted finish."
+		},
+		{
+			"expected": {
+				"active": false,
+				"completions": 0,
+				"native_finished_signals": 0,
+				"reward_callback_calls": 4,
+				"rewards": 1
+			},
+			"id": "loop_does_not_finish_or_reward_twice",
+			"observed": {
+				"active": false,
+				"cancellations": 1,
+				"claimed": {
+					"coin-A": 1
+				},
+				"completions": 0,
+				"events": [
+					{
+						"completions": 0,
+						"event": "begin",
+						"item": "coin-A",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_committed",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_rejected",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_rejected",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_rejected",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "cancel_user",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					}
+				],
+				"generation": 2,
+				"native_finished_signals": 0,
+				"rejected_events": 3,
+				"reward_callback_calls": 4,
+				"rewards": 1,
+				"visual_frame": 0
+			},
+			"passed": true,
+			"scope": "Two loop passes in bounded 0.30/0.31-second advances revisit keys; this is not an arbitrary loop catch-up guarantee."
+		},
+		{
+			"expected": {
+				"completions": 2,
+				"native_finished_signals": 2,
+				"reward_callback_calls": 4,
+				"rewards": 2
+			},
+			"id": "distinct_items_remain_collectible",
+			"observed": {
+				"active": false,
+				"cancellations": 0,
+				"claimed": {
+					"coin-A": 1,
+					"coin-B": 2
+				},
+				"completions": 2,
+				"events": [
+					{
+						"completions": 0,
+						"event": "begin",
+						"item": "coin-A",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "native_animation_finished",
+						"item": "collect_1",
+						"rewards": 0,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_committed",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 0,
+						"event": "reward_rejected",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 1,
+						"event": "completed",
+						"item": "coin-A",
+						"rewards": 1,
+						"token": 1
+					},
+					{
+						"completions": 1,
+						"event": "begin",
+						"item": "coin-B",
+						"rewards": 1,
+						"token": 2
+					},
+					{
+						"completions": 1,
+						"event": "native_animation_finished",
+						"item": "collect_2",
+						"rewards": 1,
+						"token": 2
+					},
+					{
+						"completions": 1,
+						"event": "reward_committed",
+						"item": "coin-B",
+						"rewards": 2,
+						"token": 2
+					},
+					{
+						"completions": 1,
+						"event": "reward_rejected",
+						"item": "coin-B",
+						"rewards": 2,
+						"token": 2
+					},
+					{
+						"completions": 2,
+						"event": "completed",
+						"item": "coin-B",
+						"rewards": 2,
+						"token": 2
+					}
+				],
+				"generation": 2,
+				"native_finished_signals": 2,
+				"rejected_events": 2,
+				"reward_callback_calls": 4,
+				"rewards": 2,
+				"visual_frame": 5
+			},
+			"passed": true,
+			"scope": "The ledger is item-specific; collecting A does not permanently disable B."
+		}
+	],
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"executed_at_utc": "2026-12-06T03:28:25Z",
+	"injected_scope": "Old reward and completion deliveries are deliberately queued to force a race order; not claimed as automatic stop behavior.",
+	"limits": "Constructed local coin test only. No FrameSprite generation, product export, collision, persistence, multiplayer or art-quality test.",
+	"native_scope": "Godot AnimationPlayer method/value tracks, native animation_finished, manual advance, deferred callbacks and synchronous signal reentry.",
+	"passed": true,
+	"policy": "Reward at contact, at most once per unique item in this in-memory session. Cancellation before contact gives none; after commit does not roll it back.",
+	"schema_version": 1
+}
